@@ -36,6 +36,7 @@ class DaySummary:
 	tactics_ms: int = 0
 	endgame_attempts: int = 0
 	endgame_held: int = 0
+	endgame_stalemates: int = 0
 	endgame_ms: int = 0
 	reviews: int = 0
 	reviews_clean: int = 0
@@ -70,14 +71,15 @@ def _has_table(connection, name: str) -> bool:
 	return row is not None
 
 
-def daily_summaries(connection, days: int, today: datetime.date | None = None) -> list[DaySummary]:
+def daily_summaries(connection, days: int | None, today: datetime.date | None = None) -> list[DaySummary]:
 	"""One summary per day, most recent first, only for days with something recorded.
 
-	`created_at` is UTC (SQLite's CURRENT_TIMESTAMP); the day is converted to
-	local time by SQLite itself, so a late-night session lands on the right day.
+	`days=None` is the whole history. `created_at` is UTC (SQLite's
+	CURRENT_TIMESTAMP); the day is converted to local time by SQLite itself, so
+	a late-night session lands on the right day.
 	"""
 	today = today or datetime.date.today()
-	since = (today - datetime.timedelta(days=days - 1)).isoformat()
+	since = "" if days is None else (today - datetime.timedelta(days=days - 1)).isoformat()
 	tactics: dict[str, tuple[int, int, int]] = {}
 	if _has_table(connection, "attempts"):
 		for row in connection.execute(
@@ -101,21 +103,21 @@ def daily_summaries(connection, days: int, today: datetime.date | None = None) -
 			(since,),
 		):
 			reviews[row["day"]] = (int(row["n"]), int(row["clean"]), int(row["ms"]))
-	endgames: dict[str, tuple[int, int, int]] = {}
+	endgames: dict[str, tuple[int, int, int, int]] = {}
 	if _has_table(connection, "endgame_attempts"):
 		for row in connection.execute(
 			"""
 			SELECT date(created_at, 'localtime') AS day, COUNT(*) AS n, COALESCE(SUM(kept_result), 0) AS held,
-			       COALESCE(SUM(elapsed_ms), 0) AS ms
+			       COALESCE(SUM(outcome = 'stalemate'), 0) AS stalemates, COALESCE(SUM(elapsed_ms), 0) AS ms
 			FROM endgame_attempts WHERE date(created_at, 'localtime') >= ? GROUP BY day
 			""",
 			(since,),
 		):
-			endgames[row["day"]] = (int(row["n"]), int(row["held"]), int(row["ms"]))
+			endgames[row["day"]] = (int(row["n"]), int(row["held"]), int(row["stalemates"]), int(row["ms"]))
 	summaries = []
 	for day in sorted(set(tactics) | set(endgames) | set(reviews), reverse=True):
 		t = tactics.get(day, (0, 0, 0))
-		e = endgames.get(day, (0, 0, 0))
+		e = endgames.get(day, (0, 0, 0, 0))
 		r = reviews.get(day, (0, 0, 0))
 		summaries.append(
 			DaySummary(
@@ -125,7 +127,8 @@ def daily_summaries(connection, days: int, today: datetime.date | None = None) -
 				tactics_ms=t[2],
 				endgame_attempts=e[0],
 				endgame_held=e[1],
-				endgame_ms=e[2],
+				endgame_stalemates=e[2],
+				endgame_ms=e[3],
 				reviews=r[0],
 				reviews_clean=r[1],
 				reviews_ms=r[2],
@@ -179,13 +182,67 @@ def _minutes(ms: int) -> int:
 	return round(ms / 60000)
 
 
-def render_days(summaries: list[DaySummary], days: int) -> list[str]:
-	lines = []
+def render_summary(summaries: list[DaySummary], days: int | None) -> list[str]:
+	"""The whole period in a few lines, read before the days: active days and minutes, then each kind of study."""
 	if not summaries:
+		if days is None:
+			# Translators: Shown in the study log when nothing was ever recorded.
+			return [_("Nothing recorded yet.")]
 		# Translators: Shown in the study log when nothing was recorded in the period.
-		lines.append(_("Nothing recorded in the last {days} days.").format(days=days))
-		return lines
-	total_ms = 0
+		return [_("Nothing recorded in the last {days} days.").format(days=days)]
+	minutes = _minutes(sum(s.tactics_ms + s.endgame_ms + s.reviews_ms for s in summaries))
+	if days is None:
+		# Translators: First line of the study log over the whole history, e.g. "40 days with study since 2026-09-19, 900 min in all."
+		lines = [
+			_("{active} days with study since {first}, {minutes} min in all.").format(
+				active=len(summaries),
+				first=summaries[-1].day.isoformat(),
+				minutes=minutes,
+			),
+		]
+	else:
+		# Translators: First line of the study log, e.g. "6 days with study in the last 7, 210 min in all."
+		lines = [
+			_("{active} days with study in the last {days}, {minutes} min in all.").format(
+				active=len(summaries),
+				days=days,
+				minutes=minutes,
+			),
+		]
+	tactics = sum(s.tactics_attempts for s in summaries)
+	if tactics:
+		# Translators: Tactics over the period in the study log, e.g. "Tactics: 40 puzzles, 31 solved."
+		lines.append(
+			_("Tactics: {n} puzzles, {solved} solved.").format(
+				n=tactics,
+				solved=sum(s.tactics_solved for s in summaries),
+			),
+		)
+	reviews = sum(s.reviews for s in summaries)
+	if reviews:
+		# Translators: Reviews of missed puzzles over the period in the study log, e.g. "Reviews: 20, 19 clean."
+		lines.append(
+			_("Reviews: {n}, {clean} clean.").format(
+				n=reviews,
+				clean=sum(s.reviews_clean for s in summaries),
+			),
+		)
+	endgames = sum(s.endgame_attempts for s in summaries)
+	if endgames:
+		# Translators: Endgames over the period in the study log, e.g. "Endgames: 13 positions, 13 held, 0 stalemates."
+		lines.append(
+			_("Endgames: {n} positions, {held} held, {stalemates} stalemates.").format(
+				n=endgames,
+				held=sum(s.endgame_held for s in summaries),
+				stalemates=sum(s.endgame_stalemates for s in summaries),
+			),
+		)
+	return lines
+
+
+def render_days(summaries: list[DaySummary]) -> list[str]:
+	"""One line per day with study, the most recent first."""
+	lines = []
 	for s in summaries:
 		parts = []
 		if s.tactics_attempts:
@@ -215,7 +272,6 @@ def render_days(summaries: list[DaySummary], days: int) -> list[str]:
 					minutes=_minutes(s.endgame_ms),
 				),
 			)
-		total_ms += s.tactics_ms + s.endgame_ms + s.reviews_ms
 		# Translators: One day in the study log, e.g. "2026-09-19: tactics: ...; endgames: ... Total 43 min."
 		lines.append(
 			_("{day}: {parts}. Total {minutes} min.").format(
@@ -224,14 +280,6 @@ def render_days(summaries: list[DaySummary], days: int) -> list[str]:
 				minutes=s.total_minutes,
 			),
 		)
-	# Translators: Closing line of the study log, e.g. "6 days with study in the last 7, 210 min in all."
-	lines.append(
-		_("{active} days with study in the last {days}, {minutes} min in all.").format(
-			active=len(summaries),
-			days=days,
-			minutes=_minutes(total_ms),
-		),
-	)
 	return lines
 
 

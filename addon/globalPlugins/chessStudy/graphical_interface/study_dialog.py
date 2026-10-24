@@ -22,7 +22,7 @@ from .. import study_log
 from ..endgame import log as endgame_log
 from ..i18n import _
 
-PERIODS = (1, 7, 30)
+PERIODS = (1, 7, 30, None)  # None: the whole history
 
 
 class StudyLogDialog(gui.SettingsDialog):
@@ -41,6 +41,7 @@ class StudyLogDialog(gui.SettingsDialog):
 				_("Today"),
 				_("Last 7 days"),
 				_("Last 30 days"),
+				_("All time"),
 			],
 		)
 		self.periodChoice.SetSelection(1)
@@ -84,10 +85,15 @@ class StudyLogDialog(gui.SettingsDialog):
 			# Translators: Shown when the study log could not be read.
 			self.logTextCtrl.SetValue(_("The history could not be read."))
 			return
-		lines = [
-			# Translators: Heading of the daily part of the study log.
-			_("By day"),
-			*study_log.render_days(summaries, days),
+		lines = study_log.render_summary(summaries, days)
+		if summaries:
+			lines += [
+				"",
+				# Translators: Heading of the daily part of the study log.
+				_("By day"),
+				*study_log.render_days(summaries),
+			]
+		lines += [
 			"",
 			# Translators: Heading of the review part of the study log: puzzles the player missed.
 			_("Puzzles you missed"),

@@ -302,7 +302,7 @@ class TestStudyLogReviews(ReviewDatabaseTestCase):
 			self.assertEqual(lines[0], "In the queue: 1 due today, 1 waiting for their day. Firm: 0.")
 			(summary,) = [s for s in study_log.daily_summaries(connection, 1, today)]
 			self.assertEqual((summary.reviews, summary.reviews_clean, summary.reviews_ms), (1, 1, 120000))
-			self.assertIn("reviews: 1, 1 clean, 2 min", study_log.render_days([summary], 1)[0])
+			self.assertIn("reviews: 1, 1 clean, 2 min", study_log.render_days([summary])[0])
 		finally:
 			connection.close()
 

@@ -3641,7 +3641,7 @@ msgstr ""
 "{color}?"
 
 #. Button that copies the study log to the clipboard.
-#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:59
+#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:60
 msgid "&Copy to clipboard"
 msgstr "&Copiar para a área de transferência"
 
@@ -3651,33 +3651,33 @@ msgid "&My Study..."
 msgstr "&Meu estudo..."
 
 #. Heading of the daily part of the study log.
-#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:89
+#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:93
 msgid "By day"
 msgstr "Por dia"
 
 #. Announced after the study log was copied.
-#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:105
+#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:111
 msgid "Copied."
 msgstr "Copiado."
 
 #. Heading of the lessons part of the study log.
-#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:97
+#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:103
 msgid "Endgame lessons: how far you go"
 msgstr "Lições de final: até onde você vai"
 
 #. One day's endgame work in the study log, e.g. "endgames: 4 positions, 3
 #. held, 18 min".
-#: addon/globalPlugins/chessStudy/study_log.py:212
+#: addon/globalPlugins/chessStudy/study_log.py:269
 msgid "endgames: {n} positions, {held} held, {minutes} min"
 msgstr "finais: {n} posições, {held} mantidas, {minutes} min"
 
 #. Shown when every lesson is firm.
-#: addon/globalPlugins/chessStudy/study_log.py:301
+#: addon/globalPlugins/chessStudy/study_log.py:349
 msgid "Every lesson is firm. Time for the next book."
 msgstr "Todas as lições estão firmes. Hora do próximo livro."
 
 #. Explains what "firm" means in the study log.
-#: addon/globalPlugins/chessStudy/study_log.py:307
+#: addon/globalPlugins/chessStudy/study_log.py:355
 msgid ""
 "Firm means held {streak} times in a row, question answered right and result "
 "kept without a slip."
@@ -3708,7 +3708,7 @@ msgid "My Study"
 msgstr "Meu estudo"
 
 #. Shown in the study log when nothing was recorded in the period.
-#: addon/globalPlugins/chessStudy/study_log.py:186
+#: addon/globalPlugins/chessStudy/study_log.py:192
 msgid "Nothing recorded in the last {days} days."
 msgstr "Nada registrado nos últimos {days} dias."
 
@@ -3718,18 +3718,18 @@ msgid "Period"
 msgstr "Período"
 
 #. Label of the read-only text with the study log.
-#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:52
+#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:53
 msgid "Study log"
 msgstr "Registro de estudo"
 
 #. One day's tactics in the study log, e.g. "tactics: 3 puzzles, 2 solved, 25
 #. min".
-#: addon/globalPlugins/chessStudy/study_log.py:194
+#: addon/globalPlugins/chessStudy/study_log.py:251
 msgid "tactics: {n} puzzles, {solved} solved, {minutes} min"
 msgstr "tática: {n} puzzles, {solved} certos, {minutes} min"
 
 #. Shown when the study log could not be read.
-#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:85
+#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:86
 msgid "The history could not be read."
 msgstr "Não foi possível ler o histórico."
 
@@ -3740,35 +3740,35 @@ msgstr "Hoje"
 
 #. Where the player is in the endgame lessons, e.g. "You are at: 3. King and
 #. pawn against king."
-#: addon/globalPlugins/chessStudy/study_log.py:304
+#: addon/globalPlugins/chessStudy/study_log.py:352
 msgid "You are at: {lesson}."
 msgstr "Você está em: {lesson}."
 
-#. Closing line of the study log, e.g. "6 days with study in the last 7, 210
-#. min in all."
-#: addon/globalPlugins/chessStudy/study_log.py:229
+#. First line of the study log, e.g. "6 days with study in the last 7, 210 min
+#. in all."
+#: addon/globalPlugins/chessStudy/study_log.py:206
 msgid "{active} days with study in the last {days}, {minutes} min in all."
 msgstr "{active} dias com estudo nos últimos {days}, {minutes} min ao todo."
 
 #. One day in the study log, e.g. "2026-09-19: tactics: ...; endgames: ...
 #. Total 43 min."
-#: addon/globalPlugins/chessStudy/study_log.py:221
+#: addon/globalPlugins/chessStudy/study_log.py:277
 msgid "{day}: {parts}. Total {minutes} min."
 msgstr "{day}: {parts}. Total {minutes} min."
 
 #. A lesson whose positions are all firm, e.g. "2. The king and the
 #. opposition: firm, 6 of 6."
-#: addon/globalPlugins/chessStudy/study_log.py:278
+#: addon/globalPlugins/chessStudy/study_log.py:326
 msgid "{lesson}: firm, {firm} of {total}."
 msgstr "{lesson}: firme, {firm} de {total}."
 
 #. A lesson not started yet.
-#: addon/globalPlugins/chessStudy/study_log.py:286
+#: addon/globalPlugins/chessStudy/study_log.py:334
 msgid "{lesson}: not started."
 msgstr "{lesson}: não começada."
 
 #. A lesson in progress, e.g. "3. King and pawn: 4 of 7 firm. Pending: ...".
-#: addon/globalPlugins/chessStudy/study_log.py:291
+#: addon/globalPlugins/chessStudy/study_log.py:339
 msgid "{lesson}: {firm} of {total} firm. Pending: {pending}."
 msgstr "{lesson}: {firm} de {total} firmes. Pendentes: {pending}."
 
@@ -5544,7 +5544,7 @@ msgstr[1] ""
 "lances acrescentados."
 
 #. Explains the review queue in the study log.
-#: addon/globalPlugins/chessStudy/study_log.py:251
+#: addon/globalPlugins/chessStudy/study_log.py:299
 msgid ""
 "A missed puzzle comes back the next day; two clean reviews in a row, days "
 "apart, make it firm. Up to {count} reviews open each tactics session."
@@ -5571,7 +5571,7 @@ msgstr "Boa. De volta à revisão."
 
 #. The review queue in the study log, e.g. "In the queue: 3 due today, 5
 #. waiting for their day. Firm: 2.".
-#: addon/globalPlugins/chessStudy/study_log.py:245
+#: addon/globalPlugins/chessStudy/study_log.py:293
 msgid ""
 "In the queue: {due} due today, {waiting} waiting for their day. Firm: "
 "{firm}."
@@ -5583,12 +5583,12 @@ msgid "It comes back tomorrow. Keep going to learn the solution."
 msgstr "Ele volta amanhã. Continue para aprender a solução."
 
 #. Shown in the study log when no puzzle was ever missed.
-#: addon/globalPlugins/chessStudy/study_log.py:242
+#: addon/globalPlugins/chessStudy/study_log.py:290
 msgid "No missed puzzles to review."
 msgstr "Nenhum puzzle errado para revisar."
 
 #. Heading of the review part of the study log: puzzles the player missed.
-#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:93
+#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:99
 msgid "Puzzles you missed"
 msgstr "Puzzles que você errou"
 
@@ -5617,7 +5617,7 @@ msgstr "Revisões: {clean} limpas de {reviews}."
 
 #. One day's reviews of missed puzzles in the study log, e.g. "reviews: 3, 2
 #. clean, 6 min".
-#: addon/globalPlugins/chessStudy/study_log.py:203
+#: addon/globalPlugins/chessStudy/study_log.py:260
 msgid "reviews: {n}, {clean} clean, {minutes} min"
 msgstr "revisões: {n}, {clean} limpas, {minutes} min"
 
@@ -6256,6 +6256,40 @@ msgstr ""
 "o seu rating e a fila de revisão. O progresso dos finais e estas "
 "configurações continuam, e uma cópia do histórico é salva antes. Zerar o "
 "progresso de táticas?"
+
+#. Period choices of the study log.
+#: addon/globalPlugins/chessStudy/graphical_interface/study_dialog.py:44
+msgid "All time"
+msgstr "Todo o período"
+
+#. Endgames over the period in the study log, e.g. "Endgames: 13 positions, 13
+#. held, 0 stalemates."
+#: addon/globalPlugins/chessStudy/study_log.py:234
+msgid "Endgames: {n} positions, {held} held, {stalemates} stalemates."
+msgstr "Finais: {n} posições, {held} mantidas, {stalemates} afogamentos."
+
+#. Shown in the study log when nothing was ever recorded.
+#: addon/globalPlugins/chessStudy/study_log.py:190
+msgid "Nothing recorded yet."
+msgstr "Nada registrado ainda."
+
+#. Reviews of missed puzzles over the period in the study log, e.g. "Reviews:
+#. 20, 19 clean."
+#: addon/globalPlugins/chessStudy/study_log.py:225
+msgid "Reviews: {n}, {clean} clean."
+msgstr "Revisões: {n}, {clean} limpas."
+
+#. Tactics over the period in the study log, e.g. "Tactics: 40 puzzles, 31
+#. solved."
+#: addon/globalPlugins/chessStudy/study_log.py:216
+msgid "Tactics: {n} puzzles, {solved} solved."
+msgstr "Tática: {n} puzzles, {solved} certos."
+
+#. First line of the study log over the whole history, e.g. "40 days with
+#. study since 2026-09-19, 900 min in all."
+#: addon/globalPlugins/chessStudy/study_log.py:197
+msgid "{active} days with study since {first}, {minutes} min in all."
+msgstr "{active} dias com estudo desde {first}, {minutes} min ao todo."
 
 #~ msgid "Material: {color} is up {points} point."
 #~ msgid_plural "Material: {color} is up {points} points."

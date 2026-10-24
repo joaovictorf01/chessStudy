@@ -2,6 +2,10 @@
 
 O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): versão de correção (1.1.x) só corrige; versão menor (1.x.0) acrescenta recurso; versão maior muda o que quem já usa depende. O número é decidido na hora de lançar, pelo que esta seção contém.
 
+## Melhorias
+
+- **Meu estudo** abre com o período inteiro em poucas linhas: dias com estudo e minutos, depois puzzles e quantos certos, revisões e quantas limpas, posições de finais, quantas mantidas e quantos afogamentos. A lista por dia vem depois. O período ganhou uma opção nova, **Todo o período**, além de hoje, 7 e 30 dias.
+
 ## A fazer
 
 - Download de puzzles: aceitar um `.db.gz` baixado à mão no navegador (pra máquina que não alcança o GitHub pelo add-on). Primeiro relato: 21-09-2026, "não foi possível alcançar o servidor de download".

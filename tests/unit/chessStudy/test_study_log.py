@@ -33,11 +33,13 @@ class TestStudyLog(unittest.TestCase):
 		)
 		self.connection.commit()
 
-	def _endgame(self, when: str, position_id: str, held: bool, ms: int = 60000, correct=True):
+	def _endgame(
+		self, when: str, position_id: str, held: bool, ms: int = 60000, correct=True, outcome="checkmate"
+	):
 		self.connection.execute(
 			"INSERT INTO endgame_attempts (lesson_id, position_id, answer_correct, kept_result, moves, elapsed_ms,"
-			" outcome, created_at) VALUES ('kingAndOpposition', ?, ?, ?, 8, ?, 'checkmate', ?)",
-			(position_id, int(correct), int(held), ms, when),
+			" outcome, created_at) VALUES ('kingAndOpposition', ?, ?, ?, 8, ?, ?, ?)",
+			(position_id, int(correct), int(held), ms, outcome, when),
 		)
 		self.connection.commit()
 
@@ -55,16 +57,45 @@ class TestStudyLog(unittest.TestCase):
 			(2, 1, 1, 1),
 		)
 		self.assertEqual(day.total_minutes, 20)
-		lines = study_log.render_days(summaries, 7)
-		self.assertIn(
-			"2026-09-19: tactics: 2 puzzles, 1 solved, 15 min; endgames: 1 positions, 1 held, 5 min. Total 20 min.",
-			lines,
+		self.assertEqual(
+			study_log.render_days(summaries),
+			[
+				"2026-09-19: tactics: 2 puzzles, 1 solved, 15 min; endgames: 1 positions, 1 held, 5 min. Total 20 min."
+			],
 		)
-		self.assertEqual(lines[-1], "1 days with study in the last 7, 20 min in all.")
 		self.assertEqual(len(study_log.daily_summaries(self.connection, 30, today=today)), 2)
 
+	def test_summary_comes_first_and_counts_stalemates(self):
+		today = datetime.date(2026, 9, 19)
+		self._tactic("2026-09-19 11:13:00", True, 480000)
+		self._tactic("2026-09-18 11:20:00", False, 420000)
+		self._endgame("2026-09-19 14:00:00", "mateQueen", True, 300000)
+		self._endgame("2026-09-18 14:00:00", "mateQueen", False, 60000, outcome="stalemate")
+		summaries = study_log.daily_summaries(self.connection, 7, today=today)
+		self.assertEqual(
+			study_log.render_summary(summaries, 7),
+			[
+				"2 days with study in the last 7, 21 min in all.",
+				"Tactics: 2 puzzles, 1 solved.",
+				"Endgames: 2 positions, 1 held, 1 stalemates.",
+			],
+		)
+
+	def test_all_time_reaches_the_first_day(self):
+		today = datetime.date(2026, 10, 24)
+		self._tactic("2026-01-02 12:00:00", True, 60000)
+		self._tactic("2026-10-24 12:00:00", True, 60000)
+		summaries = study_log.daily_summaries(self.connection, None, today=today)
+		self.assertEqual(len(summaries), 2)
+		self.assertEqual(
+			study_log.render_summary(summaries, None)[0],
+			"2 days with study since 2026-01-02, 2 min in all.",
+		)
+
 	def test_empty_period(self):
-		self.assertEqual(study_log.render_days([], 1), ["Nothing recorded in the last 1 days."])
+		self.assertEqual(study_log.render_summary([], 1), ["Nothing recorded in the last 1 days."])
+		self.assertEqual(study_log.render_summary([], None), ["Nothing recorded yet."])
+		self.assertEqual(study_log.render_days([]), [])
 
 	def test_lesson_progress_and_current_lesson(self):
 		for _ in range(3):

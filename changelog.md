@@ -2,6 +2,10 @@
 
 Versioning follows [Semantic Versioning](https://semver.org/): a patch release (1.1.x) only fixes; a minor release (1.x.0) adds features; a major release changes what existing users rely on. The version is decided when the release is cut, from what this section holds.
 
+## Improvements
+
+- **My Study** opens with the whole period in a few lines: days with study and minutes, then puzzles and how many solved, reviews and how many clean, endgame positions, how many held and how many stalemates. The list by day comes after it. The period has a new choice, **All time**, besides today, 7 and 30 days.
+
 ## To do
 
 - Puzzle download: accept a `.db.gz` downloaded by hand in the browser (for machines that cannot reach GitHub from the add-on). First report: 21-09-2026, "could not reach the download server".
