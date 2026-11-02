@@ -595,6 +595,7 @@ class BaseVirtualChessboard(
 
 	def show_position_text(self):
 		"""The whole position in a window read line by line, with a button that copies it."""
+		style = get_move_notation()
 		last_move = None
 		if self.board.move_stack:
 			before = self.board.copy()
@@ -602,9 +603,9 @@ class BaseVirtualChessboard(
 			number = (
 				f"{before.fullmove_number}." if before.turn == chess.WHITE else f"{before.fullmove_number}..."
 			)
-			last_move = f"{number} {render_san(before.san(move), move.uci(), get_move_notation())}"
+			last_move = f"{number} {render_san(before.san(move), move.uci(), style)}"
 		ui.browseableMessage(
-			describe_position(self.board, last_move),
+			describe_position(self.board, last_move, style),
 			# Translators: Title of the window with the position as text.
 			_("Position"),
 			closeButton=True,

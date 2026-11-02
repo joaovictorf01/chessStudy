@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 - **My Study** opens with the whole period in a few lines: days with study and minutes, then puzzles and how many solved, reviews and how many clean, endgame positions, how many held and how many stalemates. The list by day comes after it. The period has a new choice, **All time**, besides today, 7 and 30 days.
 
+## Fixes
+
+- **The position as text (D)** now names the squares in your move notation style: with Anna, the pieces, the en passant square and the rank by rank lines say "eva 1" instead of "e1", as the last move already did; with NATO, "echo 1". The FEN stays as it is.
+
 ## To do
 
 - Puzzle download: accept a `.db.gz` downloaded by hand in the browser (for machines that cannot reach GitHub from the add-on). First report: 21-09-2026, "could not reach the download server".

@@ -6,6 +6,10 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 - **Meu estudo** abre com o período inteiro em poucas linhas: dias com estudo e minutos, depois puzzles e quantos certos, revisões e quantas limpas, posições de finais, quantas mantidas e quantos afogamentos. A lista por dia vem depois. O período ganhou uma opção nova, **Todo o período**, além de hoje, 7 e 30 dias.
 
+## Correções
+
+- **A posição em texto (D)** agora diz as casas no seu estilo de notação de lances: com Anna, as peças, a casa do en passant e as linhas fileira por fileira dizem "eva 1" em vez de "e1", como o último lance já dizia; com NATO, "echo 1". O FEN continua como está.
+
 ## A fazer
 
 - Download de puzzles: aceitar um `.db.gz` baixado à mão no navegador (pra máquina que não alcança o GitHub pelo add-on). Primeiro relato: 21-09-2026, "não foi possível alcançar o servidor de download".

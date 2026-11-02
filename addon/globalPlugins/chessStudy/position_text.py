@@ -9,9 +9,11 @@
 Free of NVDA imports: the board opens the window. Whose move and the last
 move come first, then each side's pieces by type, then castling, en passant
 and material, then the board rank by rank, from the 8th to the 1st, and the FEN.
+Squares are named in the user's notation style (anna 1, alfa 1); the FEN stays as it is.
 """
 
 from .i18n import _, ngettext
+from .notation import DESCRIPTIVE, render_square
 from .paths import import_bundled
 from .spoken_messages import spoken_piece_name
 
@@ -24,8 +26,12 @@ PIECE_ORDER = (chess.KING, chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT, 
 PIECE_POINTS = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3, chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 0}
 
 
-def describe_position(board: chess.Board, last_move: str | None = None) -> str:
+def describe_position(board: chess.Board, last_move: str | None = None, style: str = DESCRIPTIVE) -> str:
 	"""`last_move` comes already written in the user's notation, with its move number."""
+
+	def square_name(square: chess.Square) -> str:
+		return render_square(chess.square_name(square), style)
+
 	lines = [_status(board)]
 	if last_move:
 		# Translators: Line of the position as text; {move} is the last move, e.g. "22... Nxf3+".
@@ -38,17 +44,17 @@ def describe_position(board: chess.Board, last_move: str | None = None) -> str:
 		else:
 			# Translators: Heading of the black pieces in the position as text.
 			lines.append(_("Black pieces:"))
-		lines.extend(_pieces_of(board, color))
+		lines.extend(_pieces_of(board, color, square_name))
 	lines.append("")
 	lines.extend(_castling(board))
 	if board.has_legal_en_passant() and board.ep_square is not None:
 		# Translators: Line of the position as text; {square} is where the pawn would land, e.g. "d6".
-		lines.append(_("En passant possible on {square}.").format(square=chess.square_name(board.ep_square)))
+		lines.append(_("En passant possible on {square}.").format(square=square_name(board.ep_square)))
 	lines.append(_material(board))
 	lines.append("")
 	# Translators: Heading of the board described rank by rank, in the position as text.
 	lines.append(_("Rank by rank:"))
-	lines.extend(_rank(board, rank) for rank in range(7, -1, -1))
+	lines.extend(_rank(board, rank, square_name) for rank in range(7, -1, -1))
 	lines.append("")
 	# Translators: Last line of the position as text; {fen} is the position in FEN.
 	lines.append(_("FEN: {fen}").format(fen=board.fen()))
@@ -82,7 +88,7 @@ def _capitalized(text: str) -> str:
 	return text[:1].upper() + text[1:]
 
 
-def _pieces_of(board: chess.Board, color: chess.Color) -> list[str]:
+def _pieces_of(board: chess.Board, color: chess.Color, square_name) -> list[str]:
 	lines = []
 	for piece_type in PIECE_ORDER:
 		squares = board.pieces(piece_type, color)
@@ -91,7 +97,7 @@ def _pieces_of(board: chess.Board, color: chess.Color) -> list[str]:
 			lines.append(
 				_("{piece}: {squares}").format(
 					piece=_capitalized(spoken_piece_name(piece_type)),
-					squares=", ".join(chess.square_name(square) for square in squares),
+					squares=", ".join(square_name(square) for square in squares),
 				),
 			)
 	return lines
@@ -152,7 +158,7 @@ def _material(board: chess.Board) -> str:
 	return text.format(points=points)
 
 
-def _rank(board: chess.Board, rank: int) -> str:
+def _rank(board: chess.Board, rank: int, square_name) -> str:
 	occupied = []
 	for file in range(8):
 		square = chess.square(file, rank)
@@ -165,7 +171,7 @@ def _rank(board: chess.Board, rank: int) -> str:
 				# Translators: One black piece in the rank by rank description, e.g. "a8 black rook".
 				text = _("{square} black {piece}")
 			occupied.append(
-				text.format(square=chess.square_name(square), piece=spoken_piece_name(piece.piece_type)),
+				text.format(square=square_name(square), piece=spoken_piece_name(piece.piece_type)),
 			)
 	if not occupied:
 		# Translators: A rank with no pieces in the rank by rank description; {rank} is its number.

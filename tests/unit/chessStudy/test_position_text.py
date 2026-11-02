@@ -6,6 +6,7 @@
 import unittest
 
 from chessStudy.paths import import_bundled
+from chessStudy.notation import ANNA, NATO
 from chessStudy.position_text import describe_position
 
 with import_bundled():
@@ -29,6 +30,15 @@ class PositionTextTest(unittest.TestCase):
 			"Rank 8: a8 black rook, b8 black knight, c8 black bishop, d8 black queen, "
 			"e8 black king, f8 black bishop, g8 black knight, h8 black rook.",
 		)
+
+	def test_squares_follow_the_notation_style(self):
+		board = chess.Board("4k3/8/8/3pP3/8/8/8/4K2R w K d6 0 2")
+		lines = describe_position(board, style=ANNA).splitlines()
+		self.assertIn("King: eva 1", lines)
+		self.assertIn("En passant possible on david 6.", lines)
+		self.assertIn("Rank 5: david 5 black pawn, eva 5 white pawn.", lines)
+		self.assertEqual(lines[-1], "FEN: 4k3/8/8/3pP3/8/8/8/4K2R w K d6 0 2")
+		self.assertIn("Rook: hotel 1", describe_position(board, style=NATO).splitlines())
 
 	def test_the_fen_closes_the_text(self):
 		self.assertEqual(describe_position(chess.Board()).splitlines()[-1], f"FEN: {chess.STARTING_FEN}")
