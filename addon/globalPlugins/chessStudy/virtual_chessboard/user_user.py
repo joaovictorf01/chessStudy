@@ -21,6 +21,11 @@ class UserUserChessboard(UserDrivenChessboard):
 	def prospective(self, value):
 		pass
 
+	# Two people at one board: "you" would change every move, so M names the colors.
+	@property
+	def material_side(self):
+		return None
+
 	def move_piece_and_check_game_status(self, move, pre_speech=(), post_speech=()):
 		post_speech = list(post_speech)
 		if self.draw_offered:

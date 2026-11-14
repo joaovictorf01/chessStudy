@@ -659,12 +659,12 @@ msgid "long castling"
 msgstr "roque grande"
 
 #. Spoken when both sides have the same material.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:109
+#: addon/globalPlugins/chessStudy/material_text.py:63
 msgid "Material is even."
 msgstr "Material igual."
 
 #. Heading of the material count announcement.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:95
+#: addon/globalPlugins/chessStudy/material_text.py:41
 msgid "Material."
 msgstr "Material."
 
@@ -674,7 +674,7 @@ msgid "Minimum popularity: {popularity}"
 msgstr "Popularidade mínima: {popularity}"
 
 #. Bishops and knights together, in the material count.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:89
+#: addon/globalPlugins/chessStudy/material_text.py:36
 msgid "minor pieces"
 msgstr "peças menores"
 
@@ -823,7 +823,7 @@ msgid "Opening tags: {opening}."
 msgstr "Abertura: {opening}."
 
 #. Spoken in the material count.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:115
+#: addon/globalPlugins/chessStudy/material_text.py:91
 msgid "Opponent has the bishop pair."
 msgstr "O adversário tem o par de bispos."
 
@@ -834,7 +834,7 @@ msgid "pawn"
 msgstr "peão"
 
 #. Plural piece name in the material count.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:91
+#: addon/globalPlugins/chessStudy/material_text.py:38
 msgid "pawns"
 msgstr "peões"
 
@@ -1038,7 +1038,7 @@ msgid "queen side"
 msgstr "grande"
 
 #. Plural piece name in the material count.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:85
+#: addon/globalPlugins/chessStudy/material_text.py:32
 msgid "queens"
 msgstr "damas"
 
@@ -1119,7 +1119,7 @@ msgid "rook"
 msgstr "torre"
 
 #. Plural piece name in the material count.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:87
+#: addon/globalPlugins/chessStudy/material_text.py:34
 msgid "rooks"
 msgstr "torres"
 
@@ -1525,17 +1525,17 @@ msgid "Yes, accept offer and end game"
 msgstr "Sim, aceitar a oferta e encerrar a partida"
 
 #. Material balance against the player, in pawn units.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:106
+#: addon/globalPlugins/chessStudy/material_text.py:75
 msgid "You are down {points}."
 msgstr "Você está com {points} a menos."
 
 #. Material balance in the player's favor, in pawn units.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:103
+#: addon/globalPlugins/chessStudy/material_text.py:73
 msgid "You are up {points}."
 msgstr "Você está com {points} a mais."
 
 #. Spoken in the material count.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:112
+#: addon/globalPlugins/chessStudy/material_text.py:89
 msgid "You have the bishop pair."
 msgstr "Você tem o par de bispos."
 
@@ -1558,7 +1558,7 @@ msgstr "{color} oferecem empate. Quer aceitar?"
 #. Spoken to name the winner, e.g. "white is the winner". Spoken at game over,
 #. e.g. "white is the winner".
 #: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:457
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:662
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:663
 msgid "{color} is the winner"
 msgstr "{color} venceram"
 
@@ -1645,7 +1645,7 @@ msgid "{percent} percent"
 msgstr "{percent} por cento"
 
 #. One line of the material count, e.g. "rooks: 2 to 1.".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/announcements.py:99
+#: addon/globalPlugins/chessStudy/material_text.py:51
 msgid "{pieces}: {mine} to {theirs}."
 msgstr "{pieces}: {mine} contra {theirs}."
 
@@ -2602,7 +2602,7 @@ msgstr "{name}: {rating_range}"
 
 #. Spoken when jumping to a piece that is no longer on the board, e.g. "No
 #. white knight".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:626
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:627
 msgid "No {piece}"
 msgstr "Sem {piece}"
 
@@ -3150,7 +3150,7 @@ msgstr "Philidor: a torre na terceira fileira"
 #. Label for the list of positions of the chosen lesson. Title of the window
 #. with the position as text.
 #: addon/globalPlugins/chessStudy/graphical_interface/endgame_dialog.py:61
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:609
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:610
 msgid "Position"
 msgstr "Posição"
 
@@ -5060,7 +5060,7 @@ msgid "Editor actions"
 msgstr "Ações do editor"
 
 #. Spoken after the position was copied as FEN.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:618
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:619
 #: addon/globalPlugins/chessStudy/virtual_chessboard/editor_board.py:272
 msgid "FEN copied: {fen}"
 msgstr "FEN copiado: {fen}"
@@ -6057,48 +6057,48 @@ msgid "Details copied. Paste them in your message."
 msgstr "Detalhes copiados. Cole na sua mensagem."
 
 #. First line of the position as text when black is checkmated.
-#: addon/globalPlugins/chessStudy/position_text.py:64
+#: addon/globalPlugins/chessStudy/position_text.py:70
 msgid "Black is checkmated."
 msgstr "As pretas levaram xeque-mate."
 
 #. Heading of the black pieces in the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:40
+#: addon/globalPlugins/chessStudy/position_text.py:46
 msgid "Black pieces:"
 msgstr "Peças pretas:"
 
 #. First line of the position as text when black is to move and in check.
-#: addon/globalPlugins/chessStudy/position_text.py:72
+#: addon/globalPlugins/chessStudy/position_text.py:78
 msgid "Black to move, in check."
 msgstr "Vez das pretas, em xeque."
 
 #. First line of the position as text when black is to move.
-#: addon/globalPlugins/chessStudy/position_text.py:77
+#: addon/globalPlugins/chessStudy/position_text.py:83
 msgid "Black to move."
 msgstr "Vez das pretas."
 
 #. Line of the position as text; {square} is where the pawn would land, e.g.
 #. "d6".
-#: addon/globalPlugins/chessStudy/position_text.py:46
+#: addon/globalPlugins/chessStudy/position_text.py:52
 msgid "En passant possible on {square}."
 msgstr "En passant possível em {square}."
 
 #. Last line of the position as text; {fen} is the position in FEN.
-#: addon/globalPlugins/chessStudy/position_text.py:54
+#: addon/globalPlugins/chessStudy/position_text.py:60
 msgid "FEN: {fen}"
 msgstr "FEN: {fen}"
 
 #. Line of the position as text; {move} is the last move, e.g. "22... Nxf3+".
-#: addon/globalPlugins/chessStudy/position_text.py:32
+#: addon/globalPlugins/chessStudy/position_text.py:38
 msgid "Last move: {move}."
 msgstr "Último lance: {move}."
 
 #. Line of the position as text: both sides have the same material.
-#: addon/globalPlugins/chessStudy/position_text.py:136
+#: addon/globalPlugins/chessStudy/position_text.py:142
 msgid "Material: equal."
 msgstr "Material: igual."
 
 #. Line of the position as text when neither side can castle any more.
-#: addon/globalPlugins/chessStudy/position_text.py:124
+#: addon/globalPlugins/chessStudy/position_text.py:130
 msgid "Neither side can castle."
 msgstr "Nenhum lado pode mais rocar."
 
@@ -6110,70 +6110,70 @@ msgid "Position as text, D"
 msgstr "Posição em texto, D"
 
 #. Heading of the board described rank by rank, in the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:50
+#: addon/globalPlugins/chessStudy/position_text.py:56
 msgid "Rank by rank:"
 msgstr "Fileira por fileira:"
 
 #. A rank with no pieces in the rank by rank description; {rank} is its
 #. number.
-#: addon/globalPlugins/chessStudy/position_text.py:172
+#: addon/globalPlugins/chessStudy/position_text.py:178
 msgid "Rank {rank}: empty."
 msgstr "Fileira {rank}: vazia."
 
 #. A rank in the rank by rank description, e.g. "Rank 8: a8 black rook, e8
 #. black king."
-#: addon/globalPlugins/chessStudy/position_text.py:174
+#: addon/globalPlugins/chessStudy/position_text.py:180
 msgid "Rank {rank}: {pieces}."
 msgstr "Fileira {rank}: {pieces}."
 
 #. First line of the position as text in a stalemate.
-#: addon/globalPlugins/chessStudy/position_text.py:67
+#: addon/globalPlugins/chessStudy/position_text.py:73
 msgid "Stalemate."
 msgstr "Afogamento."
 
 #. First line of the position as text when white is checkmated.
-#: addon/globalPlugins/chessStudy/position_text.py:62
+#: addon/globalPlugins/chessStudy/position_text.py:68
 msgid "White is checkmated."
 msgstr "As brancas levaram xeque-mate."
 
 #. Heading of the white pieces in the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:37
+#: addon/globalPlugins/chessStudy/position_text.py:43
 msgid "White pieces:"
 msgstr "Peças brancas:"
 
 #. First line of the position as text when white is to move and in check.
-#: addon/globalPlugins/chessStudy/position_text.py:70
+#: addon/globalPlugins/chessStudy/position_text.py:76
 msgid "White to move, in check."
 msgstr "Vez das brancas, em xeque."
 
 #. First line of the position as text when white is to move.
-#: addon/globalPlugins/chessStudy/position_text.py:75
+#: addon/globalPlugins/chessStudy/position_text.py:81
 msgid "White to move."
 msgstr "Vez das brancas."
 
 #. One line of the pieces in the position as text, e.g. "Rook: a1, f1".
-#: addon/globalPlugins/chessStudy/position_text.py:92
+#: addon/globalPlugins/chessStudy/position_text.py:98
 msgid "{piece}: {squares}"
 msgstr "{piece}: {squares}"
 
 #. Line of the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:115
+#: addon/globalPlugins/chessStudy/position_text.py:121
 msgid "Black can still castle long."
 msgstr "As pretas ainda podem rocar longo."
 
 #. Line of the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:111
+#: addon/globalPlugins/chessStudy/position_text.py:117
 msgid "Black can still castle short and long."
 msgstr "As pretas ainda podem rocar curto e longo."
 
 #. Line of the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:113
+#: addon/globalPlugins/chessStudy/position_text.py:119
 msgid "Black can still castle short."
 msgstr "As pretas ainda podem rocar curto."
 
 #. Line of the position as text, e.g. "Material: Black is up 3 points." (pawn
 #. 1, knight and bishop 3, rook 5, queen 9).
-#: addon/globalPlugins/chessStudy/position_text.py:147
+#: addon/globalPlugins/chessStudy/position_text.py:153
 msgid "Material: Black is up {points} point."
 msgid_plural "Material: Black is up {points} points."
 msgstr[0] "Material: as pretas têm {points} ponto a mais."
@@ -6181,34 +6181,34 @@ msgstr[1] "Material: as pretas têm {points} pontos a mais."
 
 #. Line of the position as text, e.g. "Material: White is up 3 points." (pawn
 #. 1, knight and bishop 3, rook 5, queen 9).
-#: addon/globalPlugins/chessStudy/position_text.py:140
+#: addon/globalPlugins/chessStudy/position_text.py:146
 msgid "Material: White is up {points} point."
 msgid_plural "Material: White is up {points} points."
 msgstr[0] "Material: as brancas têm {points} ponto a mais."
 msgstr[1] "Material: as brancas têm {points} pontos a mais."
 
 #. Line of the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:109
+#: addon/globalPlugins/chessStudy/position_text.py:115
 msgid "White can still castle long."
 msgstr "As brancas ainda podem rocar longo."
 
 #. Line of the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:105
+#: addon/globalPlugins/chessStudy/position_text.py:111
 msgid "White can still castle short and long."
 msgstr "As brancas ainda podem rocar curto e longo."
 
 #. Line of the position as text.
-#: addon/globalPlugins/chessStudy/position_text.py:107
+#: addon/globalPlugins/chessStudy/position_text.py:113
 msgid "White can still castle short."
 msgstr "As brancas ainda podem rocar curto."
 
 #. One black piece in the rank by rank description, e.g. "a8 black rook".
-#: addon/globalPlugins/chessStudy/position_text.py:166
+#: addon/globalPlugins/chessStudy/position_text.py:172
 msgid "{square} black {piece}"
 msgstr "{square} {piece} das pretas"
 
 #. One white piece in the rank by rank description, e.g. "a1 white rook".
-#: addon/globalPlugins/chessStudy/position_text.py:163
+#: addon/globalPlugins/chessStudy/position_text.py:169
 msgid "{square} white {piece}"
 msgstr "{square} {piece} das brancas"
 
@@ -6290,6 +6290,32 @@ msgstr "Tática: {n} puzzles, {solved} certos."
 #: addon/globalPlugins/chessStudy/study_log.py:197
 msgid "{active} days with study since {first}, {minutes} min in all."
 msgstr "{active} dias com estudo desde {first}, {minutes} min ao todo."
+
+#. Spoken in the material count on a board without a player.
+#: addon/globalPlugins/chessStudy/material_text.py:86
+msgid "Black has the bishop pair."
+msgstr "Pretas têm o par de bispos."
+
+#. Material balance on a board without a player, in pawn units.
+#: addon/globalPlugins/chessStudy/material_text.py:70
+msgid "Black is up {points}."
+msgstr "Pretas estão com {points} a mais."
+
+#. Spoken in the material count on a board without a player.
+#: addon/globalPlugins/chessStudy/material_text.py:84
+msgid "White has the bishop pair."
+msgstr "Brancas têm o par de bispos."
+
+#. Material balance on a board without a player, in pawn units.
+#: addon/globalPlugins/chessStudy/material_text.py:68
+msgid "White is up {points}."
+msgstr "Brancas estão com {points} a mais."
+
+#. One line of the material count on a board without a player, e.g. "rooks:
+#. White 2, Black 1.".
+#: addon/globalPlugins/chessStudy/material_text.py:46
+msgid "{pieces}: White {white}, Black {black}."
+msgstr "{pieces}: Brancas {white}, Pretas {black}."
 
 #~ msgid "Material: {color} is up {points} point."
 #~ msgid_plural "Material: {color} is up {points} points."

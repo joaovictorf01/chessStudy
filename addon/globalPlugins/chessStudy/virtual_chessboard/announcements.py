@@ -17,7 +17,7 @@ import speech
 import speech.commands
 import ui
 
-from ..board_geometry import count_material
+from .. import material_text
 from ..i18n import _
 from ..paths import import_bundled
 from ..speaking import intersperse, speak_next
@@ -32,9 +32,9 @@ class AnnouncementsMixin:
 	prospective: typing.Any
 
 	@property
-	def material_side(self) -> bool:
-		"""Whose side M counts from: the player's, or White when no side is set. Boards may override."""
-		return self.prospective if self.prospective is not None else chess.WHITE
+	def material_side(self) -> typing.Optional[bool]:
+		"""Whose side M counts from: the player's, or None to name the colors. Boards without a fixed player override with None."""
+		return self.prospective
 
 	get_piece_name_at_square: typing.Any
 	spoken_square_name: typing.Any
@@ -75,45 +75,11 @@ class AnnouncementsMixin:
 	def announce_material(self):
 		"""Counts material from a snapshot of the board, type by type, and gives the balance.
 
-		No trade history: it's what's on the board right now, from the
-		perspective of whoever plays on this board (white when no side is set).
+		No trade history: it's what's on the board right now, from the player's
+		side, or by color on a board without a player (see material_text.py).
 		"""
-		me = self.material_side
-		material = count_material(self.board, me)
-		lines = [
-			# Translators: Plural piece name in the material count.
-			(_("queens"), *material.queens),
-			# Translators: Plural piece name in the material count.
-			(_("rooks"), *material.rooks),
-			# Translators: Bishops and knights together, in the material count.
-			(_("minor pieces"), *material.minor_pieces),
-			# Translators: Plural piece name in the material count.
-			(_("pawns"), *material.pawns),
-		]
-		balance = material.balance
-		# Translators: Heading of the material count announcement.
-		spoken_commands = [_("Material.")]
-		for label, mine, theirs in lines:
-			# Translators: One line of the material count, e.g. "rooks: 2 to 1.".
-			spoken_commands.append(
-				_("{pieces}: {mine} to {theirs}.").format(pieces=label, mine=mine, theirs=theirs),
-			)
-		if balance > 0:
-			# Translators: Material balance in the player's favor, in pawn units.
-			spoken_commands.append(_("You are up {points}.").format(points=balance))
-		elif balance < 0:
-			# Translators: Material balance against the player, in pawn units.
-			spoken_commands.append(_("You are down {points}.").format(points=abs(balance)))
-		else:
-			# Translators: Spoken when both sides have the same material.
-			spoken_commands.append(_("Material is even."))
-		if material.bishop_pair is True:
-			# Translators: Spoken in the material count.
-			spoken_commands.append(_("You have the bishop pair."))
-		elif material.bishop_pair is False:
-			# Translators: Spoken in the material count.
-			spoken_commands.append(_("Opponent has the bishop pair."))
-		speak_next(intersperse(spoken_commands, speech.commands.BreakCommand(150)))
+		sentences = material_text.material_sentences(self.board, self.material_side)
+		speak_next(intersperse(sentences, speech.commands.BreakCommand(150)))
 
 	def announce_player_overview(self, color):
 		square_set = itertools.chain(

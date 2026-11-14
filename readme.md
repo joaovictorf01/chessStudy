@@ -183,7 +183,7 @@ The commands of the game board (see "Keyboard commands on the board") work here 
 | R, N, B, Q, K, P | Jump to your next rook, knight, bishop, queen, king or pawn. When you do not own a side (human versus human, the analysis board) they jump to the pieces of the side to move. In the Board Editor they place pieces instead |
 | Shift + letter | Jump to the opponent's next piece of that type (or, when you do not own a side, the other side's) |
 | A | Which pieces attack the focused square |
-| M | Material count for both sides |
+| M | Material count for both sides: from your side in a game against the computer, a puzzle or an endgame; by color, White first, on the analysis board, in the editor, in a PGN replay and in a game between two people |
 | F1 / Shift+F1 | Overview of your pieces / of the opponent's pieces |
 | F2 / Shift+F2 | Remaining time on the clock of the side to move / of the other side |
 | F3 | The focused square and piece in IBCA notation |

@@ -8,6 +8,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Correções
 
+- **A contagem de material (M)** diz as cores nos tabuleiros sem jogador: o tabuleiro de análise, o editor, a reprodução de PGN e a partida entre duas pessoas agora dizem "torres: Brancas 2, Pretas 1" e "Brancas estão com 5 a mais". Antes contava pelas Brancas, ou pelo lado de baixo, e dizia "você", então quem estudava uma partida pelo lado das Pretas ouvia o saldo das Brancas como se fosse o seu. Na partida contra o computador, nos puzzles e nos finais continua contando pelo seu lado.
+
 - **A posição em texto (D)** agora diz as casas no seu estilo de notação de lances: com Anna, as peças, a casa do en passant e as linhas fileira por fileira dizem "eva 1" em vez de "e1", como o último lance já dizia; com NATO, "echo 1". O FEN continua como está.
 
 ## A fazer

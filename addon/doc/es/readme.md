@@ -183,7 +183,7 @@ Los comandos del tablero de partida (consulta "Comandos de teclado en el tablero
 | R, N, B, Q, K, P | Saltar a tu siguiente torre, caballo, alfil, dama, rey o peón. Cuando no llevas un bando (humano contra humano, el tablero de análisis) saltan a las piezas del bando que mueve. En el Editor de tablero, en cambio, colocan piezas |
 | Shift + letra | Saltar a la siguiente pieza de ese tipo del rival (o, cuando no llevas un bando, del otro bando) |
 | A | Qué piezas atacan la casilla enfocada |
-| M | Recuento de material de ambos bandos |
+| M | Recuento de material de ambos bandos: desde tu lado en la partida contra la computadora, los problemas y los finales; por colores, Blancas primero, en el tablero de análisis, el editor, la reproducción de PGN y la partida entre dos personas |
 | F1 / Shift+F1 | Resumen de tus piezas / de las piezas del rival |
 | F2 / Shift+F2 | Tiempo restante en el reloj del bando que mueve / del otro bando |
 | F3 | La casilla enfocada y su pieza en notación IBCA |

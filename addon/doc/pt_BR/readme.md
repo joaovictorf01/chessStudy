@@ -183,7 +183,7 @@ Os comandos do tabuleiro de partida (veja "Comandos de teclado no tabuleiro") ta
 | R, N, B, Q, K, P | Ir para a sua próxima torre, cavalo, bispo, dama, rei ou peão. Quando você não é dono de um lado (humano contra humano, tabuleiro de análise), vão para as peças do lado que tem a vez. No Editor de tabuleiro, elas colocam peças |
 | Shift + letra | Ir para a próxima peça daquele tipo do adversário (ou, quando você não é dono de um lado, do outro lado) |
 | A | Quais peças atacam a casa em foco |
-| M | Contagem de material dos dois lados |
+| M | Contagem de material dos dois lados: do seu lado na partida contra o computador, nos puzzles e nos finais; pelas cores, Brancas primeiro, no tabuleiro de análise, no editor, na reprodução de PGN e na partida entre duas pessoas |
 | F1 / Shift+F1 | Resumo das suas peças / das peças do adversário |
 | F2 / Shift+F2 | Tempo restante no relógio do lado que tem a vez / do outro lado |
 | F3 | A casa em foco e a peça, em notação IBCA |

@@ -152,8 +152,8 @@ class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
 
 	@property
 	def material_side(self):
-		# M counts from the side at the bottom of the board, which does not change every move.
-		return chess.BLACK if self._flipped else chess.WHITE
+		# No player here: M names the colors, whichever side is at the bottom.
+		return None
 
 	def leave_prompt(self):
 		if not self.draft.board.occupied:
