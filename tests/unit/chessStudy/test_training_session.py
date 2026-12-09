@@ -66,6 +66,18 @@ class TrainingSessionTestCase(unittest.TestCase):
 
 
 class TestDrawing(TrainingSessionTestCase):
+	def test_a_puzzle_attempted_before_comes_only_after_the_fresh_ones(self):
+		# The "hard" level holds hard1 and hard2. Attempt hard1 in one session...
+		first = self.session(trainer_preset="allThemes", challenge_level="hard", puzzle_id="hard1")
+		first.ensure_ready()
+		first.record_attempt("hard1", True, 0, 0, 1000)
+		# ...and every new session serves hard2 first, then hard1 when no fresh one is left.
+		for _ in range(5):
+			session = self.session(trainer_preset="allThemes", challenge_level="hard")
+			session.ensure_ready()
+			served = [puzzle.puzzle_id for puzzle in iter(session.next_puzzle, None)]
+			self.assertEqual(served, ["hard2", "hard1"])
+
 	def test_all_themes_serves_every_puzzle_once_then_ends(self):
 		session = self.session(trainer_preset="allThemes", challenge_level="hard")
 		session.ensure_ready()

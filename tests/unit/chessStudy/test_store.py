@@ -120,6 +120,20 @@ class TestPuzzles(StoreTestCase):
 			self.assertEqual(self.repository.random_puzzle(filters).id, "mid2")
 		self.assertIsNone(self.repository.random_puzzle(PuzzleFilters(min_rating=5000)))
 
+	def test_attempted_puzzles_can_be_left_out(self):
+		for puzzle_id, *_ in PUZZLES:
+			if puzzle_id != "mid2":
+				self.repository.record_attempt(
+					puzzle_id, solved=True, mistakes=0, hints_used=0, elapsed_ms=1000
+				)
+		fresh_only = PuzzleFilters(exclude_attempted=True)
+		for _ in range(10):
+			self.assertEqual(self.repository.random_puzzle(fresh_only).id, "mid2")
+		self.assertEqual(self.repository.adaptive_random_puzzle(fresh_only).id, "mid2")
+		self.repository.record_attempt("mid2", solved=False, mistakes=1, hints_used=0, elapsed_ms=1000)
+		self.assertIsNone(self.repository.random_puzzle(fresh_only))
+		self.assertIsNotNone(self.repository.random_puzzle(PuzzleFilters()))
+
 	def test_adaptive_uses_the_player_rating_window(self):
 		# Starting rating 1500, deviation 350: a window of 1550 +- 700 reaches
 		# everything except the extreme... here only hard2 (2300) falls outside

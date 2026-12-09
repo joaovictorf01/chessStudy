@@ -4,6 +4,8 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Improvements
 
+- **A new puzzle is one you have not tried before.** The draw used to avoid repeats only within a session, so a puzzle solved last week could come back as new. Now puzzles already attempted are left out while the plan and level still have untried ones; a missed one comes back through the review instead.
+
 - **Redo missed puzzles** in the Tactics dialog: a session with every puzzle in the review queue, whatever its day, never rated, that ends when they run out. The button's name says how many there are and how many are due today.
 
 - **A missed puzzle leaves the review after one clean review.** Missed one day, solved the next, done: it no longer comes back a second time three days later. The queue is worked out from your history, so puzzles that already have a clean review leave it as soon as this version opens.

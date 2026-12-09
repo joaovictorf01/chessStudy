@@ -4,6 +4,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
+- **Puzzle novo é um que você ainda não tentou.** O sorteio só evitava repetir dentro da mesma sessão, então um puzzle resolvido na semana passada podia voltar como novo. Agora os puzzles já tentados ficam de fora enquanto o plano e o nível ainda tiverem puzzles não tentados; o errado volta pela revisão.
+
 - **Refazer os errados** no diálogo de Táticas: uma sessão com todos os puzzles da fila de revisão, seja qual for o dia de cada um, sem valer rating, que termina quando eles acabam. O nome do botão diz quantos são e quantos são para hoje.
 
 - **O puzzle errado sai da revisão no primeiro acerto.** Errou num dia, acertou no outro, pronto: ele não volta mais uma segunda vez três dias depois. A fila é calculada do seu histórico, então os puzzles que já têm uma revisão limpa saem dela assim que esta versão abrir.

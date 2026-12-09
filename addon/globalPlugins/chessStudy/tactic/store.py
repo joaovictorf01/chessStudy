@@ -385,6 +385,10 @@ def _where_clause(filters: PuzzleFilters) -> tuple[str, list[object]]:
 		placeholders = ", ".join("?" for _ in filters.excluded_ids)
 		clauses.append(f"id NOT IN ({placeholders})")
 		params.extend(filters.excluded_ids)
+	if filters.exclude_attempted:
+		# Qualified: inside the subquery a bare `id` would be the attempt's own id.
+		# Cheap per row thanks to idx_attempts_puzzle_id.
+		clauses.append("NOT EXISTS (SELECT 1 FROM main.attempts WHERE main.attempts.puzzle_id = puzzles.id)")
 	return " AND ".join(clauses), params
 
 
@@ -469,6 +473,7 @@ def adaptive_random_puzzle(connection: sqlite3.Connection, filters: PuzzleFilter
 			theme_slugs=filters.theme_slugs,
 			min_popularity=filters.min_popularity,
 			excluded_ids=filters.excluded_ids,
+			exclude_attempted=filters.exclude_attempted,
 		)
 		puzzle = random_puzzle(connection, window)
 		if puzzle is not None:
@@ -480,6 +485,7 @@ def adaptive_random_puzzle(connection: sqlite3.Connection, filters: PuzzleFilter
 			theme_slugs=filters.theme_slugs,
 			min_popularity=filters.min_popularity,
 			excluded_ids=filters.excluded_ids,
+			exclude_attempted=filters.exclude_attempted,
 		),
 	)
 

@@ -38,6 +38,9 @@ class PuzzleFilters:
 	theme_slugs: tuple[str, ...] = ()
 	min_popularity: int | None = None
 	excluded_ids: tuple[str, ...] = ()
+	# Leave out the puzzles already attempted (rated) in the history: a missed
+	# one comes back through the review queue, a solved one is done.
+	exclude_attempted: bool = False
 
 
 @dataclass(frozen=True)

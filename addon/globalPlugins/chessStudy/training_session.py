@@ -241,13 +241,14 @@ class TrainingSession:
 		"""The player chose to go straight to new puzzles. The skipped ones stay due for the next session."""
 		self._reviews = []
 
-	def _filters(self, excluded_ids: tuple[str, ...] = ()) -> PuzzleFilters:
+	def _filters(self, excluded_ids: tuple[str, ...] = (), exclude_attempted: bool = False) -> PuzzleFilters:
 		return PuzzleFilters(
 			min_rating=self.selection.min_rating,
 			max_rating=self.selection.max_rating,
 			theme_slugs=parse_theme_filter(self.selection.theme_text),
 			min_popularity=self.selection.min_popularity,
 			excluded_ids=excluded_ids,
+			exclude_attempted=exclude_attempted,
 		)
 
 	# -- puzzle sequence --------------------------------------------------------
@@ -309,13 +310,20 @@ class TrainingSession:
 		if puzzle_id:
 			# Single-puzzle session: it comes out once, then the session ends.
 			return None if self._served else self.repository.get(puzzle_id)
-		filters = self._filters(excluded_ids)
-		if self.selection.adaptive:
-			# In adaptive mode the rating range doesn't come from the user's
-			# choice: it's derived from their rating on every draw, on the
-			# database side, where the rating lives.
-			return self.repository.adaptive_random_puzzle(filters)
-		return self.repository.random_puzzle(filters)
+		# First a puzzle never attempted before; only when the selection has run
+		# out of those (a narrow theme, the light database) one already seen.
+		for exclude_attempted in (True, False):
+			filters = self._filters(excluded_ids, exclude_attempted)
+			if self.selection.adaptive:
+				# In adaptive mode the rating range doesn't come from the user's
+				# choice: it's derived from their rating on every draw, on the
+				# database side, where the rating lives.
+				puzzle = self.repository.adaptive_random_puzzle(filters)
+			else:
+				puzzle = self.repository.random_puzzle(filters)
+			if puzzle is not None:
+				return puzzle
+		return None
 
 	# -- description ------------------------------------------------------------
 
