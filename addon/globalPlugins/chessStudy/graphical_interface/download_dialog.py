@@ -21,7 +21,7 @@ import ui
 from gui import guiHelper
 from logHandler import log
 
-from ..i18n import _
+from ..i18n import _, ngettext
 from ..tactic import download as puzzle_download
 from ..tactic.db import ADDON_DATA_DIRECTORY, PUZZLES_DB_NAME
 from .download_base import DownloadDialogBase, format_megabytes
@@ -99,6 +99,9 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		# Translators: Button that starts the download of the puzzle database.
 		self.downloadButton = buttons.addButton(self, wx.ID_OK, _("&Download"))
 		self.downloadButton.Disable()
+		# Enabled from the start: it is the way in for a machine that can't reach the download server.
+		# Translators: Button that installs a puzzle database (.db.gz) downloaded by hand in a browser.
+		self.installFileButton = buttons.addButton(self, wx.ID_ANY, _("&Install from file..."))
 		# Translators: Button that copies the technical details after the list of databases could not be fetched.
 		self.copyDetailsButton = buttons.addButton(self, wx.ID_ANY, _("&Copy details"))
 		# Shown only after a failure to fetch the list: until then there is nothing to copy.
@@ -109,6 +112,7 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		helper.addDialogDismissButtons(buttons)
 
 		self.Bind(wx.EVT_BUTTON, self.onDownload, self.downloadButton)
+		self.Bind(wx.EVT_BUTTON, self.onInstallFromFile, self.installFileButton)
 		self.Bind(wx.EVT_BUTTON, lambda event: copy_details(self._failure_details), self.copyDetailsButton)
 		self.Bind(wx.EVT_BUTTON, self.onCancel, self.cancelButton)
 		self.Bind(wx.EVT_RADIOBOX, self.onTierChanged, self.tierRadio)
@@ -165,7 +169,7 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		self.statusText.SetLabel(
 			# Translators: Shown when the list of available puzzle databases could not be downloaded; {reason} is the technical error.
 			_(
-				"Could not reach the download server. Check your internet connection and try again. Details: {reason}",
+				"Could not reach the download server. Check your internet connection and try again, or download the .db.gz in a browser and use Install from file. Details: {reason}",
 			).format(
 				# Translators: Stands in for the reason of a failed download when none is known.
 				reason=reason or _("unknown"),
@@ -223,6 +227,7 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		self.tierRadio.SetSelection(TIER_ORDER.index(default))
 		self.tierRadio.Enable()
 		self.downloadButton.Enable()
+		self.installFileButton.Enable()
 		self.onTierChanged(None)
 		self.Fit()
 		ui.message(status)
@@ -256,6 +261,7 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		if info is None or self._worker is not None:
 			return
 		self.downloadButton.Disable()
+		self.installFileButton.Disable()
 		self.tierRadio.Disable()
 		# Translators: Announced when the puzzle database download starts.
 		ui.message(
@@ -290,6 +296,53 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 			wx.CallAfter(self._finished_ok, info)
 
 		self.start_worker(work, "chessStudy.download")
+
+	def onInstallFromFile(self, event):
+		if self._worker is not None:
+			return
+		picker = wx.FileDialog(
+			self,
+			# Translators: Title of the file picker for a puzzle database downloaded by hand.
+			_("Choose the .db.gz, or all of its parts"),
+			# Translators: File type in the picker of a puzzle database downloaded by hand.
+			wildcard=_("Puzzle database (*.gz;*.part*)|*.gz;*.part*|All files (*.*)|*.*"),
+			style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST | wx.FD_MULTIPLE,
+		)
+		try:
+			if picker.ShowModal() != wx.ID_OK:
+				return
+			paths = [Path(path) for path in picker.GetPaths()]
+		finally:
+			picker.Destroy()
+		self.downloadButton.Disable()
+		self.installFileButton.Disable()
+		self.tierRadio.Disable()
+		ui.message(
+			ngettext(
+				# Translators: Announced when a puzzle database chosen by hand starts being installed.
+				"Installing from {count} file.",
+				"Installing from {count} files.",
+				len(paths),
+			).format(count=len(paths)),
+		)
+
+		def work():
+			try:
+				puzzle_download.install_from_files(
+					paths, self.target_path, progress=self._progress, cancel=self._cancel
+				)
+				wx.CallAfter(self._prepare_catalog_status)
+				self._rebuild_theme_catalog()
+			except puzzle_download.DownloadCancelled:
+				wx.CallAfter(self._finished_cancelled)
+				return
+			except Exception as error:  # DownloadError, or a bug or the disk: never leave the dialog waiting
+				log.error("chessStudy: installing the puzzle database from a file failed", exc_info=True)
+				wx.CallAfter(self._finished_failed, error)
+				return
+			wx.CallAfter(self._finished_ok, None)
+
+		self.start_worker(work, "chessStudy.installFromFile")
 
 	def _retrying(self, file: str, attempt: int, attempts: int, reason: str):
 		"""A part is being downloaded again: the progress goes back, so say why."""
@@ -341,11 +394,18 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		if not self:
 			return
 		self.gauge.SetValue(100)
-		# Translators: Message shown when the puzzle database was installed successfully.
-		message = _("The {name} puzzle database is installed: {count:,} puzzles.").format(
-			name=TIER_LABELS[info.tier],
-			count=info.puzzle_count,
-		)
+		if info is None:
+			# From a file: no manifest entry, so the name and count come from the database itself.
+			info = puzzle_download.installed_info(self.target_path)
+		if info is None:
+			# Translators: Message shown when a puzzle database without version information was installed from a file.
+			message = _("The puzzle database is installed.")
+		else:
+			# Translators: Message shown when the puzzle database was installed successfully.
+			message = _("The {name} puzzle database is installed: {count:,} puzzles.").format(
+				name=TIER_LABELS.get(info.tier, info.tier),
+				count=info.puzzle_count,
+			)
 		# Translators: Title of the message about the puzzle database.
 		show_message(message, _("Puzzle Database"), parent=self)
 		if self.on_installed is not None:
@@ -363,6 +423,7 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		self.gauge.SetValue(0)
 		self.tierRadio.Enable()
 		self.downloadButton.Enable()
+		self.installFileButton.Enable()
 
 	def _finished_failed(self, error: Exception):
 		self._worker = None
@@ -381,3 +442,4 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		self.gauge.SetValue(0)
 		self.tierRadio.Enable()
 		self.downloadButton.Enable()
+		self.installFileButton.Enable()

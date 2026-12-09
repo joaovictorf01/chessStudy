@@ -14,6 +14,7 @@ import hashlib
 import http.server
 import json
 import os
+import sqlite3
 import tempfile
 import threading
 import unittest
@@ -262,3 +263,72 @@ class TestUpdateAvailable(unittest.TestCase):
 	def test_newer_base_means_update(self):
 		installed = dl.InstalledInfo("light", 1, "Thu, 19 Mar 2026 03:47:38 GMT", "2026-03-19T00:00:00+00:00")
 		self.assertTrue(dl.update_available(self._manifest("Wed, 09 Sep 2026 17:40:14 GMT"), installed))
+
+
+class TestInstallFromFiles(unittest.TestCase):
+	"""A .db.gz downloaded by hand in a browser, whole or in its parts."""
+
+	PART_SIZE = 4096
+
+	def setUp(self):
+		from .test_store import PUZZLES_SCHEMA
+
+		self.tmp = tempfile.TemporaryDirectory()
+		self.root = Path(self.tmp.name)
+		db = self.root / "built.db"
+		connection = sqlite3.connect(db)
+		connection.executescript(PUZZLES_SCHEMA)
+		# Random bytes don't compress: enough of them to make more than ten parts.
+		connection.execute("CREATE TABLE padding (blob BLOB)")
+		connection.execute("INSERT INTO padding VALUES (?)", (os.urandom(60_000),))
+		connection.commit()
+		connection.close()
+		self.db_bytes = db.read_bytes()
+		self.gz = gzip.compress(self.db_bytes, compresslevel=1)
+		self.target = self.root / "installed" / "puzzles.db"
+
+	def tearDown(self):
+		self.tmp.cleanup()
+
+	def split(self):
+		parts = []
+		for index, start in enumerate(range(0, len(self.gz), self.PART_SIZE), 1):
+			path = self.root / f"puzzles-full.db.gz.part{index}"
+			path.write_bytes(self.gz[start : start + self.PART_SIZE])
+			parts.append(path)
+		self.assertGreater(len(parts), 10, "the fixture needs part10 to test the order")
+		return parts
+
+	def test_a_whole_file_is_installed(self):
+		source = self.root / "puzzles-light.db.gz"
+		source.write_bytes(self.gz)
+		dl.install_from_files([source], self.target)
+		self.assertEqual(self.target.read_bytes(), self.db_bytes)
+
+	def test_parts_join_in_number_order_whatever_order_they_were_picked(self):
+		parts = self.split()
+		dl.install_from_files(sorted(parts, key=lambda path: path.name), self.target)
+		self.assertEqual(self.target.read_bytes(), self.db_bytes)
+		self.assertEqual(
+			[path.name for path in dl.ordered_parts(reversed(parts))][8:11],
+			["puzzles-full.db.gz.part9", "puzzles-full.db.gz.part10", "puzzles-full.db.gz.part11"],
+		)
+
+	def test_a_missing_part_fails_and_leaves_the_old_database(self):
+		self.target.parent.mkdir(parents=True)
+		self.target.write_bytes(b"old")
+		parts = self.split()
+		with self.assertRaises(dl.DownloadError):
+			dl.install_from_files(parts[:-1], self.target)
+		self.assertEqual(self.target.read_bytes(), b"old")
+		self.assertFalse(self.target.with_name("puzzles.db.part").exists())
+
+	def test_not_a_gz_or_not_a_puzzle_database_is_refused(self):
+		plain = self.root / "notes.db.gz"
+		plain.write_bytes(b"not gzip at all")
+		other = self.root / "other.db.gz"
+		other.write_bytes(gzip.compress(b"gzip, but not SQLite"))
+		for source in (plain, other):
+			with self.subTest(source=source.name), self.assertRaises(dl.DownloadError):
+				dl.install_from_files([source], self.target)
+		self.assertFalse(self.target.exists())

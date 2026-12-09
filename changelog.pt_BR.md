@@ -4,6 +4,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
+- **Instalar de arquivo...** no diálogo da base de puzzles: para o computador em que o NVDA não alcança o servidor de download mas o navegador alcança. Baixe o `puzzles-light.db.gz`, ou todas as partes da completa, na versão da base de puzzles, e escolha os arquivos; as partes se juntam na ordem certa, seja qual for a ordem em que foram escolhidas. O add-on confere se o arquivo está inteiro e se é uma base de puzzles antes de trocar a instalada.
+
 - **Puzzle novo é um que você ainda não tentou.** O sorteio só evitava repetir dentro da mesma sessão, então um puzzle resolvido na semana passada podia voltar como novo. Agora os puzzles já tentados ficam de fora enquanto o plano e o nível ainda tiverem puzzles não tentados; o errado volta pela revisão.
 
 - **Refazer os errados** no diálogo de Táticas: uma sessão com todos os puzzles da fila de revisão, seja qual for o dia de cada um, sem valer rating, que termina quando eles acabam. O nome do botão diz quantos são e quantos são para hoje.
@@ -25,10 +27,6 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 - **A contagem de material (M)** diz as cores nos tabuleiros sem jogador: o tabuleiro de análise, o editor, a reprodução de PGN e a partida entre duas pessoas agora dizem "torres: Brancas 2, Pretas 1" e "Brancas estão com 5 a mais". Antes contava pelas Brancas, ou pelo lado de baixo, e dizia "você", então quem estudava uma partida pelo lado das Pretas ouvia o saldo das Brancas como se fosse o seu. Na partida contra o computador, nos puzzles e nos finais continua contando pelo seu lado.
 
 - **A posição em texto (D)** agora diz as casas no seu estilo de notação de lances: com Anna, as peças, a casa do en passant e as linhas fileira por fileira dizem "eva 1" em vez de "e1", como o último lance já dizia; com NATO, "echo 1". O FEN continua como está.
-
-## A fazer
-
-- Download de puzzles: aceitar um `.db.gz` baixado à mão no navegador (pra máquina que não alcança o GitHub pelo add-on). Primeiro relato: 21-09-2026, "não foi possível alcançar o servidor de download".
 
 # Chess Study 2.1.0
 

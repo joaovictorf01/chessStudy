@@ -15,6 +15,7 @@ import email.utils
 import hashlib
 import json
 import os
+import re
 import threading
 import time
 import urllib.error
@@ -324,6 +325,81 @@ def download_tier(
 		partial.unlink(missing_ok=True)
 		raise DownloadError("download: the file is not a puzzle database")
 
+	try:
+		partial.replace(target_path)
+	except OSError as error:
+		partial.unlink(missing_ok=True)
+		raise DownloadError(f"install: {error}") from error
+	return target_path
+
+
+_PART_SUFFIX = re.compile(r"\.part(\d+)$", re.IGNORECASE)
+
+
+def ordered_parts(paths) -> list[Path]:
+	"""The files of a database in the order they join: `x.db.gz.part2` before `x.db.gz.part10`."""
+
+	def key(path: Path):
+		match = _PART_SUFFIX.search(path.name)
+		return (path.name[: match.start()] if match else path.name, int(match.group(1)) if match else 0)
+
+	return sorted((Path(path) for path in paths), key=key)
+
+
+def install_from_files(
+	paths,
+	target_path: Path,
+	progress: ProgressCallback | None = None,
+	cancel: threading.Event | None = None,
+) -> Path:
+	"""Install a `.db.gz` the user downloaded by hand, in one file or in its parts.
+
+	For a machine that can't reach GitHub from NVDA but can from a browser.
+	There is no manifest to check against, so the checks are the ones the file
+	carries: the gzip stream must end whole (its own CRC and length), and the
+	result must be a puzzle database. As with a download, `.part` only
+	replaces the current database once both pass.
+	"""
+	files = ordered_parts(paths)
+	if not files:
+		raise DownloadError("install: no file chosen")
+	target_path = Path(target_path)
+	target_path.parent.mkdir(parents=True, exist_ok=True)
+	partial = target_path.with_name(target_path.name + ".part")
+	total = sum(path.stat().st_size for path in files)
+	inflater = zlib.decompressobj(16 + zlib.MAX_WBITS)
+	done = 0
+	try:
+		with partial.open("wb") as out:
+			if progress:
+				progress(0, total)
+			for path in files:
+				with path.open("rb") as source:
+					while chunk := source.read(CHUNK):
+						if cancel is not None and cancel.is_set():
+							raise DownloadCancelled()
+						out.write(inflater.decompress(chunk))
+						done += len(chunk)
+						if progress:
+							progress(done, total)
+			out.write(inflater.flush())
+		if not inflater.eof:
+			raise DownloadError("install: the file ends early; a part may be missing")
+	except DownloadCancelled:
+		partial.unlink(missing_ok=True)
+		raise
+	except DownloadError:
+		partial.unlink(missing_ok=True)
+		raise
+	except (OSError, zlib.error) as error:
+		partial.unlink(missing_ok=True)
+		raise DownloadError(f"install: not a .db.gz puzzle database, or a damaged one ({error})") from error
+
+	from .db import is_puzzles_database
+
+	if not is_puzzles_database(partial):
+		partial.unlink(missing_ok=True)
+		raise DownloadError("install: the file is not a puzzle database")
 	try:
 		partial.replace(target_path)
 	except OSError as error:

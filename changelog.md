@@ -4,6 +4,8 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Improvements
 
+- **Install from file...** in the puzzle database dialog: for a computer where NVDA can't reach the download server but a browser can. Download `puzzles-light.db.gz`, or all the parts of the complete one, from the puzzle database release, and choose them; the parts join in the right order whatever order they are picked in. The file is checked to be whole and a puzzle database before it replaces the installed one.
+
 - **A new puzzle is one you have not tried before.** The draw used to avoid repeats only within a session, so a puzzle solved last week could come back as new. Now puzzles already attempted are left out while the plan and level still have untried ones; a missed one comes back through the review instead.
 
 - **Redo missed puzzles** in the Tactics dialog: a session with every puzzle in the review queue, whatever its day, never rated, that ends when they run out. The button's name says how many there are and how many are due today.
@@ -25,10 +27,6 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 - **The material count (M)** names the colors on boards without a player: the analysis board, the editor, a PGN replay and a game between two people now say "rooks: White 2, Black 1" and "White is up 5". It used to count from White's side, or from the side at the bottom, and say "you", so studying a game from Black's side heard White's balance as yours. In a game against the computer, a puzzle or an endgame it still counts from your side.
 
 - **The position as text (D)** now names the squares in your move notation style: with Anna, the pieces, the en passant square and the rank by rank lines say "eva 1" instead of "e1", as the last move already did; with NATO, "echo 1". The FEN stays as it is.
-
-## To do
-
-- Puzzle download: accept a `.db.gz` downloaded by hand in the browser (for machines that cannot reach GitHub from the add-on). First report: 21-09-2026, "could not reach the download server".
 
 # Chess Study 2.1.0
 

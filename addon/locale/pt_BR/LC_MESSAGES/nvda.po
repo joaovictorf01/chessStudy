@@ -19,7 +19,7 @@ msgid "&Browse..."
 msgstr "&Procurar..."
 
 #. Button that cancels the download or closes the dialog.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:108
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:111
 #: addon/globalPlugins/chessStudy/graphical_interface/tablebase_dialog.py:114
 msgid "&Cancel"
 msgstr "&Cancelar"
@@ -27,7 +27,7 @@ msgstr "&Cancelar"
 #. Button that starts the download of the puzzle database. Button that starts
 #. the tablebase download.
 #: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:100
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:189
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:193
 #: addon/globalPlugins/chessStudy/graphical_interface/tablebase_dialog.py:112
 msgid "&Download"
 msgstr "&Baixar"
@@ -69,7 +69,7 @@ msgid "A comfortable middle ground for daily training."
 msgstr "Um meio-termo confortável para o treino diário."
 
 #. Shown when a newer puzzle database than the installed one is available.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:198
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:202
 msgid "A newer Lichess base of {when} is available."
 msgstr "Há uma base do Lichess mais nova, de {when}."
 
@@ -120,7 +120,7 @@ msgid "Attacked by"
 msgstr "Atacada por"
 
 #. Shown when a puzzle database is available and none is installed.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:195
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:199
 msgid "Available: Lichess base of {when}."
 msgstr "Disponível: base do Lichess de {when}."
 
@@ -208,7 +208,7 @@ msgid "Challenge level"
 msgstr "Nível de desafio"
 
 #. Part of the session description, e.g. "Challenge: Intermediate".
-#: addon/globalPlugins/chessStudy/training_session.py:334
+#: addon/globalPlugins/chessStudy/training_session.py:342
 msgid "Challenge: {level}"
 msgstr "Desafio: {level}"
 
@@ -402,19 +402,19 @@ msgid "Do&wnload or update..."
 msgstr "Bai&xar ou atualizar..."
 
 #. Shown after the user cancels the puzzle database download.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:360
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:417
 msgid "Download cancelled."
 msgstr "Download cancelado."
 
 #. Announced after the download, while the list of puzzle themes is being
 #. prepared.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:325
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:375
 msgid "Download complete. Preparing the theme catalog, this takes a moment..."
 msgstr ""
 "Download concluído. Preparando o catálogo de temas, isso leva um momento..."
 
 #. Announced when the puzzle database download starts.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:262
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:268
 msgid "Downloading {name}, {size}."
 msgstr "Baixando {name}, {size}."
 
@@ -574,18 +574,18 @@ msgid "Illegal move"
 msgstr "Lance ilegal"
 
 #. Shown when a puzzle database exists but carries no version information.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:125
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:129
 msgid "Installed: a puzzle database of unknown version."
 msgstr "Instalada: uma base de puzzles de versão desconhecida."
 
 #. Shown when no puzzle database is installed yet.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:127
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:131
 msgid "Installed: none. Tactics need a puzzle database to work."
 msgstr "Instalada: nenhuma. As táticas precisam de uma base de puzzles."
 
 #. Describes the installed puzzle database, e.g. "Installed: Light, 745,164
 #. puzzles, Lichess base of 2026-09."
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:132
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:136
 msgid "Installed: {tier}, {count:,} puzzles, Lichess base of {when}."
 msgstr "Instalada: {tier}, {count:,} puzzles, base do Lichess de {when}."
 
@@ -664,7 +664,7 @@ msgid "Material."
 msgstr "Material."
 
 #. Part of the session description.
-#: addon/globalPlugins/chessStudy/training_session.py:344
+#: addon/globalPlugins/chessStudy/training_session.py:352
 msgid "Minimum popularity: {popularity}"
 msgstr "Popularidade mínima: {popularity}"
 
@@ -950,8 +950,8 @@ msgstr ""
 #. database download dialog.
 #: addon/globalPlugins/chessStudy/__init__.py:240
 #: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:49
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:350
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:376
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:407
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:434
 msgid "Puzzle Database"
 msgstr "Base de puzzles"
 
@@ -971,7 +971,7 @@ msgid "Puzzle ID mode"
 msgstr "Modo de ID de puzzle"
 
 #. Session description when one puzzle was opened by id.
-#: addon/globalPlugins/chessStudy/training_session.py:329
+#: addon/globalPlugins/chessStudy/training_session.py:337
 msgid "Puzzle ID {puzzle_id}"
 msgstr "Puzzle de ID {puzzle_id}"
 
@@ -1287,7 +1287,7 @@ msgstr "Esse lance não resolve a tática."
 
 #. Message shown when the puzzle database download failed. Message shown when
 #. the tablebase download failed.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:372
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:430
 #: addon/globalPlugins/chessStudy/graphical_interface/tablebase_dialog.py:191
 msgid "The download failed: {reason}"
 msgstr "O download falhou: {reason}"
@@ -1328,7 +1328,7 @@ msgid "The theme catalog could not be built."
 msgstr "Não foi possível montar o catálogo de temas."
 
 #. Message shown when the puzzle database was installed successfully.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:345
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:402
 msgid "The {name} puzzle database is installed: {count:,} puzzles."
 msgstr "A base de puzzles {name} está instalada: {count:,} puzzles."
 
@@ -1360,7 +1360,7 @@ msgstr ""
 "Temas: {count} em jogo, escolhidos pelo plano de treino e não pelo nível."
 
 #. Part of the session description, e.g. "Themes: Fork, Pin".
-#: addon/globalPlugins/chessStudy/training_session.py:339
+#: addon/globalPlugins/chessStudy/training_session.py:347
 msgid "Themes: {themes}"
 msgstr "Temas: {themes}"
 
@@ -1427,7 +1427,7 @@ msgid "Training plan"
 msgstr "Plano de treino"
 
 #. Part of the session description, e.g. "Training plan: Fundamentals".
-#: addon/globalPlugins/chessStudy/training_session.py:332
+#: addon/globalPlugins/chessStudy/training_session.py:340
 msgid "Training plan: {plan}"
 msgstr "Plano de treino: {plan}"
 
@@ -1440,7 +1440,7 @@ msgstr "UCI: g1f3"
 #. the puzzle details: the puzzle rating. Part of the puzzle details: the
 #. Lichess popularity score. Part of the puzzle details: how many times it was
 #. played on Lichess.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:171
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:175
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:360
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:762
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:766
@@ -1525,7 +1525,7 @@ msgid "You have the bishop pair."
 msgstr "Você tem o par de bispos."
 
 #. Shown when the installed puzzle database is already the latest.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:201
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:205
 msgid "Your puzzle database is up to date (Lichess base of {when})."
 msgstr "Sua base de puzzles está atualizada (base do Lichess de {when})."
 
@@ -1622,7 +1622,7 @@ msgstr "{minutes} minutos restantes para as {color}"
 
 #. One choice of puzzle database: name, puzzle count, download size and disk
 #. size.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:215
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:219
 msgid "{name}: {count:,} puzzles, {download} to download, {disk} on disk"
 msgstr "{name}: {count:,} puzzles, {download} para baixar, {disk} no disco"
 
@@ -4141,30 +4141,20 @@ msgstr ""
 
 #. Label of the download button after the list of databases could not be
 #. fetched.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:178
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:182
 msgid "&Try again"
 msgstr "&Tentar de novo"
 
 #. First status of the download dialog, while the list of databases is
 #. fetched. Status while the list of databases is fetched again.
 #: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:68
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:248
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:253
 msgid ""
 "Checking for the latest puzzle database. Please wait: the choices and the "
 "Download button come alive when the list arrives."
 msgstr ""
 "Buscando a base de puzzles mais recente. Aguarde: as opções e o botão Baixar"
 " ficam disponíveis quando a lista chegar."
-
-#. Shown when the list of available puzzle databases could not be downloaded;
-#. {reason} is the technical error.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:167
-msgid ""
-"Could not reach the download server. Check your internet connection and try "
-"again. Details: {reason}"
-msgstr ""
-"Não foi possível alcançar o servidor de download. Verifique sua conexão com "
-"a internet e tente de novo. Detalhe: {reason}"
 
 #. Spoken when the chosen PGN file cannot be read, followed by the error.
 #: addon/globalPlugins/chessStudy/__init__.py:660
@@ -4250,7 +4240,7 @@ msgstr ""
 
 #. Announced when a piece of the download has to be fetched again; {reason} is
 #. the technical error.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:305
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:355
 msgid ""
 "{file} did not arrive whole (attempt {attempt} of {attempts}: {reason}). "
 "Downloading it again."
@@ -6026,7 +6016,7 @@ msgstr ""
 #. Button that copies the technical details after the list of databases could
 #. not be fetched. Button of an error message: copies the technical details to
 #. paste in a report.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:103
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:106
 #: addon/globalPlugins/chessStudy/graphical_interface/messages.py:60
 msgid "&Copy details"
 msgstr "&Copiar detalhes"
@@ -6324,7 +6314,7 @@ msgstr ""
 
 #. Session description when redoing the missed puzzles, e.g. "Missed puzzles:
 #. 12".
-#: addon/globalPlugins/chessStudy/training_session.py:325
+#: addon/globalPlugins/chessStudy/training_session.py:333
 msgid "Missed puzzles: {count}"
 msgstr "Puzzles errados: {count}"
 
@@ -6349,6 +6339,55 @@ msgid "Redo missed puzzles: {total}, {due} due today"
 msgid_plural "Redo missed puzzles: {total}, {due} due today"
 msgstr[0] "Refazer os errados: {total}, {due} para hoje"
 msgstr[1] "Refazer os errados: {total}, {due} para hoje"
+
+#. Button that installs a puzzle database (.db.gz) downloaded by hand in a
+#. browser.
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:104
+msgid "&Install from file..."
+msgstr "&Instalar de arquivo..."
+
+#. Title of the file picker for a puzzle database downloaded by hand.
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:306
+msgid "Choose the .db.gz, or all of its parts"
+msgstr "Escolha o .db.gz, ou todas as partes dele"
+
+#. Shown when the list of available puzzle databases could not be downloaded;
+#. {reason} is the technical error.
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:171
+msgid ""
+"Could not reach the download server. Check your internet connection and try "
+"again, or download the .db.gz in a browser and use Install from file. "
+"Details: {reason}"
+msgstr ""
+"Não foi possível alcançar o servidor de download. Verifique sua conexão com "
+"a internet e tente de novo, ou baixe o .db.gz num navegador e use Instalar "
+"de arquivo. Detalhe: {reason}"
+
+#. Announced when a puzzle database chosen by hand starts being installed.
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:318
+msgid "Installing from {count} file."
+msgid_plural "Installing from {count} files."
+msgstr[0] "Instalando a partir de {count} arquivo."
+msgstr[1] "Instalando a partir de {count} arquivos."
+
+#. File type in the picker of a puzzle database downloaded by hand.
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:308
+msgid "Puzzle database (*.gz;*.part*)|*.gz;*.part*|All files (*.*)|*.*"
+msgstr ""
+"Base de puzzles (*.gz;*.part*)|*.gz;*.part*|Todos os arquivos (*.*)|*.*"
+
+#. Message shown when a puzzle database without version information was
+#. installed from a file.
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:399
+msgid "The puzzle database is installed."
+msgstr "A base de puzzles está instalada."
+
+#~ msgid ""
+#~ "Could not reach the download server. Check your internet connection and try "
+#~ "again. Details: {reason}"
+#~ msgstr ""
+#~ "Não foi possível alcançar o servidor de download. Verifique sua conexão com "
+#~ "a internet e tente de novo. Detalhe: {reason}"
 
 #~ msgid ""
 #~ "A missed puzzle comes back the next day; two clean reviews in a row, days "
