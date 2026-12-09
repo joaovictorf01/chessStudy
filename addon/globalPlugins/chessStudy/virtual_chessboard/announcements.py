@@ -66,7 +66,7 @@ class AnnouncementsMixin:
 				# Translators: One attacker of a square, e.g. "knight at f3".
 				_("{piece} at {square}").format(
 					piece=self.get_piece_name_at_square(attacking_square),
-					square=chess.square_name(attacking_square),
+					square=self.spoken_square_name(attacking_square),
 				),
 				speech.commands.BreakCommand(350),
 			]
