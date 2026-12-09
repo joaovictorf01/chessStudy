@@ -1,7 +1,6 @@
 # coding: utf-8
 # pyright: basic
 
-import datetime
 import functools
 import time
 
@@ -611,16 +610,6 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		elif outcome.firm:
 			# Translators: Spoken after a clean review that makes the puzzle firm.
 			spoken.append(_("Clean review. This one is firm: it leaves the review queue."))
-		elif outcome.clean and outcome.due is not None:
-			days = max(1, (outcome.due - datetime.date.today()).days)
-			spoken.append(
-				ngettext(
-					# Translators: Spoken after a clean review; the puzzle returns once more before it is firm.
-					"Clean review. It comes back in {days} day for the last check.",
-					"Clean review. It comes back in {days} days for the last check.",
-					days,
-				).format(days=days),
-			)
 		elif self._attempt.settled_by_mistake:
 			# Translators: Spoken when a review is finished after a wrong move.
 			spoken.append(_("Solved after a mistake: it comes back tomorrow."))

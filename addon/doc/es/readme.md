@@ -90,7 +90,7 @@ El rating, los intentos y su historial se guardan en `tactic.db`, en la carpeta 
 
 Un problema que fallaste -- una jugada equivocada, una pista, o la solución jugada con Control+Intro -- vuelve al día siguiente. Cuando se abre una sesión de táctica y hay repasos pendientes, van primero: hasta 3, los más antiguos primero, sean cuales sean el plan de entrenamiento y el nivel. Cada uno se anuncia como repaso y nunca puntúa: ya viste la solución una vez, así que un rating por él mediría memoria, no táctica.
 
-Un repaso limpio (todas las jugadas encontradas, ninguna pista) trae el problema una vez más, tres días después. El segundo repaso limpio seguido lo deja firme y sale de la cola. Un repaso con un resbalón vuelve a empezar: regresa al día siguiente.
+Un repaso limpio (todas las jugadas encontradas, ninguna pista) deja el problema firme y sale de la cola: fallado un día, resuelto al siguiente, listo. Un repaso con un resbalón lo trae de vuelta al día siguiente.
 
 Control+N o Siguiente problema durante un repaso pregunta si quieres saltar los repasos, con No como opción predeterminada; Sí pasa directamente a problemas nuevos, y los saltados siguen pendientes. Control+F2 cuenta los repasos limpios de la sesión aparte de los problemas nuevos, y Mi estudio muestra la cola.
 

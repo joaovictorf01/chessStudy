@@ -43,28 +43,22 @@ class TestBuildQueue(unittest.TestCase):
 		self.assertEqual(queue.items, ())
 		self.assertEqual(queue.firm, 0)
 
-	def test_two_clean_reviews_days_apart_make_it_firm(self):
-		events = [event("a", 0, clean=False), event("a", 1, clean=True, is_review=True)]
-		queue = build_queue(events)
-		(item,) = queue.items
-		self.assertEqual(item.clean_streak, 1)
-		self.assertEqual(item.due, DAY + datetime.timedelta(days=4))
-		queue = build_queue([*events, event("a", 4, clean=True, is_review=True)])
+	def test_one_clean_review_makes_it_firm(self):
+		queue = build_queue([event("a", 0, clean=False), event("a", 1, clean=True, is_review=True)])
 		self.assertEqual(queue.items, ())
 		self.assertEqual(queue.firm, 1)
-		self.assertEqual(FIRM_AFTER, 2)
+		self.assertEqual(FIRM_AFTER, 1)
 
 	def test_a_slip_in_a_review_starts_over(self):
 		queue = build_queue(
 			[
 				event("a", 0, clean=False),
-				event("a", 1, clean=True, is_review=True),
-				event("a", 4, clean=False, is_review=True),
+				event("a", 1, clean=False, is_review=True),
 			],
 		)
 		(item,) = queue.items
 		self.assertEqual(item.clean_streak, 0)
-		self.assertEqual(item.due, DAY + datetime.timedelta(days=5))
+		self.assertEqual(item.due, DAY + datetime.timedelta(days=2))
 		# The day it was first missed is kept: it orders the queue, oldest first.
 		self.assertEqual(item.missed_on, DAY)
 
@@ -73,7 +67,6 @@ class TestBuildQueue(unittest.TestCase):
 			[
 				event("a", 0, clean=False),
 				event("a", 1, clean=True, is_review=True),
-				event("a", 4, clean=True, is_review=True),
 				event("a", 10, clean=False),
 			],
 		)
@@ -89,10 +82,11 @@ class TestBuildQueue(unittest.TestCase):
 
 	def test_outcome_after_a_review(self):
 		queue = build_queue([event("a", 0, clean=False), event("a", 1, clean=True, is_review=True)])
-		outcome = outcome_for(queue, "a", clean=True)
+		self.assertTrue(outcome_for(queue, "a", clean=True).firm)
+		missed_again = build_queue([event("a", 0, clean=False), event("a", 1, clean=False, is_review=True)])
+		outcome = outcome_for(missed_again, "a", clean=False)
 		self.assertFalse(outcome.firm)
-		self.assertEqual(outcome.clean_streak, 1)
-		self.assertTrue(outcome_for(build_queue([]), "a", clean=True).firm)
+		self.assertEqual(outcome.due, DAY + datetime.timedelta(days=2))
 
 
 class ReviewDatabaseTestCase(unittest.TestCase):
@@ -181,17 +175,14 @@ class TestStoreQueue(ReviewDatabaseTestCase):
 		after = self.repository.rating()
 		self.assertEqual((before.rating, before.rated_attempts), (after.rating, after.rated_attempts))
 		self.assertTrue(outcome.clean)
-		self.assertEqual(outcome.clean_streak, 1)
-		self.assertFalse(outcome.firm)
 
-	def test_second_clean_review_is_firm(self):
+	def test_first_clean_review_is_firm(self):
 		self.miss("easy1")
 		self.backdate(1)
-		self.repository.record_review("easy1", True, 0, 0, False, 1000)
-		self.backdate(3)
 		outcome = self.repository.record_review("easy1", True, 0, 0, False, 1000)
 		self.assertTrue(outcome.firm)
 		self.assertEqual(self.repository.review_queue().firm, 1)
+		self.assertEqual(self.repository.review_queue().items, ())
 
 	def test_a_review_with_a_hint_is_not_clean(self):
 		self.miss("easy1")
@@ -299,7 +290,7 @@ class TestStudyLogReviews(ReviewDatabaseTestCase):
 			today = datetime.date.today()
 			queue = study_log.review_queue(connection)
 			lines = study_log.render_reviews(queue, today)
-			self.assertEqual(lines[0], "In the queue: 1 due today, 1 waiting for their day. Firm: 0.")
+			self.assertEqual(lines[0], "In the queue: 1 due today, 0 waiting for their day. Firm: 1.")
 			(summary,) = [s for s in study_log.daily_summaries(connection, 1, today)]
 			self.assertEqual((summary.reviews, summary.reviews_clean, summary.reviews_ms), (1, 1, 120000))
 			self.assertIn("reviews: 1, 1 clean, 2 min", study_log.render_days([summary])[0])

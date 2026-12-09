@@ -90,7 +90,7 @@ O rating, as tentativas e o histórico delas ficam em `tactic.db`, na pasta de c
 
 Um puzzle que você errou -- um lance errado, uma dica, ou a solução jogada com Control+Enter -- volta no dia seguinte. Quando uma sessão de táticas abre e há revisões para hoje, elas vêm primeiro: até 3, as mais antigas primeiro, seja qual for o plano de treino e o nível. Cada uma é anunciada como revisão e nunca vale rating: você já viu a solução uma vez, então um rating por ela mediria memória, não tática.
 
-Uma revisão limpa (todos os lances encontrados, nenhuma dica) traz o puzzle de volta mais uma vez, três dias depois. A segunda revisão limpa seguida o deixa firme, e ele sai da fila. Uma revisão com um deslize recomeça: volta no dia seguinte.
+Uma revisão limpa (todos os lances encontrados, nenhuma dica) deixa o puzzle firme, e ele sai da fila: errou num dia, acertou no outro, pronto. Uma revisão com um deslize o traz de volta no dia seguinte.
 
 Control+N ou Próximo puzzle durante uma revisão pergunta se você quer pular as revisões, com Não como padrão; Sim vai direto para puzzles novos, e os pulados continuam pendentes. O Control+F2 conta as revisões limpas da sessão separadas dos puzzles novos, e o Meu estudo mostra a fila.
 

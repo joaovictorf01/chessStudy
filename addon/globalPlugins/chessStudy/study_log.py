@@ -297,7 +297,7 @@ def render_reviews(queue: ReviewQueue, today: datetime.date) -> list[str]:
 		),
 		# Translators: Explains the review queue in the study log.
 		_(
-			"A missed puzzle comes back the next day; two clean reviews in a row, days apart, make it firm. Up to {count} reviews open each tactics session.",
+			"A missed puzzle comes back the next day; one clean review makes it firm and it leaves the queue. Up to {count} reviews open each tactics session.",
 		).format(count=REVIEWS_PER_SESSION),
 	]
 

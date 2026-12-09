@@ -4,6 +4,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
+- **O puzzle errado sai da revisão no primeiro acerto.** Errou num dia, acertou no outro, pronto: ele não volta mais uma segunda vez três dias depois. A fila é calculada do seu histórico, então os puzzles que já têm uma revisão limpa saem dela assim que esta versão abrir.
+
 - **O rating de táticas percebe a pausa.** Cada dia sem puzzle valendo rating deixa o rating um pouco menos certo, como o Glicko-2 prevê: o número fica onde estava, mas depois de uma pausa longa os primeiros puzzles o mexem mais e o nível adaptativo sorteia numa faixa mais larga, até reencontrar o seu nível. Depois de dois ou três meses parado, o rating volta a aparecer como provisório. Para quem treina todo dia, quase nada muda.
 
 - **Os puzzles não entregam mais os temas.** A ação **Objetivo do puzzle** saiu da barra do Tab: ela dizia os temas antes de você olhar a posição, e isso pula a parte mais difícil, perceber que existe uma tática. O puzzle agora abre dizendo de quem é a vez, como no Lichess. Os temas são ditos quando o puzzle é resolvido, logo depois de "Tática resolvida"; com ele aberto, são a primeira dica (Control+H), que conta como erro e manda o puzzle para a revisão. Os detalhes do puzzle (Control+F1) deixam os temas de fora até ele ser resolvido.

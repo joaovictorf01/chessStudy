@@ -90,7 +90,7 @@ The rating, the attempts and their history live in `tactic.db` in your NVDA conf
 
 A puzzle you missed -- a wrong move, a hint, or the solution played with Control+Enter -- comes back the next day. When a tactics session opens and reviews are due, they come first: up to 3, the oldest first, whatever the training plan and level. Each is announced as a review and is never rated: you have seen the solution once, so a rating for it would measure memory, not tactics.
 
-A clean review (every move found, no hint) brings the puzzle back once more, three days later. The second clean review in a row makes it firm and it leaves the queue. A review with a slip starts over: back the next day.
+A clean review (every move found, no hint) makes the puzzle firm and it leaves the queue: missed one day, solved the next, done. A review with a slip brings it back the next day again.
 
 Control+N or Next puzzle during a review asks whether to skip the reviews, with No as the default; Yes goes straight to new puzzles, and the skipped ones stay due. Control+F2 counts the session's clean reviews apart from the new puzzles, and My Study shows the queue.
 

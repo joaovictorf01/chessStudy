@@ -5,9 +5,9 @@
 
 A puzzle enters the queue when a rated attempt went wrong: a wrong move, a
 hint, or the solution revealed with Control+Enter. It comes back the next day.
-A clean review (solved with no wrong move, no hint, nothing revealed) moves it
-three days further; the second clean review in a row makes it firm and it
-leaves the queue. A review with a slip starts the count over, back the next day.
+A clean review (solved with no wrong move, no hint, nothing revealed) makes it
+firm and it leaves the queue: missed one day, solved the next, done. A review
+with a slip brings it back the next day again.
 
 Nothing here is stored as state: the queue is worked out from the history
 every time, so it can never drift from what actually happened. Reviews never
@@ -24,7 +24,9 @@ import datetime
 from typing import Iterable
 
 # Days until the puzzle comes back, indexed by how many clean reviews in a row it has.
-REVIEW_INTERVALS_DAYS = (1, 3)
+# One entry: the first clean review is enough (decided 03-11-2026; it used to be
+# two, three days apart). A longer tuple brings spaced checks back.
+REVIEW_INTERVALS_DAYS = (1,)
 # Clean reviews in a row that make a puzzle firm.
 FIRM_AFTER = len(REVIEW_INTERVALS_DAYS)
 # At most this many reviews open a session, oldest first; the rest wait for the next one.
