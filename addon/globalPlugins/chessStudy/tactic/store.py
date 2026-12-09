@@ -628,9 +628,9 @@ def review_queue(connection: sqlite3.Connection) -> review.ReviewQueue:
 def due_review_puzzles(
 	connection: sqlite3.Connection,
 	today: datetime.date,
-	limit: int,
+	limit: int | None,
 ) -> list[Puzzle]:
-	"""The puzzles due for review today, oldest first, at most `limit`.
+	"""The puzzles due for review today, oldest first, at most `limit` (None: all of them).
 
 	A puzzle missing from the installed database (missed with the complete one,
 	the light one installed now) is passed over; it stays in the queue for the
@@ -641,7 +641,7 @@ def due_review_puzzles(
 		puzzle = get(connection, item.puzzle_id)
 		if puzzle is not None:
 			puzzles.append(puzzle)
-			if len(puzzles) >= limit:
+			if limit is not None and len(puzzles) >= limit:
 				break
 	return puzzles
 

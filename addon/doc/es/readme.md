@@ -92,6 +92,8 @@ Un problema que fallaste -- una jugada equivocada, una pista, o la solución jug
 
 Un repaso limpio (todas las jugadas encontradas, ninguna pista) deja el problema firme y sale de la cola: fallado un día, resuelto al siguiente, listo. Un repaso con un resbalón lo trae de vuelta al día siguiente.
 
+Para rehacer los problemas fallados cuando quieras, sin esperar su día, usa **Rehacer los fallados** en el diálogo de Táctica. Su nombre dice cuántos hay y cuántos son para hoy. La sesión sirve solo esos, sin puntuar, y termina cuando se acaban; Control+N pasa al siguiente. Uno limpio sale de la cola, como en todo repaso.
+
 Control+N o Siguiente problema durante un repaso pregunta si quieres saltar los repasos, con No como opción predeterminada; Sí pasa directamente a problemas nuevos, y los saltados siguen pendientes. Control+F2 cuenta los repasos limpios de la sesión aparte de los problemas nuevos, y Mi estudio muestra la cola.
 
 ### Comandos de teclado en el tablero de problemas

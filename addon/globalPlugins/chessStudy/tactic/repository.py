@@ -72,7 +72,7 @@ class PuzzleRepository:
 				revealed,
 			)
 
-	def due_review_puzzles(self, today: datetime.date, limit: int) -> list[Puzzle]:
+	def due_review_puzzles(self, today: datetime.date, limit: int | None) -> list[Puzzle]:
 		with self._open() as (store, connection):
 			return store.due_review_puzzles(connection, today, limit)
 

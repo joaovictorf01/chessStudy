@@ -92,6 +92,8 @@ Um puzzle que você errou -- um lance errado, uma dica, ou a solução jogada co
 
 Uma revisão limpa (todos os lances encontrados, nenhuma dica) deixa o puzzle firme, e ele sai da fila: errou num dia, acertou no outro, pronto. Uma revisão com um deslize o traz de volta no dia seguinte.
 
+Para refazer os puzzles errados quando quiser, sem esperar o dia de cada um, use **Refazer os errados** no diálogo de Táticas. O nome do botão diz quantos são e quantos são para hoje. A sessão serve só eles, sem valer rating, e termina quando eles acabam; Control+N passa para o próximo. Acertou limpo, ele sai da fila, como em toda revisão.
+
 Control+N ou Próximo puzzle durante uma revisão pergunta se você quer pular as revisões, com Não como padrão; Sim vai direto para puzzles novos, e os pulados continuam pendentes. O Control+F2 conta as revisões limpas da sessão separadas dos puzzles novos, e o Meu estudo mostra a fila.
 
 ### Comandos de teclado no tabuleiro de puzzle

@@ -20,7 +20,7 @@ from chessStudy.tactic.review import (
 	build_queue,
 	outcome_for,
 )
-from chessStudy.training_session import TrainingOptions, TrainingSession
+from chessStudy.training_session import TrainingOptions, TrainingSession, missed_puzzles, redo_missed_label
 
 from .test_store import PUZZLES, PUZZLES_SCHEMA
 
@@ -259,6 +259,44 @@ class TestSessionServesReviewsFirst(ReviewDatabaseTestCase):
 		puzzle = session.next_puzzle()
 		assert puzzle is not None
 		self.assertEqual((puzzle.puzzle_id, puzzle.review), ("easy1", False))
+
+
+class TestRedoMissed(ReviewDatabaseTestCase):
+	def session(self, **options):
+		options.setdefault("db_path", str(self.puzzles_path))
+		return TrainingSession(TrainingOptions(redo_missed=True, **options), history_path=self.history_path)
+
+	def test_serves_every_missed_puzzle_whatever_its_day_then_ends(self):
+		for puzzle_id in ("easy1", "easy2", "mid1", "mid2", "hard1"):
+			self.miss(puzzle_id)
+		# Missed today: none is due yet, and more than a normal session's limit.
+		session = self.session()
+		session.ensure_ready()
+		self.assertEqual(session.reviews_total, 5)
+		served = [session.next_puzzle() for _ in range(5)]
+		self.assertTrue(all(puzzle is not None and puzzle.review for puzzle in served))
+		self.assertIsNone(session.next_puzzle())
+		self.assertEqual(session.describe_filters(), "Missed puzzles: 5")
+
+	def test_nothing_missed_is_an_error_the_dialog_can_show(self):
+		with self.assertRaises(LookupError):
+			self.session().ensure_ready()
+
+	def test_the_button_says_how_many(self):
+		self.miss("easy1")
+		self.miss("easy2")
+		self.backdate(1)
+		self.miss("mid1")
+		queue = missed_puzzles(self.history_path)
+		self.assertEqual(
+			redo_missed_label(queue, datetime.date.today()), "Redo missed puzzles: 3, 2 due today"
+		)
+		self.assertEqual(
+			redo_missed_label(
+				missed_puzzles(Path(self.history_dir.name) / "empty.db"), datetime.date.today()
+			),
+			"Redo missed puzzles: none",
+		)
 
 
 class TestSessionStats(unittest.TestCase):

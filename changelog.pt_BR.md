@@ -4,6 +4,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
+- **Refazer os errados** no diálogo de Táticas: uma sessão com todos os puzzles da fila de revisão, seja qual for o dia de cada um, sem valer rating, que termina quando eles acabam. O nome do botão diz quantos são e quantos são para hoje.
+
 - **O puzzle errado sai da revisão no primeiro acerto.** Errou num dia, acertou no outro, pronto: ele não volta mais uma segunda vez três dias depois. A fila é calculada do seu histórico, então os puzzles que já têm uma revisão limpa saem dela assim que esta versão abrir.
 
 - **O rating de táticas percebe a pausa.** Cada dia sem puzzle valendo rating deixa o rating um pouco menos certo, como o Glicko-2 prevê: o número fica onde estava, mas depois de uma pausa longa os primeiros puzzles o mexem mais e o nível adaptativo sorteia numa faixa mais larga, até reencontrar o seu nível. Depois de dois ou três meses parado, o rating volta a aparecer como provisório. Para quem treina todo dia, quase nada muda.

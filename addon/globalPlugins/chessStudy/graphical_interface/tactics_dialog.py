@@ -9,14 +9,18 @@ filters, because asking for a puzzle by id is asking for that exact puzzle
 comes from `TacticsSetupMixin`, shared with the preferences panel.
 """
 
+import dataclasses
+import datetime
+
 import wx
 import gui
 from gui import guiHelper
+from logHandler import log
 
 from ..addon_config import TacticsDefaults, get_tactics_defaults, save_tactics_defaults
 from ..i18n import _
 from ..theme_catalog import parse_theme_filter
-from ..training_session import TrainingOptions
+from ..training_session import TrainingOptions, missed_puzzles, redo_missed_label
 from ..trainer import uses_custom_themes
 from .tactics_setup import TacticsSetupMixin
 
@@ -76,6 +80,25 @@ class TacticsOptionsDialog(TacticsSetupMixin, gui.SettingsDialog):
 		)
 		helper.addItem(self.saveDefaultsCheckbox)
 
+		# The count lives in the button's name: it is what the screen reader says on focus.
+		try:
+			missed = missed_puzzles()
+		except Exception as error:
+			log.warning("chessStudy: could not read the missed puzzles: %s", error)
+			missed = None
+		self.redoMissedButton = wx.Button(
+			self,
+			-1,
+			redo_missed_label(missed, datetime.date.today())
+			if missed is not None
+			# Translators: Button of the tactics dialog when the history could not be read.
+			else _("Redo missed puzzles: unavailable"),
+		)
+		# Enabled with none too: a disabled button is skipped by Tab, and the count would never be heard.
+		self.redoMissedButton.Enable(missed is not None)
+		helper.addItem(self.redoMissedButton)
+		self.Bind(wx.EVT_BUTTON, self.onRedoMissed, self.redoMissedButton)
+
 		self._bind_shared_events()
 		self.Bind(wx.EVT_TEXT, self.onPuzzleIdChanged, self.puzzleIdTextCtrl)
 
@@ -131,6 +154,12 @@ class TacticsOptionsDialog(TacticsSetupMixin, gui.SettingsDialog):
 			challenge_level=self._challenge_id(),
 			custom_theme_text=self._theme_filter_text,
 		)
+
+	def onRedoMissed(self, event):
+		"""Opens a session with every missed puzzle, then closes like OK, without saving the setup."""
+		options = dataclasses.replace(self.get_options(), puzzle_id="", redo_missed=True)
+		self.callback(options)
+		gui.SettingsDialog.onOk(self, event)
 
 	def onOk(self, event):
 		options = self.get_options()

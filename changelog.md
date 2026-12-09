@@ -4,6 +4,8 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Improvements
 
+- **Redo missed puzzles** in the Tactics dialog: a session with every puzzle in the review queue, whatever its day, never rated, that ends when they run out. The button's name says how many there are and how many are due today.
+
 - **A missed puzzle leaves the review after one clean review.** Missed one day, solved the next, done: it no longer comes back a second time three days later. The queue is worked out from your history, so puzzles that already have a clean review leave it as soon as this version opens.
 
 - **The tactics rating notices a break.** Each day without a rated puzzle makes the rating a little less certain, as Glicko-2 intends: the number stays where it was, but after a long break the first puzzles move it more and the adaptive level draws from a wider range, until it finds your level again. After two or three months away the rating shows as provisional again. Training every day, almost nothing changes.

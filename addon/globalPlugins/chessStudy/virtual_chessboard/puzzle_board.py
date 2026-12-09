@@ -164,7 +164,13 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 
 	@property
 	def review_in_progress(self) -> bool:
-		"""A review puzzle is on the board and not finished yet."""
+		"""A review puzzle is on the board and not finished yet.
+
+		Not when redoing the missed puzzles: there every puzzle is a review, and
+		Control+N simply moves to the next one, as in a normal session.
+		"""
+		if self.session.options.redo_missed:
+			return False
 		return self.puzzle is not None and self.puzzle.review and self.current_expected_move is not None
 
 	@property

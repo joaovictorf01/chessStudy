@@ -17,11 +17,11 @@ from concurrent.futures import Future
 from pathlib import Path
 
 from .paths import import_bundled
-from .i18n import _
+from .i18n import _, ngettext
 from .tactic.db import is_puzzles_database, resolve_default_db_path
 from .tactic.models import AttemptResult, AttemptStats, Puzzle, PuzzleFilters, RatingSummary
 from .tactic.repository import PuzzleRepository
-from .tactic.review import REVIEWS_PER_SESSION, ReviewOutcome
+from .tactic.review import REVIEWS_PER_SESSION, ReviewOutcome, ReviewQueue
 from .theme_catalog import describe_theme_filter, parse_theme_filter
 from .theme_names import theme_description, theme_label
 from .trainer import (
@@ -98,6 +98,9 @@ class TrainingOptions:
 	trainer_preset: str = DEFAULT_TRAINER_PRESET_ID
 	challenge_level: str = DEFAULT_CHALLENGE_ID
 	custom_theme_text: str = ""
+	# Redo the missed puzzles: the whole review queue, whatever each one's day,
+	# and nothing else. Never rated, like every review.
+	redo_missed: bool = False
 
 	@property
 	def single_puzzle_id(self) -> str:
@@ -146,6 +149,33 @@ def default_training_options() -> TrainingOptions:
 	)
 
 
+def missed_puzzles(history_path: Path | None = None) -> ReviewQueue:
+	"""The review queue, read from the player's history alone (no puzzle database needed)."""
+	from . import study_log
+	from .endgame import log as endgame_log
+	from .tactic.db import HISTORY_DB_PATH
+
+	connection = endgame_log.open_log(history_path or HISTORY_DB_PATH)
+	try:
+		return study_log.review_queue(connection)
+	finally:
+		connection.close()
+
+
+def redo_missed_label(queue: ReviewQueue, today: datetime.date) -> str:
+	"""The Redo missed puzzles button, with the count in its name so it is heard on focus."""
+	total = len(queue.items)
+	if not total:
+		# Translators: Button of the tactics dialog when no puzzle is waiting to be redone.
+		return _("Redo missed puzzles: none")
+	return ngettext(
+		# Translators: Button of the tactics dialog, e.g. "Redo missed puzzles: 12, 3 due today".
+		"Redo missed puzzles: {total}, {due} due today",
+		"Redo missed puzzles: {total}, {due} due today",
+		total,
+	).format(total=total, due=len(queue.due(today)))
+
+
 class TrainingSession:
 	def __init__(self, options: TrainingOptions, history_path: Path | None = None):
 		"""`history_path` exists only so tests don't touch the user's real history."""
@@ -171,6 +201,12 @@ class TrainingSession:
 		"""Raises FileNotFoundError with no database, and LookupError when no puzzle matches the options."""
 		if self.repository is None:
 			raise FileNotFoundError("Tactics database not found.")
+		if self.options.redo_missed:
+			self._load_reviews(datetime.date.max, limit=None)
+			if not self._reviews:
+				# Translators: Error shown when Redo missed puzzles finds none in the installed database.
+				raise LookupError(_("No missed puzzles to redo."))
+			return
 		puzzle_id = self.options.single_puzzle_id
 		if puzzle_id:
 			if self.repository.get(puzzle_id) is None:
@@ -182,10 +218,15 @@ class TrainingSession:
 			raise LookupError(_("No puzzles found for the selected filters."))
 		self._load_reviews()
 
-	def _load_reviews(self) -> None:
-		"""The misses due today open the session, whatever its plan: a missed pattern is worth it at any level."""
+	def _load_reviews(
+		self, today: datetime.date | None = None, limit: int | None = REVIEWS_PER_SESSION
+	) -> None:
+		"""The misses due today open the session, whatever its plan: a missed pattern is worth it at any level.
+
+		Redoing the missed puzzles loads them all instead: no day, no limit.
+		"""
 		assert self.repository is not None
-		self._reviews = self.repository.due_review_puzzles(datetime.date.today(), REVIEWS_PER_SESSION)
+		self._reviews = self.repository.due_review_puzzles(today or datetime.date.today(), limit)
 		self.reviews_total = len(self._reviews)
 		self.reviews_served = 0
 		# Kept out of the random draws, so a new puzzle is never one waiting its review turn.
@@ -217,6 +258,9 @@ class TrainingSession:
 			puzzle = self._reviews.pop(0)
 			self.reviews_served += 1
 			return PuzzleInfo.from_puzzle(puzzle, review=True)
+		if self.options.redo_missed:
+			# Only the missed puzzles: when they run out, the session ends.
+			return None
 		future, self._prefetched = self._prefetched, None
 		if future is not None:
 			# If the thread has already finished, this returns right away; if
@@ -242,7 +286,12 @@ class TrainingSession:
 		back. That's a difference of a few points within a window of hundreds,
 		and the cost of waiting on the database on every Control+N was bigger.
 		"""
-		if self._prefetched is not None or self.repository is None or self.options.single_puzzle_id:
+		if (
+			self._prefetched is not None
+			or self.repository is None
+			or self.options.single_puzzle_id
+			or self.options.redo_missed
+		):
 			return
 		from .concurrency import THREADED_EXECUTOR
 
@@ -271,6 +320,9 @@ class TrainingSession:
 	# -- description ------------------------------------------------------------
 
 	def describe_filters(self) -> str:
+		if self.options.redo_missed:
+			# Translators: Session description when redoing the missed puzzles, e.g. "Missed puzzles: 12".
+			return _("Missed puzzles: {count}").format(count=self.reviews_total)
 		puzzle_id = self.options.single_puzzle_id
 		if puzzle_id:
 			# Translators: Session description when one puzzle was opened by id.

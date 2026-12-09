@@ -92,6 +92,8 @@ A puzzle you missed -- a wrong move, a hint, or the solution played with Control
 
 A clean review (every move found, no hint) makes the puzzle firm and it leaves the queue: missed one day, solved the next, done. A review with a slip brings it back the next day again.
 
+To redo the missed puzzles whenever you want, without waiting for their day, use **Redo missed puzzles** in the Tactics dialog. Its name says how many there are and how many are due today. The session serves only them, never rated, and ends when they run out; Control+N moves to the next one. A clean one leaves the queue, as in any review.
+
 Control+N or Next puzzle during a review asks whether to skip the reviews, with No as the default; Yes goes straight to new puzzles, and the skipped ones stay due. Control+F2 counts the session's clean reviews apart from the new puzzles, and My Study shows the queue.
 
 ### Keyboard commands on the puzzle board
