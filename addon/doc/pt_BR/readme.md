@@ -102,10 +102,10 @@ Control+N ou Próximo puzzle durante uma revisão pergunta se você quer pular a
 | Control+R | Tentar de novo o puzzle atual (não vale rating) |
 | Control+H | Dica: primeiro os temas, depois a casa de origem, depois a de destino |
 | Control+Enter (duas vezes) | Jogar o lance esperado |
-| Control+F1 | Detalhes do puzzle: o id do puzzle, rating, popularidade, número de jogadas, temas, tags de abertura, e se a partida de origem está disponível no Lichess |
+| Control+F1 | Detalhes do puzzle: o id do puzzle, rating, popularidade, número de jogadas, temas (só depois de resolvido: com o puzzle aberto, eles custam uma dica), tags de abertura, e se a partida de origem está disponível no Lichess |
 | Control+F2 | Estado da sessão: resolvidos, erros, dicas |
 | Control+Shift+R | O seu rating de táticas atual |
-| Tab / Shift+Tab | As ações de treino: Digitar lance..., Posição em texto, Repetir a instrução, Objetivo do puzzle, Dica, Detalhes do puzzle, Estado da sessão, Reiniciar o puzzle, Próximo puzzle, Voltar ao tabuleiro |
+| Tab / Shift+Tab | As ações de treino: Digitar lance..., Posição em texto, Repetir a instrução, Dica, Detalhes do puzzle, Estado da sessão, Reiniciar o puzzle, Próximo puzzle, Voltar ao tabuleiro |
 | Escape | Sair do treino. Pergunta antes; um puzzle em que você não mexeu não é contado |
 
 Os comandos do tabuleiro de partida (veja "Comandos de teclado no tabuleiro") também funcionam no tabuleiro de puzzle, menos o Control+D, que aqui não faz nada, e o F2 / Shift+F2, que dizem "Sem controle de tempo".

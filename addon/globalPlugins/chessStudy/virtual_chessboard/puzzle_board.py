@@ -145,8 +145,6 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 				# Translators: Button of the tactics actions bar.
 				(_("Repeat instruction"), self.repeat_current_instruction),
 				# Translators: Button of the tactics actions bar.
-				(_("Puzzle goal"), self.announce_puzzle_goal),
-				# Translators: Button of the tactics actions bar.
 				(_("Hint"), self.speak_hint),
 				# Translators: Button of the tactics actions bar.
 				(_("Puzzle details"), self.announce_puzzle_info),
@@ -547,6 +545,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 				# Translators: Spoken when a puzzle is solved.
 				_("Tactic solved."),
 				speech.commands.BreakCommand(120),
+				*self._themes_speech(),
 				*self._solved_rating_speech(),
 				# Translators: Spoken after a puzzle ends: how to go on.
 				_("Control+N loads another puzzle."),
@@ -558,6 +557,21 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 				_("Control+R restarts this one."),
 			],
 		)
+
+	def _themes_speech(self):
+		"""The puzzle's themes, said once it is over.
+
+		Not before: knowing the theme gives away half the puzzle, so while it is
+		open the themes cost a hint (Control+H), as in Lichess.
+		"""
+		puzzle = self.puzzle
+		if puzzle is None or not puzzle.themes:
+			return []
+		return [
+			# Translators: Part of the puzzle details: its tactical themes.
+			_("Themes: {themes}.").format(themes=", ".join(theme.label for theme in puzzle.themes)),
+			speech.commands.BreakCommand(120),
+		]
 
 	# -- rating ---------------------------------------------------------------
 
@@ -724,36 +738,20 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			],
 		)
 
-	def announce_puzzle_goal(self):
-		if self.puzzle is None:
-			# Translators: Spoken when a puzzle action is used before a puzzle is on the board.
-			ui.message(_("No puzzle loaded."))
-			return
-		color_name = self.game_announcer.color_name(self.prospective)
-		messages = [
-			# Translators: The puzzle goal; {color} is white or black.
-			_("Goal: find the best continuation for {color}.").format(color=color_name),
-		]
-		if self.puzzle.themes:
-			messages.extend(
-				[
-					speech.commands.BreakCommand(100),
-					# Translators: Part of the puzzle goal: its tactical themes.
-					_("This puzzle trains {themes}.").format(
-						themes=", ".join(theme.label for theme in self.puzzle.themes[:3]),
-					),
-				],
-			)
-		speak_next(messages)
-
 	def announce_puzzle_info(self):
 		puzzle = self.puzzle
 		if puzzle is None:
 			# Translators: Spoken when a puzzle action is used before a puzzle is on the board.
 			ui.message(_("No puzzle loaded."))
 			return
-		# Translators: Puzzle details when the puzzle has no themes.
-		theme_names = ", ".join(theme.label for theme in puzzle.themes) or _("No themes")
+		if self.current_expected_move is not None:
+			# Translators: Part of the puzzle details while the puzzle is not solved yet.
+			themes_text = _("Themes: said when the puzzle is solved, or with Control+H.")
+		else:
+			# Translators: Puzzle details when the puzzle has no themes.
+			theme_names = ", ".join(theme.label for theme in puzzle.themes) or _("No themes")
+			# Translators: Part of the puzzle details: its tactical themes.
+			themes_text = _("Themes: {themes}.").format(themes=theme_names)
 		spoken_msgs = [
 			# Translators: Part of the puzzle details: the Lichess puzzle id.
 			_("Puzzle {puzzle_id}.").format(puzzle_id=puzzle.puzzle_id),
@@ -771,8 +769,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 				plays=puzzle.nb_plays if puzzle.nb_plays is not None else _("unknown"),
 			),
 			speech.commands.BreakCommand(100),
-			# Translators: Part of the puzzle details: its tactical themes.
-			_("Themes: {themes}.").format(themes=theme_names),
+			themes_text,
 		]
 		if puzzle.opening_tags:
 			spoken_msgs.extend(

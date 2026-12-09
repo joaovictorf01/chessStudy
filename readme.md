@@ -102,10 +102,10 @@ Control+N or Next puzzle during a review asks whether to skip the reviews, with 
 | Control+R | Retry the current puzzle (not rated) |
 | Control+H | Hint: first the themes, then the origin square, then the destination |
 | Control+Enter (twice) | Play the expected move |
-| Control+F1 | Puzzle details: the puzzle id, rating, popularity, number of plays, themes, opening tags, and whether the source game is available on Lichess |
+| Control+F1 | Puzzle details: the puzzle id, rating, popularity, number of plays, themes (only once the puzzle is solved: while it is open, they cost a hint), opening tags, and whether the source game is available on Lichess |
 | Control+F2 | Session status: solved, mistakes, hints |
 | Control+Shift+R | Your current tactics rating |
-| Tab / Shift+Tab | The training actions: Type a move..., Position as text, Repeat instruction, Puzzle goal, Hint, Puzzle details, Session status, Restart puzzle, Next puzzle, Back to board |
+| Tab / Shift+Tab | The training actions: Type a move..., Position as text, Repeat instruction, Hint, Puzzle details, Session status, Restart puzzle, Next puzzle, Back to board |
 | Escape | Leave training. It asks first; a puzzle you have not touched is not counted |
 
 The commands of the game board (see "Keyboard commands on the board") work on the puzzle board too, except Control+D, which does nothing here, and F2 / Shift+F2, which say "No Time Control".

@@ -102,10 +102,10 @@ Control+N o Siguiente problema durante un repaso pregunta si quieres saltar los 
 | Control+R | Reintentar el problema actual (no puntúa) |
 | Control+H | Pista: primero los temas, luego la casilla de origen, luego la de destino |
 | Control+Intro (dos veces) | Jugar la jugada esperada |
-| Control+F1 | Detalles del problema: el id del problema, el rating, la popularidad, el número de veces jugado, los temas, las etiquetas de apertura y si la partida de origen está disponible en Lichess |
+| Control+F1 | Detalles del problema: el id del problema, el rating, la popularidad, el número de veces jugado, los temas (solo una vez resuelto: con el problema abierto, cuestan una pista), las etiquetas de apertura y si la partida de origen está disponible en Lichess |
 | Control+F2 | Estado de la sesión: resueltos, errores, pistas |
 | Control+Shift+R | Tu rating de táctica actual |
-| Tab / Shift+Tab | Las acciones de entrenamiento: Escribir jugada..., Posición en texto, Repetir instrucción, Objetivo del problema, Pista, Detalles del problema, Estado de la sesión, Reiniciar problema, Siguiente problema, Volver al tablero |
+| Tab / Shift+Tab | Las acciones de entrenamiento: Escribir jugada..., Posición en texto, Repetir instrucción, Pista, Detalles del problema, Estado de la sesión, Reiniciar problema, Siguiente problema, Volver al tablero |
 | Escape | Salir del entrenamiento. Pregunta antes; un problema que no has tocado no se cuenta |
 
 Los comandos del tablero de partida (consulta "Comandos de teclado en el tablero") también funcionan en el tablero de problemas, salvo Control+D, que aquí no hace nada, y F2 / Shift+F2, que dicen "Sin control de tiempo".
