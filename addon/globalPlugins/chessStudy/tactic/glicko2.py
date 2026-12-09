@@ -174,7 +174,7 @@ def update(
 	)
 
 
-def decay(player: Rating, periods: float, tau: float = DEFAULT_TAU) -> Rating:
+def decay(player: Rating, periods: float) -> Rating:
 	"""Increase the deviation for inactivity, without touching the rating.
 
 	`periods` is how many rating periods have passed with no attempt at all.
@@ -189,16 +189,3 @@ def decay(player: Rating, periods: float, tau: float = DEFAULT_TAU) -> Rating:
 	# before any attempt at all, which makes no sense.
 	deviation = min(phi_new * SCALE, DEFAULT_DEVIATION)
 	return dataclasses.replace(player, deviation=deviation)
-
-
-def expected_score(player: Rating, puzzle_rating: float, puzzle_deviation: float) -> float:
-	"""Chance the player solves this puzzle, between 0 and 1.
-
-	The same computation `update` does internally, exposed for adaptive
-	selection: to train effectively, look for a puzzle with a chance close to
-	fifty-fifty, where there is the most to learn.
-	"""
-	mu = (player.rating - CENTER) / SCALE
-	mu_j = (puzzle_rating - CENTER) / SCALE
-	phi_j = max(puzzle_deviation, 1.0) / SCALE
-	return _expected(mu, mu_j, phi_j)

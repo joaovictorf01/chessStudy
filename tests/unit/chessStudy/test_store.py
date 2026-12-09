@@ -168,6 +168,62 @@ class TestHistory(StoreTestCase):
 		self.assertEqual(self.repository.attempt_stats().total, 1)
 
 
+class TestRatingDecay(StoreTestCase):
+	"""Days without a rated attempt widen the deviation, one rating period per day."""
+
+	def idle(self, days):
+		"""Move the last rating update `days` into the past, as if the player stopped then."""
+		connection = sqlite3.connect(Path(self.history_dir.name) / "tactic.db")
+		connection.execute(f"UPDATE player_rating SET updated_at = datetime(updated_at, '-{days} days')")
+		connection.commit()
+		connection.close()
+
+	def settle(self):
+		"""A few rated attempts, so the deviation is well below the starting 350."""
+		for puzzle_id in ("easy1", "mid1", "mid2", "hard1"):
+			self.repository.record_attempt(puzzle_id, solved=True, mistakes=0, hints_used=0, elapsed_ms=1000)
+
+	def test_a_break_keeps_the_rating_and_widens_the_deviation(self):
+		self.settle()
+		before = self.repository.rating()
+		self.idle(30)
+		after = self.repository.rating()
+		self.assertEqual(after.rating, before.rating)
+		stored = glicko2.Rating(before.rating, before.deviation, before.volatility)
+		self.assertAlmostEqual(after.deviation, glicko2.decay(stored, periods=30).deviation, delta=0.2)
+		self.assertGreater(after.deviation, before.deviation)
+
+	def test_training_the_same_day_barely_moves_the_deviation(self):
+		self.settle()
+		before = self.repository.rating()
+		self.assertAlmostEqual(self.repository.rating().deviation, before.deviation, delta=0.1)
+
+	def test_after_a_break_the_next_attempt_moves_the_rating_more(self):
+		self.settle()
+		self.idle(60)
+		after_break = self.repository.record_attempt(
+			"hard1", solved=False, mistakes=1, hints_used=0, elapsed_ms=1000
+		)
+		self.history_dir.cleanup()
+		self.setUp()
+		self.settle()
+		no_break = self.repository.record_attempt(
+			"hard1", solved=False, mistakes=1, hints_used=0, elapsed_ms=1000
+		)
+		self.assertLess(after_break.rating_delta, no_break.rating_delta)
+
+	def test_the_grown_deviation_is_stored_with_the_next_attempt(self):
+		self.settle()
+		self.idle(30)
+		widened = self.repository.rating().deviation
+		result = self.repository.record_attempt(
+			"mid1", solved=True, mistakes=0, hints_used=0, elapsed_ms=1000
+		)
+		# One attempt shrinks it again, but from the widened value, not the old one.
+		self.assertLess(result.deviation, widened)
+		self.assertAlmostEqual(self.repository.rating().deviation, result.deviation, delta=0.1)
+
+
 class TestReset(StoreTestCase):
 	def test_reset_erases_tactics_keeps_endgames_and_saves_a_backup(self):
 		history_path = self.repository.history_path
@@ -211,12 +267,6 @@ class TestReset(StoreTestCase):
 
 
 class TestGlicko2(unittest.TestCase):
-	def test_expected_score_is_half_against_an_equal_puzzle(self):
-		player = glicko2.Rating(rating=1500, deviation=50)
-		self.assertAlmostEqual(glicko2.expected_score(player, 1500, 50), 0.5, places=6)
-		self.assertGreater(glicko2.expected_score(player, 1200, 50), 0.8)
-		self.assertLess(glicko2.expected_score(player, 1800, 50), 0.2)
-
 	def test_update_moves_toward_the_result_and_shrinks_deviation(self):
 		player = glicko2.Rating()
 		after = glicko2.update(player, 1500, 75, solved=True)

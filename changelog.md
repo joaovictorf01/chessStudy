@@ -4,6 +4,8 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Improvements
 
+- **The tactics rating notices a break.** Each day without a rated puzzle makes the rating a little less certain, as Glicko-2 intends: the number stays where it was, but after a long break the first puzzles move it more and the adaptive level draws from a wider range, until it finds your level again. After two or three months away the rating shows as provisional again. Training every day, almost nothing changes.
+
 - **Puzzles no longer give the themes away.** The **Puzzle goal** action is gone from the Tab bar: it said the themes before you had looked at the position, which skips the hardest part, seeing that there is a tactic at all. A puzzle now opens with whose move it is, as in Lichess. The themes are said when the puzzle is solved, right after "Tactic solved"; while it is open, they are the first hint (Control+H), which counts as a miss and sends the puzzle to the review. Puzzle details (Control+F1) leave them out until the puzzle is solved.
 
 - **My Study** opens with the whole period in a few lines: days with study and minutes, then puzzles and how many solved, reviews and how many clean, endgame positions, how many held and how many stalemates. The list by day comes after it. The period has a new choice, **All time**, besides today, 7 and 30 days.

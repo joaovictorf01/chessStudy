@@ -298,13 +298,25 @@ def _copy_history_tables(legacy_path: Path, target_path: Path) -> None:
 
 
 def _load_rating(connection: sqlite3.Connection) -> glicko2.Rating:
-	"""The current rating, or the initial one if none has been recorded yet."""
+	"""The current rating, or the initial one if none has been recorded yet.
+
+	The deviation grows with the time since the last rated attempt, one
+	Glicko-2 rating period per day (`glicko2.decay`): after a break the
+	rating stays where it was, but the system is less sure of it, so the next
+	attempts move it more and the adaptive draw widens. Nothing is written
+	here; the grown deviation is stored with the next rated attempt.
+	"""
 	row = connection.execute(
-		"SELECT rating, deviation, volatility FROM player_rating WHERE id = 1",
+		"""
+        SELECT rating, deviation, volatility,
+               MAX(0.0, julianday('now') - julianday(updated_at)) AS idle_days
+          FROM player_rating WHERE id = 1
+        """,
 	).fetchone()
 	if row is None:
 		return glicko2.Rating()
-	return glicko2.Rating(row["rating"], row["deviation"], row["volatility"])
+	stored = glicko2.Rating(row["rating"], row["deviation"], row["volatility"])
+	return glicko2.decay(stored, periods=row["idle_days"] or 0.0)
 
 
 def _store_rating(

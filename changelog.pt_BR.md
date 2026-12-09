@@ -4,6 +4,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
+- **O rating de táticas percebe a pausa.** Cada dia sem puzzle valendo rating deixa o rating um pouco menos certo, como o Glicko-2 prevê: o número fica onde estava, mas depois de uma pausa longa os primeiros puzzles o mexem mais e o nível adaptativo sorteia numa faixa mais larga, até reencontrar o seu nível. Depois de dois ou três meses parado, o rating volta a aparecer como provisório. Para quem treina todo dia, quase nada muda.
+
 - **Os puzzles não entregam mais os temas.** A ação **Objetivo do puzzle** saiu da barra do Tab: ela dizia os temas antes de você olhar a posição, e isso pula a parte mais difícil, perceber que existe uma tática. O puzzle agora abre dizendo de quem é a vez, como no Lichess. Os temas são ditos quando o puzzle é resolvido, logo depois de "Tática resolvida"; com ele aberto, são a primeira dica (Control+H), que conta como erro e manda o puzzle para a revisão. Os detalhes do puzzle (Control+F1) deixam os temas de fora até ele ser resolvido.
 
 - **Meu estudo** abre com o período inteiro em poucas linhas: dias com estudo e minutos, depois puzzles e quantos certos, revisões e quantas limpas, posições de finais, quantas mantidas e quantos afogamentos. A lista por dia vem depois. O período ganhou uma opção nova, **Todo o período**, além de hoje, 7 e 30 dias.
