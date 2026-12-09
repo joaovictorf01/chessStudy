@@ -492,7 +492,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		node = self.tree.node
 		if node.parent is None:
 			GameSound.invalid.play()
-			# Translators: Spoken by Alt+Home: the start of the game.
+			# Translators: Spoken by Backspace when there is no move left to take back.
 			ui.message(_("Start of the game"))
 			return
 		board_before = node.parent.board()

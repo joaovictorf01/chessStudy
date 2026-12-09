@@ -112,10 +112,6 @@ class ReviewOutcome:
 	firm: bool
 	due: datetime.date | None
 
-	@property
-	def clean_needed(self) -> int:
-		return FIRM_AFTER
-
 
 def outcome_for(queue: ReviewQueue, puzzle_id: str, clean: bool) -> ReviewOutcome:
 	"""Read one puzzle's place in a queue already rebuilt with its latest review."""

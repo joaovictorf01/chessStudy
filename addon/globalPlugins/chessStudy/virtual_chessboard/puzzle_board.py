@@ -522,7 +522,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			pre_speech=(),
 			post_speech=[
 				speech.commands.BreakCommand(150),
-				# Translators: Spoken when a puzzle starts; {color} is white or black.
+				# Translators: Spoken after the opponent's reply in a puzzle; {color} is white or black.
 				_("{color} to move.").format(color=color_name),
 				speech.commands.BreakCommand(100),
 				speech.commands.CallbackCommand(focus_callback),

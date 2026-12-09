@@ -138,8 +138,6 @@ ENDGAME_DRILLS = (
 )
 
 DEFAULT_ENDGAME_DRILL_ID = ENDGAME_DRILLS[0].drill_id
-# One minute: enough for a known technique; the user changes it in the dialog.
-DEFAULT_DRILL_TIME_CONTROL = "1+0"
 
 
 def get_endgame_drill(drill_id: str | None) -> EndgameDrill:

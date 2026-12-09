@@ -85,10 +85,7 @@ class UserDrivenCell(BaseChessboardCell):
 			return Color.Purple
 		elif self.parent._dragged_cell is None:
 			return Color.Blue
-		elif not is_drop_target:
-			return Color.Red
-		else:
-			return super().get_highlight_color()
+		return Color.Red
 
 	def toggle_dragging(self, announce=True):
 		self.is_dragging = not self.is_dragging

@@ -99,7 +99,9 @@ class Extractor(ast.NodeVisitor):
 	def _add(self, msgid, plural, context, node):
 		key = (context, msgid)
 		entry = self.catalog.setdefault(key, {"plural": plural, "comments": [], "occurrences": []})
-		comment = self._comment_above(node.lineno)
+		# The comment sits above the call, or, in a call split over lines
+		# (ngettext), inside it, right above the first string.
+		comment = self._comment_above(node.lineno) or self._comment_above(node.args[0].lineno)
 		if comment and comment not in entry["comments"]:
 			entry["comments"].append(comment)
 		rel = self.path.relative_to(REPO).as_posix()

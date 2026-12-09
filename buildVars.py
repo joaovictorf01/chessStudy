@@ -69,8 +69,9 @@ addon_info = AddonInfo(
 # The bundled libraries under lib/ are not ours and carry no translatable strings.
 pythonSources: list[str] = [
 	"addon/globalPlugins/chessStudy/*.py",
+	"addon/globalPlugins/chessStudy/endgame/*.py",
 	"addon/globalPlugins/chessStudy/graphical_interface/*.py",
-	"addon/globalPlugins/chessStudy/internet_chess/*.py",
+	"addon/globalPlugins/chessStudy/openings/*.py",
 	"addon/globalPlugins/chessStudy/tactic/*.py",
 	"addon/globalPlugins/chessStudy/virtual_chessboard/*.py",
 ]

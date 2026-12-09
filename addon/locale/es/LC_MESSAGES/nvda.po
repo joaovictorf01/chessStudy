@@ -721,7 +721,7 @@ msgstr ""
 "que el otro rey, junto a la torre, y empuja al rey hacia el borde."
 
 #. Spoken when the drill ends in checkmate; {moves} is a number.
-#: addon/globalPlugins/chessStudy/endgame/drills.py:243
+#: addon/globalPlugins/chessStudy/endgame/drills.py:241
 msgid "Checkmate in {moves} moves."
 msgstr "Jaque mate en {moves} jugadas."
 
@@ -1143,12 +1143,12 @@ msgstr ""
 "demasiado."
 
 #. Spoken when the player takes back a draw offer.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:117
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:114
 msgid "Draw offer withdrawn"
 msgstr "Oferta de tablas retirada"
 
 #. Spoken when the player offers a draw.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:120
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:117
 msgid "Draw offered."
 msgstr "Tablas ofrecidas."
 
@@ -1158,12 +1158,12 @@ msgid "Draw."
 msgstr "Tablas."
 
 #. Spoken when the drill ends in a draw that is not stalemate.
-#: addon/globalPlugins/chessStudy/endgame/drills.py:260
+#: addon/globalPlugins/chessStudy/endgame/drills.py:258
 msgid "Draw. The position was won."
 msgstr "Tablas. La posición estaba ganada."
 
 #. Name of the menu that asks which piece to drop (Crazyhouse).
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:289
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:286
 msgid "Drop Piece. Select piece type:"
 msgstr "Soltar pieza. Elige el tipo de pieza:"
 
@@ -1620,7 +1620,7 @@ msgstr "¿Salir de la partida? La partida contra el motor se abandonará."
 
 #. Asked when Escape is pressed during a game between two people at the
 #. keyboard.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:147
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:144
 msgid "Leave the game? The moves played so far will be lost."
 msgstr "¿Salir de la partida? Las jugadas hechas hasta ahora se perderán."
 
@@ -1936,7 +1936,7 @@ msgid "No {piece}"
 msgstr "Sin {piece}"
 
 #. Option in the draw offer menu.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:404
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:401
 msgid "No, decline offer and continue game"
 msgstr "No, rechazar la oferta y seguir la partida"
 
@@ -2247,7 +2247,7 @@ msgid "Promote a pawn to a knight, bishop or rook instead of a queen."
 msgstr "Corona un peón en caballo, alfil o torre en lugar de dama."
 
 #. Name of the menu that asks which piece a pawn promotes to.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:224
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:221
 msgid "Promote Pawn. Select promotion piece type:"
 msgstr "Coronar peón. Elige la pieza de coronación:"
 
@@ -2777,7 +2777,7 @@ msgid "square color: {color},"
 msgstr "color de la casilla: {color},"
 
 #. Spoken when the drill ends in stalemate.
-#: addon/globalPlugins/chessStudy/endgame/drills.py:256
+#: addon/globalPlugins/chessStudy/endgame/drills.py:254
 msgid ""
 "Stalemate: the black king had no legal move and was not in check. Draw."
 msgstr ""
@@ -3202,7 +3202,7 @@ msgstr ""
 "complemento como puzzles.db."
 
 #. Spoken when the mate took longer than the drill's target.
-#: addon/globalPlugins/chessStudy/endgame/drills.py:252
+#: addon/globalPlugins/chessStudy/endgame/drills.py:250
 msgid "The target was under {target} moves."
 msgstr "El objetivo era menos de {target} jugadas."
 
@@ -3587,7 +3587,7 @@ msgstr ""
 "Con {hints} pistas de la tablebase: cuenta como práctica, no como mantenida."
 
 #. Spoken when the mate came within the drill's target.
-#: addon/globalPlugins/chessStudy/endgame/drills.py:248
+#: addon/globalPlugins/chessStudy/endgame/drills.py:246
 msgid "Within the target of under {target} moves."
 msgstr "Dentro del objetivo de menos de {target} jugadas."
 
@@ -3609,7 +3609,7 @@ msgid "X-ray attack"
 msgstr "Ataque por rayos X"
 
 #. Option in the draw offer menu.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:406
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:403
 msgid "Yes, accept offer and end game"
 msgstr "Sí, aceptar la oferta y terminar la partida"
 
@@ -3674,7 +3674,7 @@ msgid "{color} is in check"
 msgstr "{color} están en jaque"
 
 #. Name of the menu shown when the opponent offers a draw.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:311
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:308
 msgid "{color} is offering to draw. Do you want to accept the draw offer?"
 msgstr "{color} ofrecen tablas. ¿Quieres aceptar la oferta de tablas?"
 
@@ -3701,7 +3701,8 @@ msgstr "{color} abandonaron"
 msgid "{color} resigned the game"
 msgstr "{color} abandonaron la partida"
 
-#. Spoken when a puzzle starts; {color} is white or black.
+#. Spoken when a puzzle starts; {color} is white or black. Spoken after the
+#. opponent's reply in a puzzle; {color} is white or black.
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:383
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:526
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:728
@@ -3723,12 +3724,12 @@ msgid "{color} {piece}"
 msgstr "{piece} de las {color}"
 
 #. Name of the list of captured pieces in Crazyhouse, e.g. "white's pocket".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:340
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:337
 msgid "{color}'s pocket"
 msgstr "Reserva de las {color}"
 
 #. Spoken when a Crazyhouse pocket has no pieces.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:335
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:332
 msgid "{color}'s pocket is empty"
 msgstr "La reserva de las {color} está vacía"
 
@@ -3742,6 +3743,7 @@ msgstr "{color}, se acabó el tiempo"
 msgid "{count} of them revealed with Control+Enter."
 msgstr "{count} de ellos revelados con Control+Intro."
 
+#. {count} is a number of themes, {themes} their names.
 #: addon/globalPlugins/chessStudy/graphical_interface/tactics_setup.py:250
 msgid "{count} selected: {themes}"
 msgid_plural "{count} selected: {themes}"
@@ -3749,7 +3751,7 @@ msgstr[0] "{count} seleccionado: {themes}"
 msgstr[1] "{count} seleccionados: {themes}"
 
 #. One entry of the Crazyhouse pocket, e.g. "1 knight" / "2 knights".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:345
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:342
 msgid "{count} {piece}"
 msgid_plural "{count} {piece}s"
 msgstr[0] "{count} {piece}"
@@ -3843,7 +3845,7 @@ msgstr ""
 "{theme_text} Popularidad mínima {min_popularity}."
 
 #. Spoken at the end of a drill; {seconds} is a number.
-#: addon/globalPlugins/chessStudy/endgame/drills.py:263
+#: addon/globalPlugins/chessStudy/endgame/drills.py:261
 msgid "{seconds} seconds left on the clock."
 msgstr "Quedan {seconds} segundos en el reloj."
 
@@ -4391,12 +4393,16 @@ msgstr "Resuelto con ayuda: vuelve mañana."
 msgid "That was the last review."
 msgstr "Ese fue el último repaso."
 
+#. Spoken after a clean review; the puzzle returns once more before it is
+#. firm.
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:610
 msgid "Clean review. It comes back in {days} day for the last check."
 msgid_plural "Clean review. It comes back in {days} days for the last check."
 msgstr[0] "Repaso limpio. Vuelve en {days} día para la última comprobación."
 msgstr[1] "Repaso limpio. Vuelve en {days} días para la última comprobación."
 
+#. Asked when the player tries to skip a review of a puzzle they missed;
+#. {count} is how many reviews are left, the current one included.
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:219
 msgid ""
 "Skip the review? Come on, going back to what you missed is what makes the "
@@ -4492,6 +4498,8 @@ msgstr ""
 msgid "{date}, {players}, {result}."
 msgstr "{date}, {players}, {result}."
 
+#. Spoken when the game review starts, e.g. "Reviewing 40 positions, about 40
+#. seconds. F7 again stops.".
 #: addon/globalPlugins/chessStudy/analysis_words.py:191
 msgid "Reviewing {count} positions, about {seconds} second. F7 again stops."
 msgid_plural ""
@@ -4501,6 +4509,8 @@ msgstr[0] ""
 msgstr[1] ""
 "Revisando {count} posiciones, unos {seconds} segundos. F7 otra vez detiene."
 
+#. Spoken when the game review starts, e.g. "Reviewing 120 positions, about 2
+#. minutes. F7 again stops.".
 #: addon/globalPlugins/chessStudy/analysis_words.py:199
 msgid "Reviewing {count} positions, about {minutes} minute. F7 again stops."
 msgid_plural ""
@@ -4510,6 +4520,8 @@ msgstr[0] ""
 msgstr[1] ""
 "Revisando {count} posiciones, unos {minutes} minutos. F7 otra vez detiene."
 
+#. Spoken when the game review starts, e.g. "Reviewing 86 positions, about 1
+#. minute and 30 seconds. F7 again stops.".
 #: addon/globalPlugins/chessStudy/analysis_words.py:205
 msgid ""
 "Reviewing {count} positions, about {minutes} minute and {seconds} seconds. "
@@ -5447,8 +5459,8 @@ msgstr "Coloca una posición casilla a casilla, verifícala y analízala"
 msgid "Skip opening &theory"
 msgstr "Omitir la &teoría de aperturas"
 
-#. Spoken when going back at the start of the game. Spoken by Alt+Home: the
-#. start of the game. Where the pointer is, before any move.
+#. Spoken when going back at the start of the game. Spoken by Backspace when
+#. there is no move left to take back. Where the pointer is, before any move.
 #: addon/globalPlugins/chessStudy/virtual_chessboard/analysis_board.py:423
 #: addon/globalPlugins/chessStudy/virtual_chessboard/analysis_board.py:453
 #: addon/globalPlugins/chessStudy/virtual_chessboard/analysis_board.py:496
@@ -6005,6 +6017,7 @@ msgstr ""
 "tema, notación de jugadas configurable (descriptiva, SAN, UCI, literal, "
 "OTAN, anna) y traducción al portugués de Brasil."
 
+#. After a game review, e.g. "The engine's move in 12 of your 30 moves.".
 #: addon/globalPlugins/chessStudy/analysis_words.py:175
 msgid "The engine's move in {best} of your {total} move."
 msgid_plural "The engine's move in {best} of your {total} moves."
@@ -6040,7 +6053,7 @@ msgstr ""
 " casillas, g1f3."
 
 #. Spoken when a move was typed while it is the other side's turn.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:267
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:264
 msgid "It is not your turn."
 msgstr "No es tu turno."
 
@@ -6050,7 +6063,7 @@ msgid "No move typed."
 msgstr "No se escribió ninguna jugada."
 
 #. Title of the field that takes a move typed as text.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:250
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:247
 msgid "Type a move"
 msgstr "Escribir jugada"
 
@@ -6063,7 +6076,7 @@ msgid "Type a move..."
 msgstr "Escribir jugada..."
 
 #. Prompt of the field that takes a move typed as text.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:248
+#: addon/globalPlugins/chessStudy/virtual_chessboard/user_driven.py:245
 msgid "Your move, such as Nf3, exd5, O-O, or the two squares, g1f3:"
 msgstr "Tu jugada, como Nf3, exd5, O-O, o las dos casillas, g1f3:"
 

@@ -78,10 +78,6 @@ class AnalysisEngine:
 		# Set by quit(): a request still running must not start a new process nobody will stop.
 		self._closed = False
 
-	@property
-	def busy(self) -> bool:
-		return self._busy
-
 	def _ensure_engine(self) -> "chess.engine.SimpleEngine":
 		if self._closed:
 			raise chess.engine.EngineTerminatedError("the board closed")

@@ -63,7 +63,6 @@ class TableFile:
 class TableSet:
 	"""A set the user can choose to download: up to N pieces."""
 
-	set_id: str
 	max_pieces: int
 	files: tuple[TableFile, ...]
 
@@ -92,7 +91,6 @@ def table_sets(files: Iterable[TableFile] | None = None) -> tuple[TableSet, ...]
 	files = tuple(files if files is not None else load_manifest())
 	return tuple(
 		TableSet(
-			set_id=f"upTo{limit}",
 			max_pieces=limit,
 			files=tuple(f for f in files if f.pieces <= limit),
 		)

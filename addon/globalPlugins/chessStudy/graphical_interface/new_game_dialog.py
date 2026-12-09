@@ -101,10 +101,10 @@ class NewGameOptionsDialog(gui.SettingsDialog):
 			)
 		# Custom Time Control
 		# Translators: Time control choice: the user types their own, e.g. 10+5.
-		customTimeControlLable = wx.StaticText(self, -1, _("Custom Time Control"))
+		customTimeControlLabel = wx.StaticText(self, -1, _("Custom Time Control"))
 		self.customTimeControlTextCtrl = wx.TextCtrl(self, -1)
-		guiHelper.associateElements(customTimeControlLable, self.customTimeControlTextCtrl)
-		secondaryOptionsSizerHelper.addItem(customTimeControlLable)
+		guiHelper.associateElements(customTimeControlLabel, self.customTimeControlTextCtrl)
+		secondaryOptionsSizerHelper.addItem(customTimeControlLabel)
 		secondaryOptionsSizerHelper.addItem(self.customTimeControlTextCtrl)
 		# Engine options
 		# Translators: Button of the new game dialog that opens the engine options.
