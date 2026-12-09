@@ -35,6 +35,9 @@ class AttemptState:
 	# loss. Finishing the puzzle after that is for learning and no longer
 	# affects the number.
 	settled_by_mistake: bool = False
+	# Same for help: a hint or the solution revealed with Control+Enter also
+	# settles the rating as a loss, or asking for help would be a free win.
+	settled_by_help: bool = False
 	# Retry with Control+R: with the solution already known, it measures nothing.
 	is_retry: bool = False
 	# Already counted in the session numbers. Separate from `recorded` because
@@ -66,6 +69,13 @@ class AttemptState:
 		if self.started_at is None:
 			return 0
 		return max(1, int((time.monotonic() - self.started_at) * 1000))
+
+	def should_settle_on_help(self) -> bool:
+		"""A rated attempt not settled yet: the first hint or the revealed solution settles it as a loss.
+
+		A review is recorded once, when it ends, and help already keeps it from being clean.
+		"""
+		return not self.is_review and not self.recorded
 
 	def clean(self, solved: bool) -> bool:
 		"""Solved with every move found alone: no wrong move, no hint, nothing revealed."""

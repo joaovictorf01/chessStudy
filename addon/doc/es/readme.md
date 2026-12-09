@@ -82,7 +82,7 @@ Cada problema aparece en el tablero con la última jugada del rival ya hecha. En
 
 ### Rating
 
-Cada problema que intentas cuenta como una partida puntuada contra ese problema, con el sistema Glicko-2 (de la misma familia que usa Lichess). Tu rating empieza en 1500, con una incertidumbre grande, y se asienta a medida que juegas. Cada día sin problemas hace que el sistema esté un poco menos seguro de él: el rating se queda donde estaba, pero después de una pausa larga los primeros problemas lo mueven más, hasta que vuelve a encontrar tu nivel. Como en Lichess, la primera jugada equivocada ya cuenta como fallo: resolver el problema después te enseña la solución pero no cambia el rating, y reintentar un problema nunca puntúa.
+Cada problema que intentas cuenta como una partida puntuada contra ese problema, con el sistema Glicko-2 (de la misma familia que usa Lichess). Tu rating empieza en 1500, con una incertidumbre grande, y se asienta a medida que juegas. Cada día sin problemas hace que el sistema esté un poco menos seguro de él: el rating se queda donde estaba, pero después de una pausa larga los primeros problemas lo mueven más, hasta que vuelve a encontrar tu nivel. Como en Lichess, la primera jugada equivocada ya cuenta como fallo, y lo mismo vale para la primera pista (Control+H) y para la solución jugada con Control+Enter: resolver el problema después te enseña la solución pero no cambia el rating, y reintentar un problema nunca puntúa.
 
 El rating, los intentos y su historial se guardan en `tactic.db`, en la carpeta de configuración de NVDA. Las actualizaciones de la base nunca tocan ese archivo. Para empezar de nuevo, usa **Reiniciar progreso de táctica...** en las opciones.
 

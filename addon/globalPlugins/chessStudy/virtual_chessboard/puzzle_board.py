@@ -472,6 +472,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		follow_up = list(post_speech)
 		if auto_solved:
 			self._attempt.auto_solved = True
+			self._settle_on_help()
 		else:
 			follow_up.extend(
 				[
@@ -591,6 +592,12 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			return [
 				# Translators: Spoken when a puzzle is finished after a wrong move.
 				_("Solved after a mistake: already counted as a failure."),
+				speech.commands.BreakCommand(120),
+			]
+		if self._attempt.settled_by_help:
+			return [
+				# Translators: Spoken when a puzzle is finished after a hint or Control+Enter.
+				_("Solved with help: already counted as a failure."),
 				speech.commands.BreakCommand(120),
 			]
 		return self._rating_speech()
@@ -824,7 +831,27 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			return
 		message = hint_messages[self._attempt.hints_used]
 		self._attempt.hints_used += 1
-		speak_next([message])
+		if not self._settle_on_help():
+			speak_next([message])
+			return
+		speak_next(
+			[
+				message,
+				speech.commands.BreakCommand(150),
+				# Translators: Spoken after the first hint of a rated puzzle: the rating is settled, the puzzle goes on.
+				_("Counted as a failure."),
+				speech.commands.BreakCommand(120),
+				*self._rating_speech(),
+			],
+		)
+
+	def _settle_on_help(self) -> bool:
+		"""Records the rated attempt as a loss on the first help; True when it did."""
+		if not self._attempt.should_settle_on_help():
+			return False
+		self._write_attempt(solved=False)
+		self._attempt.settled_by_help = True
+		return True
 
 	def _player_move_progress(self):
 		"""Which player move the puzzle is on, as (current, total); see `player_move_progress`."""

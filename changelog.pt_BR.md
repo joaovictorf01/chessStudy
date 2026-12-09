@@ -12,6 +12,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Correções
 
+- **Dica e Control+Enter não dão mais rating.** Um puzzle valendo rating resolvido depois de uma dica, ou terminado com Control+Enter, contava como vitória no rating; só o lance errado contava como falha. Agora a primeira dica e o Control+Enter fecham o rating como falha naquele momento, como o lance errado ("Contado como erro"), e o puzzle segue para você aprender a solução.
+
 - **Atacado por (A)** diz as casas no seu estilo de notação de lances, como a lista de peças já dizia: com Anna, "cavalo em felix 3" em vez de "f3"; com NATO, "foxtrot 3".
 
 - **A contagem de material (M)** diz as cores nos tabuleiros sem jogador: o tabuleiro de análise, o editor, a reprodução de PGN e a partida entre duas pessoas agora dizem "torres: Brancas 2, Pretas 1" e "Brancas estão com 5 a mais". Antes contava pelas Brancas, ou pelo lado de baixo, e dizia "você", então quem estudava uma partida pelo lado das Pretas ouvia o saldo das Brancas como se fosse o seu. Na partida contra o computador, nos puzzles e nos finais continua contando pelo seu lado.

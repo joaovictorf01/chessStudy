@@ -82,7 +82,7 @@ Each puzzle is presented on the board with the opponent's last move already play
 
 ### Rating
 
-Every puzzle you attempt counts as a rated game against that puzzle, using the Glicko-2 system (the same family Lichess uses). Your rating starts at 1500 with a large uncertainty and settles as you play. Each day without a puzzle makes the system a little less sure of it: the rating stays where it was, but after a long break the first puzzles move it more, until it finds your level again. As on Lichess, the first wrong move already counts as a failure: solving the puzzle afterwards teaches you the solution but does not change the rating, and retrying a puzzle is never rated.
+Every puzzle you attempt counts as a rated game against that puzzle, using the Glicko-2 system (the same family Lichess uses). Your rating starts at 1500 with a large uncertainty and settles as you play. Each day without a puzzle makes the system a little less sure of it: the rating stays where it was, but after a long break the first puzzles move it more, until it finds your level again. As on Lichess, the first wrong move already counts as a failure, and so do the first hint (Control+H) and the solution played with Control+Enter: solving the puzzle afterwards teaches you the solution but does not change the rating, and retrying a puzzle is never rated.
 
 The rating, the attempts and their history live in `tactic.db` in your NVDA configuration folder. Database updates never touch that file. To start over, use **Reset tactics progress...** in the settings.
 

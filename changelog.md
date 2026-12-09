@@ -12,6 +12,8 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Fixes
 
+- **A hint or Control+Enter no longer wins rating.** A rated puzzle solved after a hint, or finished with Control+Enter, counted as a win in the rating; only a wrong move counted as a failure. Now the first hint and Control+Enter settle the rating as a failure at that moment, as a wrong move does ("Counted as a failure"), and the puzzle goes on so you learn the solution.
+
 - **Attacked by (A)** says the squares in your move notation style, as the piece list already did: with Anna, "knight at felix 3" instead of "f3"; with NATO, "foxtrot 3".
 
 - **The material count (M)** names the colors on boards without a player: the analysis board, the editor, a PGN replay and a game between two people now say "rooks: White 2, Black 1" and "White is up 5". It used to count from White's side, or from the side at the bottom, and say "you", so studying a game from Black's side heard White's balance as yours. In a game against the computer, a puzzle or an endgame it still counts from your side.

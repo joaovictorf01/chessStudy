@@ -22,6 +22,13 @@ class AttemptTest(unittest.TestCase):
 		self.assertTrue(AttemptState(mistakes=1).touched)
 		self.assertTrue(AttemptState(hints_used=1).touched)
 
+	def test_help_settles_only_a_rated_attempt_not_settled_yet(self):
+		self.assertTrue(AttemptState().should_settle_on_help())
+		# Already settled by a wrong move, or a retry (recorded from the start).
+		self.assertFalse(AttemptState(recorded=True).should_settle_on_help())
+		# A review is recorded once, at the end; the hint already makes it not clean.
+		self.assertFalse(AttemptState(is_review=True).should_settle_on_help())
+
 	def test_elapsed_is_zero_before_the_player_turn(self):
 		self.assertEqual(AttemptState().elapsed_ms(), 0)
 		self.assertFalse(AttemptState().started)
