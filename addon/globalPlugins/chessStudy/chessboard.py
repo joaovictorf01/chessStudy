@@ -1,6 +1,8 @@
 # coding: utf-8
 # pyright: basic
 
+import dataclasses
+import math
 import os
 import subprocess
 from typing import TYPE_CHECKING, Callable
@@ -9,61 +11,76 @@ import wx
 import queueHandler
 import eventHandler
 import gui
-from .i18n import _
 from io import BytesIO
 from logHandler import log
+from . import board_painter
+from .board_picture import (
+	BACKGROUND,
+	PIECE_SYMBOLS,
+	SQUARES_PER_SIDE,
+	BoardPicture,
+	Layout,
+	PanelContent,
+	clock_text,
+	initial_size,
+	move_rows,
+	pieces_svg,
+)
 from .game_elements import GameInfo
+from .i18n import _
 
 if TYPE_CHECKING:
 	from .virtual_chessboard.base import BaseVirtualChessboard
 from .paths import BIN_DIRECTORY, import_bundled
+from .position_text import status_line
 from .sounds import GameSound
-from .signals import chessboard_closed_signal, chessboard_signals
+from .signals import chessboard_closed_signal, chessboard_signals, text_spoken_signal
 from .concurrency import LatestWins, call_threaded
+from .time_control import NullChessTimeControl
 
 
 with import_bundled():
 	import chess
-	import chess.svg
 
 TIME_CHECK_INTERVAL = 1000
 TIME_NOTIFICATION_MINUTES = 7
 RSVG_CONVERT_EXECUTABLE = os.path.join(BIN_DIRECTORY, "rsvg_convert", "rsvg_convert.exe")
-# Lichess's brown board: cream and brown squares, the last move in yellow-green,
-# and the file letters and rank numbers on a dark margin, so someone watching
-# the screen can follow along ("the knight on f3").
-BOARD_COLOR_MAP = {
-	"square light": "#f0d9b5",
-	"square dark": "#b58863",
-	"square light lastmove": "#cdd26a",
-	"square dark lastmove": "#aaa23a",
-	"margin": "#262421",
-	"coord": "#e8e6e3",
-}
 
 
 class ChessboardDialog(wx.Frame):
-	"""GUI of the chessboard."""
+	"""The window of a board.
+
+	The board the user navigates is made of NVDA objects (`virtual_chessboard`);
+	what is drawn here is only for whoever watches the screen, and nothing in it
+	takes the focus.
+	"""
+
+	# The board that had the focus last: what is spoken belongs to it.
+	_last_focused: "ChessboardDialog | None" = None
 
 	def __init__(self, chessboard_class, **vboard_kwargs):
 		super().__init__()
 		# Translators: Title of the chessboard window.
-		super().Create(title=_("Chess Board"), parent=gui.mainFrame, style=wx.NO_BORDER)
+		super().Create(title=_("Chess Board"), parent=gui.mainFrame, style=wx.DEFAULT_FRAME_STYLE)
 		self.chessboard_class = chessboard_class
 		self.vboard_kwargs = vboard_kwargs
 		# Translators: Accessible name of the chessboard window.
 		self.SetName(_("Chessboard"))
-		self.SetBackgroundColour(wx.WHITE)
 		self.SetBackgroundStyle(wx.BG_STYLE_PAINT)
-		size = wx.Size(900, 900)
-		self.width, self.height = size
-		self.SetMinSize(size)
-		self.SetSize(size)
+		screen = wx.GetClientDisplayRect()
+		self.SetMinSize(self.FromDIP(wx.Size(320, 320)))
+		self.SetSize(wx.Size(*initial_size(screen.width, screen.height)))
 		self.CenterOnScreen()
-		self.bitmap_buffer = wx.Bitmap(*size)
-		# Board pictures: one conversion at a time, and only the newest request
-		# is drawn (see set_board_image).
-		self._renders = LatestWins()
+		self._picture: "BoardPicture | None" = None
+		self._panel = PanelContent()
+		self._moves_key = None
+		# The piece pictures, converted again when the squares change size: one
+		# conversion at a time, and only the newest size is kept (see _request_pieces).
+		self._pieces: dict[str, wx.Bitmap] = {}
+		self._pieces_size = 0
+		self._conversions = LatestWins()
+		text_spoken_signal.connect(self._on_text_spoken)
+		self.Bind(wx.EVT_SIZE, self.onSize, self)
 		self.Bind(wx.EVT_PAINT, self.onPaint, self)
 		self.Bind(wx.EVT_CLOSE, self.onClose, self)
 		# The virtual chessboard is created the first time the window receives focus (set_focus_to_board).
@@ -90,38 +107,47 @@ class ChessboardDialog(wx.Frame):
 		return cls(chessboard_class=vboard_cls, **vboard_kwargs)
 
 	def set_focus_to_board(self):
+		ChessboardDialog._last_focused = self
 		if self.chessboard is None:
 			self.chessboard = self.chessboard_class(dialog=self, **self.vboard_kwargs)
 			queueHandler.queueFunction(queueHandler.eventQueue, GameSound.start_game.play)
 			self.timer.Start(TIME_CHECK_INTERVAL, wx.TIMER_CONTINUOUS)
-			self.set_board_image()
+			self.refresh_board()
 		assert self.chessboard is not None
 		eventHandler.executeEvent("gainFocus", self.chessboard)
 
-	def get_board_svg(self, board=None, **chess_svg_kwargs):
-		assert self.chessboard is not None, "the board is drawn only after it exists"
-		if "flipped" not in chess_svg_kwargs:
-			chess_svg_kwargs["flipped"] = self.chessboard.is_board_visually_flipped
-		board = board or self.chessboard.board
-		if "check" not in chess_svg_kwargs and board.is_check():
-			# The king in check glows red, as on Lichess.
-			chess_svg_kwargs["check"] = board.king(board.turn)
-		return chess.svg.board(
-			board,
-			colors=BOARD_COLOR_MAP,
-			**chess_svg_kwargs,
-		).encode("utf-8")
-
 	def onPaint(self, event):
-		dc = wx.BufferedPaintDC(self)
-		dc.SetBackground(wx.Brush("white"))
-		dc.Clear()
-		if self.chessboard is not None:
-			dc.DrawBitmap(self.bitmap_buffer, 0, 0)
+		dc = wx.PaintDC(self)
+		size = self.GetClientSize()
+		if self._picture is None:
+			dc.SetBackground(wx.Brush(wx.Colour(BACKGROUND)))
+			dc.Clear()
+			return
+		dc.DrawBitmap(
+			board_painter.paint(size.width, size.height, self._picture, self._pieces, self._panel),
+			0,
+			0,
+		)
+
+	def onSize(self, event):
+		event.Skip()
+		self._request_pieces()
+		self.Refresh(eraseBackground=False)
+
+	def board_bitmap(self) -> wx.Bitmap:
+		"""The board alone, without the panel, as Control+Shift+S saves it."""
+		assert self._picture is not None, "the board is drawn when it gets the focus"
+		size = self.GetClientSize()
+		square = Layout.for_size(size.width, size.height).square
+		side = math.ceil(square * SQUARES_PER_SIDE)
+		return board_painter.paint(side, side, self._picture, self._pieces, None)
 
 	def onClose(self, event):
 		event.Skip()
 		self.timer.Stop()
+		text_spoken_signal.disconnect(self._on_text_spoken)
+		if ChessboardDialog._last_focused is self:
+			ChessboardDialog._last_focused = None
 		if self.chessboard is not None:
 			chessboard_closed_signal.send(self.chessboard)
 			# The board connected lambdas and bound methods for itself; drop them
@@ -133,6 +159,7 @@ class ChessboardDialog(wx.Frame):
 	def onChessTimer(self, event):
 		if self.chessboard is None:
 			return
+		self._refresh_clocks()
 		time_control = self.chessboard.time_control
 		if self.chessboard.is_game_over:
 			time_control.stop()
@@ -155,34 +182,124 @@ class ChessboardDialog(wx.Frame):
 			sound = GameSound.time_critical
 		sound.play()
 
-	def set_board_image(self, **chess_svg_kwargs):
-		"""Redraws the picture of the board, for whoever is watching the screen.
+	# -- the picture ------------------------------------------------------------
 
-		Called on every move and every focus change. The SVG is built here, from
-		the board as it is now; turning it into pixels takes an rsvg_convert
-		process, so at most one runs at a time and a burst of arrow presses
-		collapses into the latest one instead of queueing a process per key.
+	def refresh_board(self):
+		"""Redraws the board and the panel from the position as it is now.
+
+		Called on every move and every focus change. Windows paints when NVDA is
+		idle, so a burst of arrow presses is drawn once.
 		"""
-		job = self._renders.request(self.get_board_svg(**chess_svg_kwargs))
-		if job is not None:
-			self._start_render(job)
+		if self.chessboard is None:
+			# The board is still being created; set_focus_to_board draws it.
+			return
+		try:
+			self._take_picture(self.chessboard)
+		except Exception:
+			# The picture is an extra: an error in it must not stop the move being played or spoken.
+			log.exception("chessStudy: could not draw the board")
+			return
+		self._request_pieces()
+		self.Refresh(eraseBackground=False)
 
-	def _start_render(self, job):
-		generation, board_svg_bytes = job
-		self._get_png_from_svg(board_svg_bytes).add_done_callback(
-			lambda future: self._on_rendered(generation, future),
+	def _take_picture(self, vboard: "BaseVirtualChessboard"):
+		board = vboard.board
+		flipped = vboard.is_board_visually_flipped
+		picture = BoardPicture.of(board, flipped=flipped, draw_arrow=vboard.visual_arrows)
+		if vboard.use_visuals:
+			picture = dataclasses.replace(
+				picture,
+				focus=vboard._focused_cell,
+				mark=vboard.focused_mark,
+				picked_up=vboard.picked_up_square,
+			)
+		self._picture = picture
+		moves = self._panel.moves
+		# Writing the moves replays the game: only when the line changed, not on every arrow.
+		moves_key = (board.fen(), tuple(board.move_stack))
+		if moves_key != self._moves_key:
+			moves = move_rows(board)
+			self._moves_key = moves_key
+		# Resigned, drawn, lost on time, puzzle solved: the position does not tell it, the title does.
+		ended_off_the_board = vboard.is_game_over and any(board.legal_moves)
+		self._panel = dataclasses.replace(
+			self._panel,
+			status=self.GetTitle() if ended_off_the_board else status_line(board),
+			moves=moves,
+			turn=board.turn,
+			flipped=flipped,
+			clocks=self._clocks(),
 		)
 
-	def _on_rendered(self, generation, future):
-		next_job = self._renders.finished()
+	def SetTitle(self, title):
+		super().SetTitle(title)
+		# The end of a game is told by the title ("white resigned"): the panel shows it too.
+		self.refresh_board()
+
+	def _clocks(self):
+		"""Each side's name and time, or None without a clock. Once the game ends the last times stay."""
+		assert self.chessboard is not None
+		time_control = self.chessboard.time_control
+		if isinstance(time_control, NullChessTimeControl):
+			return None
+		if not time_control.chess_clocks:
+			return self._panel.clocks
+		remaining = time_control.get_remaining_time()
+		return {
+			# Translators: The side that plays the white pieces, beside its clock on the board window.
+			chess.WHITE: (_("White"), clock_text(remaining[chess.WHITE])),
+			# Translators: The side that plays the black pieces, beside its clock on the board window.
+			chess.BLACK: (_("Black"), clock_text(remaining[chess.BLACK])),
+		}
+
+	def _refresh_clocks(self):
+		clocks = self._clocks()
+		if clocks != self._panel.clocks:
+			self._panel = dataclasses.replace(self._panel, clocks=clocks)
+			self.Refresh(eraseBackground=False)
+
+	def _on_text_spoken(self, sender, text):
+		if ChessboardDialog._last_focused is self:
+			wx.CallAfter(self._show_message, text)
+
+	def _show_message(self, text):
+		if not self:
+			return
+		self._panel = dataclasses.replace(self._panel, message=text)
+		self.Refresh(eraseBackground=False)
+
+	# -- the pieces ---------------------------------------------------------------
+
+	def _request_pieces(self):
+		"""Converts the pieces to the size of the squares, unless they already have it.
+
+		Until the conversion ends, the pieces of the former size are stretched.
+		"""
+		size = self.GetClientSize()
+		square = Layout.for_size(size.width, size.height).square
+		if square == self._pieces_size:
+			return
+		self._pieces_size = square
+		job = self._conversions.request(square)
+		if job is not None:
+			self._start_conversion(job)
+
+	def _start_conversion(self, job):
+		generation, square = job
+		self._convert_pieces(square).add_done_callback(
+			lambda future: self._on_converted(generation, future),
+		)
+
+	def _on_converted(self, generation, future):
+		next_job = self._conversions.finished()
 		if next_job is not None:
-			self._start_render(next_job)
-		# A newer picture was asked for while this one was drawn: it will land next.
-		if self._renders.is_current(generation):
-			self.set_background_png(future)
+			self._start_conversion(next_job)
+		# Another size was asked for while this one was converted: it will land next.
+		if self._conversions.is_current(generation):
+			wx.CallAfter(self._set_pieces, future)
 
 	@call_threaded
-	def _get_png_from_svg(self, board_svg_bytes):
+	def _convert_pieces(self, square):
 		startupinfo = subprocess.STARTUPINFO()
 		startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
 		return subprocess.run(
@@ -191,32 +308,27 @@ class ChessboardDialog(wx.Frame):
 				"-f",
 				"png",
 				"-w",
-				str(self.width),
+				str(square * len(PIECE_SYMBOLS)),
 				"-h",
-				str(self.height),
+				str(square),
 			],
-			input=board_svg_bytes,
+			input=pieces_svg(),
 			capture_output=True,
 			startupinfo=startupinfo,
 		)
 
-	def set_background_png(self, future):
-		try:
-			sp_result = future.result()
-		except (OSError, RuntimeError) as error:
-			log.error("chessStudy: could not run the board picture converter: %s", error)
-			return
-		if sp_result.returncode != 0:
-			# Not an exception: the converter simply returned an error code.
-			log.error("chessStudy: failed to convert the board SVG to PNG: %s", sp_result.stderr)
-			return
-		board_image = wx.Image(BytesIO(sp_result.stdout))
-		wx.CallAfter(self._set_bitmap_data, board_image.GetData())
-
-	def _set_bitmap_data(self, data):
+	def _set_pieces(self, future):
 		if not self:
-			# The SVG conversion runs in a thread; the window may have closed in the meantime.
+			# The conversion runs in a thread; the window may have closed in the meantime.
 			return
-		self.bitmap_buffer.CopyFromBuffer(data)
+		try:
+			result = future.result()
+		except (OSError, RuntimeError) as error:
+			log.error("chessStudy: could not run the piece picture converter: %s", error)
+			return
+		if result.returncode != 0:
+			# Not an exception: the converter simply returned an error code.
+			log.error("chessStudy: failed to convert the piece pictures: %s", result.stderr)
+			return
+		self._pieces = board_painter.cut_pieces(wx.Image(BytesIO(result.stdout)))
 		self.Refresh(eraseBackground=False)
-		self.Update()

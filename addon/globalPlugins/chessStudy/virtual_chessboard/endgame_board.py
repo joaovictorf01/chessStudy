@@ -589,7 +589,7 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 		for _unused in range(2):
 			self.score_sheet_menu.pop_move()
 		self.take_backs += 1
-		self.dialog.set_board_image()
+		self.dialog.refresh_board()
 		eventHandler.queueEvent("stateChange", api.getFocusObject())
 		speak_next(
 			[

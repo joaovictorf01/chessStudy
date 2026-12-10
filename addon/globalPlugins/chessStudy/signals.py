@@ -70,3 +70,5 @@ chessboard_closed_signal = chessboard_signals.signal("chessboard-closed")
 game_started_signal = chessboard_signals.signal("game-started")
 game_over_signal = chessboard_signals.signal("game_over", "args: outcome")
 move_completed_signal = chessboard_signals.signal("move-completed", doc="args: move_maker")
+# What a board said, for the panel beside it; sent by `speaking`, with no sender.
+text_spoken_signal = chessboard_signals.signal("text-spoken", doc="args: text")

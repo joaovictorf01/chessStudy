@@ -15,12 +15,11 @@ import typing
 
 import speech
 import speech.commands
-import ui
 
 from .. import material_text
 from ..i18n import _
 from ..paths import import_bundled
-from ..speaking import intersperse, speak_next
+from ..speaking import board_message, intersperse, speak_next
 
 
 with import_bundled():
@@ -49,7 +48,7 @@ class AnnouncementsMixin:
 		attackers.sort()
 		if not attackers:
 			# Translators: Spoken when the focused square has no attackers.
-			ui.message(_("This square is not under attack"))
+			board_message(_("This square is not under attack"))
 			return
 		spoken_commands = []
 		if announce_piece_name:

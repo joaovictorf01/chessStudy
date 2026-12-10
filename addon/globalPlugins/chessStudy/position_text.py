@@ -32,7 +32,7 @@ def describe_position(board: chess.Board, last_move: str | None = None, style: s
 	def square_name(square: chess.Square) -> str:
 		return render_square(chess.square_name(square), style)
 
-	lines = [_status(board)]
+	lines = [status_line(board)]
 	if last_move:
 		# Translators: Line of the position as text; {move} is the last move, e.g. "22... Nxf3+".
 		lines.append(_("Last move: {move}.").format(move=last_move))
@@ -61,7 +61,8 @@ def describe_position(board: chess.Board, last_move: str | None = None, style: s
 	return "\n".join(lines)
 
 
-def _status(board: chess.Board) -> str:
+def status_line(board: chess.Board) -> str:
+	"""Whose move it is, or how the game ended on the board."""
 	white = board.turn == chess.WHITE
 	if board.is_checkmate():
 		# Translators: First line of the position as text when white is checkmated.

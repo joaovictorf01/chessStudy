@@ -9,13 +9,12 @@ import eventHandler
 import queueHandler
 import speech
 import speech.commands
-import ui
 import wx
 from logHandler import log
 from scriptHandler import getLastScriptRepeatCount, script
 
 from ..sounds import GameSound
-from ..speaking import speak_next
+from ..speaking import board_message, speak_next
 from ..i18n import _, ngettext
 from ..tactic.models import AttemptResult
 from ..tactic.review import ReviewOutcome
@@ -246,7 +245,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			return
 		# Translators: Spoken when the player chose not to skip the reviews.
 		message = _("Good choice. Back to the review.")
-		queueHandler.queueFunction(queueHandler.eventQueue, ui.message, message)
+		queueHandler.queueFunction(queueHandler.eventQueue, board_message, message)
 		queueHandler.queueFunction(queueHandler.eventQueue, self.set_focus_to_cell, self._focused_cell)
 
 	# -- loading puzzles -----------------------------------------------------
@@ -286,7 +285,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 	def retry_current_puzzle(self):
 		if self.puzzle is None:
 			# Translators: Spoken when a puzzle action is used before a puzzle is on the board.
-			ui.message(_("No puzzle loaded."))
+			board_message(_("No puzzle loaded."))
 			return
 		self._finish_attempt(solved=False)
 		self._load_current_puzzle(is_retry=True)
@@ -310,6 +309,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		self.prospective = not self.board.turn
 		self.score_sheet_menu.clear()
 		self._update_dialog_title()
+		self.dialog.refresh_board()
 		eventHandler.queueEvent("stateChange", api.getFocusObject())
 		if is_retry:
 			# Translators: Spoken when the puzzle starts again.
@@ -681,7 +681,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			summary = None
 		if summary is None:
 			# Translators: Spoken by Control+Shift+R before any rated puzzle.
-			ui.message(_("No tactics rating yet."))
+			board_message(_("No tactics rating yet."))
 			return
 		if summary.rated_attempts:
 			# Translators: Completes the rating report, e.g. "Rating 1450, from 40 rated attempts".
@@ -690,7 +690,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			# Translators: Completes the rating report, e.g. "Provisional rating 1500, ..., no rated attempts yet".
 			attempts_text = _("no rated attempts yet")
 		if summary.provisional:
-			ui.message(
+			board_message(
 				# Translators: Rating report while the rating is uncertain, e.g. "Provisional rating 1500, somewhere between 1200 and 1800, from 3 rated attempts".
 				_("Provisional rating {rating}, somewhere between {low} and {high}, {attempts}.").format(
 					rating=summary.rating,
@@ -700,7 +700,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 				),
 			)
 		else:
-			ui.message(
+			board_message(
 				# Translators: Rating report, e.g. "Rating 1450, from 40 rated attempts.".
 				_("Rating {rating}, {attempts}.").format(rating=summary.rating, attempts=attempts_text),
 			)
@@ -710,7 +710,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 	def repeat_current_instruction(self):
 		if self.puzzle is None:
 			# Translators: Spoken when a puzzle action is used before a puzzle is on the board.
-			ui.message(_("No puzzle loaded."))
+			board_message(_("No puzzle loaded."))
 			return
 		if self.current_expected_move is None:
 			speak_next(
@@ -744,7 +744,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		puzzle = self.puzzle
 		if puzzle is None:
 			# Translators: Spoken when a puzzle action is used before a puzzle is on the board.
-			ui.message(_("No puzzle loaded."))
+			board_message(_("No puzzle loaded."))
 			return
 		if self.current_expected_move is not None:
 			# Translators: Part of the puzzle details while the puzzle is not solved yet.
@@ -795,7 +795,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		expected_move = self.current_expected_move
 		if expected_move is None:
 			# Translators: Spoken by Control+H when the puzzle is finished.
-			ui.message(_("There are no more hints for this puzzle."))
+			board_message(_("There are no more hints for this puzzle."))
 			return
 
 		puzzle = self.puzzle
@@ -822,7 +822,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		)
 		if self._attempt.hints_used >= len(hint_messages):
 			# Translators: Spoken when every hint of the puzzle was already given.
-			ui.message(_("No more hints for this puzzle."))
+			board_message(_("No more hints for this puzzle."))
 			return
 		message = hint_messages[self._attempt.hints_used]
 		self._attempt.hints_used += 1
@@ -884,7 +884,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		"""
 		if self.puzzle is None:
 			# Translators: Spoken when a puzzle action is used before a puzzle is on the board.
-			ui.message(_("No puzzle loaded."))
+			board_message(_("No puzzle loaded."))
 			return
 		history = self.session.attempt_stats()
 		parts = [

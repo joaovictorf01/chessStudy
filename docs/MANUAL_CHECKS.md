@@ -9,6 +9,8 @@ What the unit tests cannot see. After a change, run the parts it touches, with t
 - A, M, F1, F3, F4 speak; Escape in the score sheet returns to the board.
 - Escape on the board asks first when something would be lost, and closes the window.
 - The board picture follows the focus after a fast run of arrows.
+- Maximize with Windows+Up Arrow, and open and close the window menu with Alt+Space: the focus is back on the same square and the arrows work.
+- On the analysis board, Alt+Left and Alt+Right move through the game and do not open the window menu.
 
 ## Typing a move
 

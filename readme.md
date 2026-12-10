@@ -169,7 +169,11 @@ The commands of the game board (see "Keyboard commands on the board") work here 
 * **Play As**: Random, White or Black, when playing the computer.
 * **Starting FEN**: any position.
 * **Engine Options...**: strength (Elo) and thinking time, when playing the computer. Standard chess uses Stockfish 16 (the official 64-bit build); variants use Fairy-Stockfish.
-* **Visually highlight board interactions**: draws the focused square on the picture of the board, for whoever watches the screen.
+* **Visually highlight board interactions**: marks the focused square on the picture of the board, for whoever watches the screen. Checked by default.
+
+### For whoever watches the screen
+
+The board window also shows the game to a sighted teacher, friend or opponent. It can be resized and maximized. Beside the board are whose move it is, the moves, the last message spoken and, in a game with a clock, both times. The focused square has a blue frame; with a piece picked up, its square has an arrow pointing up, and the focused square a check mark when the piece can go there or a cross when it cannot. None of this takes the focus or changes the keys.
 
 ### Replaying a PGN file
 

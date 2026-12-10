@@ -4,6 +4,8 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Improvements
 
+- **A clearer board for whoever watches the screen.** The board opens in a normal window, sized to the screen, that can be moved, resized and maximized; it used to be a fixed square without a title bar, cut off on small screens. Beside the board are whose move it is, the moves, the last message spoken and the clocks. Each mark has its own symbol besides its color, and text and marks have the contrast WCAG asks for. The last-move arrow is thinner and passes under the pieces. "Visually highlight board interactions" now comes checked in New Game. The keys and the speech are the same.
+
 - **Install from file...** in the puzzle database dialog: for a computer where NVDA can't reach the download server but a browser can. Download `puzzles-light.db.gz`, or all the parts of the complete one, from the puzzle database release, and choose them; the parts join in the right order whatever order they are picked in. The file is checked to be whole and a puzzle database before it replaces the installed one.
 
 - **A new puzzle is one you have not tried before.** The draw used to avoid repeats only within a session, so a puzzle solved last week could come back as new. Now puzzles already attempted are left out while the plan and level still have untried ones; a missed one comes back through the review instead.
@@ -19,6 +21,8 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 - **My Study** opens with the whole period in a few lines: days with study and minutes, then puzzles and how many solved, reviews and how many clean, endgame positions, how many held and how many stalemates. The list by day comes after it. The period has a new choice, **All time**, besides today, 7 and 30 days.
 
 ## Fixes
+
+- The picture of the board keeps the focused square marked after a move, and the last move highlighted after one is taken back.
 
 - **A hint or Control+Enter no longer wins rating.** A rated puzzle solved after a hint, or finished with Control+Enter, counted as a win in the rating; only a wrong move counted as a failure. Now the first hint and Control+Enter settle the rating as a failure at that moment, as a wrong move does ("Counted as a failure"), and the puzzle goes on so you learn the solution.
 

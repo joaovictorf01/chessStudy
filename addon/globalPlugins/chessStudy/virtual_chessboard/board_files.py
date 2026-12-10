@@ -8,11 +8,11 @@
 
 import typing
 
-import ui
 import wx
 from logHandler import log
 
 from ..i18n import _
+from ..speaking import board_message
 from ..paths import import_bundled
 
 
@@ -38,7 +38,7 @@ class BoardFilesMixin:
 			except OSError as error:
 				log.warning("chessStudy: could not save %s: %s", path, error)
 				# Translators: Spoken when a game or picture could not be written, followed by the error.
-				wx.CallAfter(ui.message, _("Could not save. Details: {error}").format(error=error))
+				wx.CallAfter(board_message, _("Could not save. Details: {error}").format(error=error))
 
 		run_modal(dialog, done)
 
@@ -72,8 +72,11 @@ class BoardFilesMixin:
 			style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT,
 		)
 
+		# The board as it is now, not when the dialog closes.
+		bitmap = self.dialog.board_bitmap()
+
 		def write(path):
-			if not self.dialog.bitmap_buffer.SaveFile(path, wx.BITMAP_TYPE_PNG):
+			if not bitmap.SaveFile(path, wx.BITMAP_TYPE_PNG):
 				raise OSError(path)
 
 		self._ask_path(saveFileDialog, write)

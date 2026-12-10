@@ -2,7 +2,6 @@
 # pyright: basic
 
 import queueHandler
-import ui
 import speech
 import speech.commands
 from scriptHandler import script
@@ -10,7 +9,7 @@ from ..addon_config import get_move_notation
 from ..i18n import _
 from ..notation import render_san
 from ..sounds import GameSound
-from ..speaking import speak_next
+from ..speaking import board_message, speak_next
 from .base import BaseVirtualChessboard, BaseChessboardCell
 
 
@@ -66,7 +65,7 @@ class PGNPlayerChessboard(BaseVirtualChessboard):
 				)
 			else:
 				message = self.game.info.result
-			queueHandler.queueFunction(queueHandler.eventQueue, ui.message, message)
+			queueHandler.queueFunction(queueHandler.eventQueue, board_message, message)
 
 	def rewind(self):
 		"""Backspace: takes the last replayed move off the board and focuses its origin square."""
@@ -82,7 +81,7 @@ class PGNPlayerChessboard(BaseVirtualChessboard):
 			# flag is enough; the title goes back to the game's.
 			self.is_game_over = False
 			self.dialog.SetTitle(self._title)
-		self.dialog.set_board_image()
+		self.dialog.refresh_board()
 		# The board is back at the position before the move, so `san` is valid here.
 		spoken = render_san(self.board.san(undone), undone.uci(), get_move_notation())
 		speak_next(

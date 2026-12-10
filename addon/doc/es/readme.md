@@ -169,7 +169,11 @@ Los comandos del tablero de partida (consulta "Comandos de teclado en el tablero
 * **Jugar con**: Al azar, Blancas o Negras, cuando juegas contra la computadora.
 * **FEN inicial**: cualquier posición.
 * **Opciones del motor...**: fuerza (Elo) y tiempo de reflexión, cuando juegas contra la computadora. El ajedrez estándar usa Stockfish 16 (la compilación oficial de 64 bits); las variantes usan Fairy-Stockfish.
-* **Resaltar visualmente las interacciones con el tablero**: dibuja la casilla enfocada en la imagen del tablero, para quien siga la pantalla.
+* **Resaltar visualmente las interacciones con el tablero**: marca la casilla enfocada en la imagen del tablero, para quien siga la pantalla. Viene marcada.
+
+### Para quien sigue la pantalla
+
+La ventana del tablero también muestra la partida a un profesor, amigo o rival que ve. Se puede redimensionar y maximizar. Junto al tablero están de quién es el turno, las jugadas, el último mensaje hablado y, en una partida con reloj, los dos tiempos. La casilla enfocada tiene un marco azul; con una pieza levantada, su casilla tiene una flecha hacia arriba, y la casilla enfocada tiene una marca de verificación cuando la pieza puede ir allí o una X cuando no puede. Nada de esto recibe el foco ni cambia las teclas.
 
 ### Reproducir un archivo PGN
 

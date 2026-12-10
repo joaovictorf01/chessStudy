@@ -9,6 +9,7 @@ NVDA-bound (runs only inside NVDA)          pure (runs anywhere, tested)
 -----------------------------------         ------------------------------------------
 __init__.py      plugin, menu, shortcuts     tactic/          puzzle database, history, rating
 chessboard.py    the wx window of a board    endgame/         drills, lessons, tablebase judge
+board_painter.py draws the board and panel   board_picture.py what is drawn: colors, places, texts
 virtual_chessboard/  the boards the          training_session.py, trainer.py, theme_*.py
                  screen reader navigates     game_tree.py     analysis tree (variations, comments, marks)
 graphical_interface/  wx dialogs             engine_eval.py   what engine numbers mean
@@ -36,10 +37,10 @@ Escape → `leave_prompt` (asks only when something would be lost) → `hide_boa
 
 ## Threads
 
-The pool in `concurrency.py` runs the engine, downloads and the board picture. `LatestWins` keeps one picture conversion at a time. Anything that touches wx or speech goes back through `wx.CallAfter` or `queueHandler`.
+The pool in `concurrency.py` runs the engine, downloads and the conversion of the piece pictures, done again only when the squares change size. `LatestWins` keeps one conversion at a time. Anything that touches wx or speech goes back through `wx.CallAfter` or `queueHandler`.
 
 ## Data
 
 In NVDA's configuration folder, `chessStudy/` (outside the add-on, so updates never touch it): `puzzles.db` (the Lichess puzzles, replaced on update), `tactic.db` (the player's history: attempts, rating, endgame attempts; never replaced), `theme_catalog_cache.json`, `syzygy/` (tablebases). Settings are in NVDA's configuration, section `chessStudy` (`addon_config.py`). Analysed games go to the games folder the user chooses.
 
-Shipped with the add-on: `bin/` (Stockfish 16, Fairy-Stockfish, rsvg-convert for the board picture), `lib/` (see `lib/README.md`), `openings/openings.tsv`, `endgame/syzygy_manifest.json`, `sounds/`, `locale/`.
+Shipped with the add-on: `bin/` (Stockfish 16, Fairy-Stockfish, rsvg-convert for the piece pictures), `lib/` (see `lib/README.md`), `openings/openings.tsv`, `endgame/syzygy_manifest.json`, `sounds/`, `locale/`.

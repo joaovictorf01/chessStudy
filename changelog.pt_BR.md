@@ -4,6 +4,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
+- **Um tabuleiro mais claro para quem acompanha pela tela.** O tabuleiro abre numa janela normal, do tamanho da tela, que pode ser movida, redimensionada e maximizada; antes era um quadrado fixo, sem barra de título, cortado em telas pequenas. Ao lado do tabuleiro ficam de quem é a vez, os lances, a última mensagem falada e os relógios. Cada marcação tem um símbolo próprio além da cor, e textos e marcações têm o contraste que a WCAG pede. A seta do último lance ficou mais fina e passa por baixo das peças. "Destacar visualmente as interações no tabuleiro" agora vem marcada em Nova partida. As teclas e a fala são as mesmas.
+
 - **Instalar de arquivo...** no diálogo da base de puzzles: para o computador em que o NVDA não alcança o servidor de download mas o navegador alcança. Baixe o `puzzles-light.db.gz`, ou todas as partes da completa, na versão da base de puzzles, e escolha os arquivos; as partes se juntam na ordem certa, seja qual for a ordem em que foram escolhidas. O add-on confere se o arquivo está inteiro e se é uma base de puzzles antes de trocar a instalada.
 
 - **Puzzle novo é um que você ainda não tentou.** O sorteio só evitava repetir dentro da mesma sessão, então um puzzle resolvido na semana passada podia voltar como novo. Agora os puzzles já tentados ficam de fora enquanto o plano e o nível ainda tiverem puzzles não tentados; o errado volta pela revisão.
@@ -19,6 +21,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 - **Meu estudo** abre com o período inteiro em poucas linhas: dias com estudo e minutos, depois puzzles e quantos certos, revisões e quantas limpas, posições de finais, quantas mantidas e quantos afogamentos. A lista por dia vem depois. O período ganhou uma opção nova, **Todo o período**, além de hoje, 7 e 30 dias.
 
 ## Correções
+
+- A imagem do tabuleiro mantém a casa em foco marcada depois de um lance, e o último lance destacado depois de voltar um.
 
 - **Dica e Control+Enter não dão mais rating.** Um puzzle valendo rating resolvido depois de uma dica, ou terminado com Control+Enter, contava como vitória no rating; só o lance errado contava como falha. Agora a primeira dica e o Control+Enter fecham o rating como falha naquele momento, como o lance errado ("Contado como erro"), e o puzzle segue para você aprender a solução.
 

@@ -169,7 +169,11 @@ Os comandos do tabuleiro de partida (veja "Comandos de teclado no tabuleiro") ta
 * **Jogar de**: Aleatória, Brancas ou Pretas, quando você joga contra o computador.
 * **FEN inicial**: qualquer posição.
 * **Opções do motor...**: força (Elo) e tempo de reflexão, quando você joga contra o computador. O xadrez padrão usa o Stockfish 16 (a versão oficial de 64 bits); as variantes usam o Fairy-Stockfish.
-* **Destacar visualmente as interações no tabuleiro**: desenha a casa em foco na imagem do tabuleiro, para quem acompanha pela tela.
+* **Destacar visualmente as interações no tabuleiro**: marca a casa em foco na imagem do tabuleiro, para quem acompanha pela tela. Vem marcada.
+
+### Para quem acompanha pela tela
+
+A janela do tabuleiro também mostra a partida para um professor, amigo ou adversário que enxerga. Ela pode ser redimensionada e maximizada. Ao lado do tabuleiro ficam de quem é a vez, os lances, a última mensagem falada e, em partida com relógio, os dois tempos. A casa em foco tem uma moldura azul; com uma peça levantada, a casa dela tem uma seta para cima, e a casa em foco tem um sinal de certo quando a peça pode ir para lá ou um X quando não pode. Nada disso recebe o foco nem muda as teclas.
 
 ### Reproduzir um arquivo PGN
 

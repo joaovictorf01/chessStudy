@@ -37,7 +37,6 @@ import globalVars
 import queueHandler
 import speech
 import speech.commands
-import ui
 import wx
 from logHandler import log
 from scriptHandler import getLastScriptRepeatCount, script
@@ -61,7 +60,7 @@ from ..paths import import_bundled
 from ..score_sheet import ScoreSheetMove
 from ..sounds import GameSound
 from ..signals import chessboard_closed_signal
-from ..speaking import speak_next
+from ..speaking import board_message, speak_next
 from ..spoken_messages import spoken_color_name
 from .analysis_engine import AnalysisEngine
 from ..played_move import PlayedMove
@@ -204,7 +203,7 @@ class AnalysisCell(UserDrivenCell):
 	def script_save_with_details(self, gesture):
 		if globalVars.appArgs.secure:
 			# Translators: Spoken when saving is refused because NVDA runs in secure mode.
-			return ui.message(_("Could not save game. NVDA running in secure mode."))
+			return board_message(_("Could not save game. NVDA running in secure mode."))
 		self.parent.save_game_with_details()
 
 	@script(gesture="kb:t")
@@ -319,7 +318,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 			self.focus_board_from_actions()
 			GameSound.invalid.play()
 			# Translators: Spoken when a mark is set before any move on the analysis board.
-			ui.message(_("Play or go to a move first; the mark belongs to a move."))
+			board_message(_("Play or go to a move first; the mark belongs to a move."))
 			return
 		menu = MarkMenu(
 			choice_callback=self._on_mark_chosen,
@@ -350,16 +349,16 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		if board.is_game_over():
 			GameSound.invalid.play()
 			# Translators: Spoken by "Play from here" on a checkmate or stalemate.
-			ui.message(_("The game is over in this position: there is nothing to play."))
+			board_message(_("The game is over in this position: there is nothing to play."))
 			return
 		self.on_play_from(board.fen())
 
 	def flip_board(self):
 		self._flipped = not self._flipped
 		if self.dialog:
-			self.dialog.set_board_image()
+			self.dialog.refresh_board()
 		# Translators: Spoken after flipping the analysis board, e.g. "black at the bottom".
-		ui.message(_("{color} at the bottom").format(color=spoken_color_name(not self._flipped)))
+		board_message(_("{color} at the bottom").format(color=spoken_color_name(not self._flipped)))
 
 	# Both sides move; the side to move is the one whose pieces can be picked up.
 	@property
@@ -400,7 +399,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		result = self.tree.play(move)
 		if result is not PlayResult.FOLLOWED:
 			self.unsaved = True
-		self._show_position(lastmove=move)
+		self._show_position()
 		spoken: list = []
 		if result is PlayResult.NEW_VARIATION:
 			spoken.append(speech.commands.WaveFileCommand(GameSound.menu_open.filename))
@@ -420,7 +419,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		if not self.tree.back():
 			GameSound.invalid.play()
 			# Translators: Spoken when going back at the start of the game.
-			ui.message(_("Start of the game"))
+			board_message(_("Start of the game"))
 			return
 		self._show_position()
 		spoken: list = []
@@ -434,9 +433,9 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		if not self.tree.forward():
 			GameSound.invalid.play()
 			# Translators: Spoken when going forward at the last move of a line.
-			ui.message(_("End of the line"))
+			board_message(_("End of the line"))
 			return
-		self._show_position(lastmove=self.tree.node.move)
+		self._show_position()
 		spoken: list = []
 		if self.tree.starts_variation():
 			# Translators: Spoken before a move that enters a variation already recorded.
@@ -450,11 +449,11 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		self.tree.to_start()
 		self._show_position()
 		# Translators: Spoken when going back at the start of the game.
-		ui.message(_("Start of the game"))
+		board_message(_("Start of the game"))
 
 	def go_to_end(self):
 		self.tree.to_end_of_line()
-		self._show_position(lastmove=getattr(self.tree.node, "move", None))
+		self._show_position()
 		spoken: list = self._current_move_text() + self._position_state()
 		speak_next(spoken)
 
@@ -462,7 +461,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		if not self.tree.leave_variation():
 			GameSound.invalid.play()
 			# Translators: Spoken when Alt+Up is pressed on the main line.
-			ui.message(_("Not in a variation"))
+			board_message(_("Not in a variation"))
 			return
 		self._show_position()
 		# Translators: Spoken after leaving a variation; followed by the move the position comes after.
@@ -472,15 +471,15 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		alternatives = self.tree.alternatives()
 		if not alternatives:
 			# Translators: Spoken by Alt+Down when no move was recorded from this position.
-			ui.message(_("No moves recorded from here"))
+			board_message(_("No moves recorded from here"))
 			return
 		board = self.tree.board()
 		names = [self._san_text(board, child.move) for child in alternatives]
 		if len(names) == 1:
 			# Translators: Spoken by Alt+Down: the only move recorded from this position.
-			ui.message(_("Continues with {move}").format(move=names[0]))
+			board_message(_("Continues with {move}").format(move=names[0]))
 			return
-		ui.message(
+		board_message(
 			# Translators: Spoken by Alt+Down: the main continuation, then the variations recorded here.
 			_("Continues with {move}; variations: {others}").format(
 				move=names[0],
@@ -493,18 +492,18 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		if node.parent is None:
 			GameSound.invalid.play()
 			# Translators: Spoken by Backspace when there is no move left to take back.
-			ui.message(_("Start of the game"))
+			board_message(_("Start of the game"))
 			return
 		board_before = node.parent.board()
 		if not self.tree.delete_last_move():
 			GameSound.invalid.play()
 			# Translators: Spoken when Backspace is pressed on a move that has moves after it.
-			ui.message(_("Only the last move of a line can be taken back. Use Alt+Left to go back."))
+			board_message(_("Only the last move of a line can be taken back. Use Alt+Left to go back."))
 			return
 		self.unsaved = True
 		self._show_position()
 		# Translators: Spoken after Backspace removed a move, e.g. "took back e4".
-		ui.message(_("Took back {move}").format(move=self._san_text(board_before, node.move)))
+		board_message(_("Took back {move}").format(move=self._san_text(board_before, node.move)))
 
 	# -- comments and marks ------------------------------------------------------
 
@@ -514,7 +513,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		if self.tree.at_start:
 			GameSound.invalid.play()
 			# Translators: Spoken when C is pressed before any move.
-			ui.message(_("Play or go to a move first; the comment belongs to a move."))
+			board_message(_("Play or go to a move first; the comment belongs to a move."))
 			return
 		from ..graphical_interface.messages import run_modal
 
@@ -538,41 +537,41 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 				self._rebuild_score_sheet()
 			# Translators: Spoken after the comment dialog was confirmed.
 			message = _("Comment saved") if self.tree.comment else _("Comment removed")
-			queueHandler.queueFunction(queueHandler.eventQueue, ui.message, message)
+			queueHandler.queueFunction(queueHandler.eventQueue, board_message, message)
 		queueHandler.queueFunction(queueHandler.eventQueue, self.set_focus_to_cell, self._focused_cell)
 
 	def read_comment(self):
 		comment = self.tree.comment
 		if not comment:
 			# Translators: Spoken by Shift+C when the current move has no comment.
-			ui.message(_("No comment"))
+			board_message(_("No comment"))
 			return
-		ui.message(comment)
+		board_message(comment)
 
 	def mark_move(self, nag):
 		if not self.tree.set_move_mark(nag):
 			GameSound.invalid.play()
 			# Translators: Spoken when a mark is set before any move on the analysis board.
-			ui.message(_("Play or go to a move first; the mark belongs to a move."))
+			board_message(_("Play or go to a move first; the mark belongs to a move."))
 			return
 		self.unsaved = True
 		self._rebuild_score_sheet()
 		if nag is None:
 			# Translators: Spoken when Control+0 removed the mark of a move.
-			ui.message(_("Mark removed"))
+			board_message(_("Mark removed"))
 		else:
-			ui.message(spoken_mark(nag))
+			board_message(spoken_mark(nag))
 
 	def promote_variation(self):
 		if not self.tree.promote_variation():
 			GameSound.invalid.play()
 			# Translators: Spoken by Control+P on the main line.
-			ui.message(_("Not in a variation"))
+			board_message(_("Not in a variation"))
 			return
 		self.unsaved = True
 		self._rebuild_score_sheet()
 		# Translators: Spoken after Control+P made the current variation the main line.
-		ui.message(_("This variation is now the main line"))
+		board_message(_("This variation is now the main line"))
 
 	# -- saving --------------------------------------------------------------------
 
@@ -598,7 +597,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 			if not self._autosave_failed:
 				self._autosave_failed = True
 				# Translators: Spoken once when the automatic save fails, followed by the error.
-				ui.message(_("Could not save automatically. Details: {error}").format(error=error))
+				board_message(_("Could not save automatically. Details: {error}").format(error=error))
 
 	def _write(self, path):
 		self._set_opening_headers()
@@ -616,10 +615,10 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		except OSError as error:
 			log.warning("chessStudy: could not save the analysed game: %s", error)
 			# Translators: Spoken when the game could not be written, followed by the error.
-			ui.message(_("Could not save the game. Details: {error}").format(error=error))
+			board_message(_("Could not save the game. Details: {error}").format(error=error))
 			return
 		# Translators: Spoken after saving, with the file name, e.g. "Saved: 2026-09-23_Joao-vs-Ana.pgn".
-		ui.message(_("Saved: {name}").format(name=os.path.basename(self.source_path)))
+		board_message(_("Saved: {name}").format(name=os.path.basename(self.source_path)))
 
 	def save_game_with_details(self):
 		from ..graphical_interface.record_dialog import RecordHeadersDialog
@@ -649,7 +648,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 				self._unsaved = True
 				queueHandler.queueFunction(
 					queueHandler.eventQueue,
-					ui.message,
+					board_message,
 					# Translators: Spoken when the game could not be written, followed by the error.
 					_("Could not save the game. Details: {error}").format(error=error),
 				)
@@ -657,7 +656,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 				self.source_path = path
 				queueHandler.queueFunction(
 					queueHandler.eventQueue,
-					ui.message,
+					board_message,
 					# Translators: Spoken after saving, with the file name, e.g. "Saved: 2026-09-23_Joao-vs-Ana.pgn".
 					_("Saved: {name}").format(name=os.path.basename(path)),
 				)
@@ -687,7 +686,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		clocks = move_clocks(self.tree.game)
 		if not clocks:
 			# Translators: Spoken by T when the game carries no clock (entered by hand, or an old PGN).
-			ui.message(_("This game has no clock. Games imported from Lichess have one."))
+			board_message(_("This game has no clock. Games imported from Lichess have one."))
 			return
 		speak_next(
 			[
@@ -703,10 +702,10 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		opening = opening_of_line(self.tree.node)
 		if opening is None:
 			# Translators: Spoken by O when no position of the line has an opening name.
-			ui.message(_("No named opening yet"))
+			board_message(_("No named opening yet"))
 			return
 		in_book = lookup(self.tree.board()) is not None
-		ui.message(
+		board_message(
 			# Translators: Spoken by O, e.g. "Sicilian Defense: Najdorf Variation, B90, still theory".
 			_("{name}, {eco}, still theory").format(name=opening.name, eco=opening.eco)
 			if in_book
@@ -731,11 +730,11 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 
 	# -- what is said and shown ----------------------------------------------------
 
-	def _show_position(self, lastmove=None):
+	def _show_position(self):
 		self.board = self.tree.board()
 		self._rebuild_score_sheet()
 		if self.dialog:
-			self.dialog.set_board_image(lastmove=lastmove)
+			self.dialog.refresh_board()
 		eventHandler.queueEvent("stateChange", self._chess_cells[self._focused_cell])
 
 	def _rebuild_score_sheet(self):

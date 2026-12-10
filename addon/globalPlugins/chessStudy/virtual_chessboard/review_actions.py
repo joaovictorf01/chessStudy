@@ -19,7 +19,6 @@ import typing
 import speech
 import speech.commands
 import tones
-import ui
 import wx
 
 from ..addon_config import get_review_options, nvda_progress_bar_output
@@ -48,7 +47,7 @@ from ..game_review import (
 from ..i18n import _, ngettext
 from ..paths import import_bundled
 from ..sounds import GameSound
-from ..speaking import speak_and_show
+from ..speaking import board_message, speak_and_show
 from ..spoken_messages import spoken_color_name
 from .analysis_engine import result_of
 
@@ -94,7 +93,7 @@ class ReviewActionsMixin:
 		if len(nodes) < 2:
 			GameSound.invalid.play()
 			# Translators: Spoken by F7 when the game has no moves to review.
-			ui.message(_("There are no moves to review."))
+			board_message(_("There are no moves to review."))
 			return
 		if not self._claim_engine():
 			return
@@ -105,7 +104,7 @@ class ReviewActionsMixin:
 		# NVDA's own "Progress bar output" decides: beeps, speech, both or nothing.
 		mode, beep_interval, self._beep_min_hz = nvda_progress_bar_output()
 		self._progress = ReviewProgress(mode=mode, beep_interval=beep_interval)
-		ui.message(spoken_review_start(len(nodes), len(nodes) * options.seconds))
+		board_message(spoken_review_start(len(nodes), len(nodes) * options.seconds))
 		self.engine.evaluate_positions(
 			[node.board() for node in nodes],
 			options.seconds,
@@ -127,7 +126,7 @@ class ReviewActionsMixin:
 			wx.CallAfter(tones.beep, int(self._beep_min_hz * 2 ** (beep / 25.0)), 40)
 		if percent is not None:
 			# Translators: Game review progress, e.g. "50 percent reviewed".
-			wx.CallAfter(ui.message, _("{percent} percent reviewed").format(percent=percent))
+			wx.CallAfter(board_message, _("{percent} percent reviewed").format(percent=percent))
 
 	def _on_review_done(self, nodes, options, my_color, future):
 		cancel = self._review_cancel
@@ -137,18 +136,18 @@ class ReviewActionsMixin:
 			return
 		if cancel is not None and cancel.is_set():
 			# Translators: Spoken when F7 stopped the game review.
-			ui.message(_("Review stopped."))
+			board_message(_("Review stopped."))
 			return
 		if error is not None:
 			# Translators: Spoken when the engine failed during the review, followed by the error.
-			ui.message(_("The engine could not answer. Details: {error}").format(error=error))
+			board_message(_("The engine could not answer. Details: {error}").format(error=error))
 			return
 		if evaluations is None:
 			return
 		game = self.tree.game
 		if not same_line(game, nodes):
 			# Translators: Spoken when moves were played, taken back or promoted while the review ran.
-			ui.message(_("The game changed during the review. F7 reviews it again."))
+			board_message(_("The game changed during the review. F7 reviews it again."))
 			return
 		position_evals = [
 			None
@@ -235,7 +234,7 @@ class ReviewActionsMixin:
 			if result == wx.ID_OK:
 				dialog.save()
 				# Translators: Spoken after the review options were saved from the analysis board.
-				wx.CallAfter(ui.message, _("Review options saved. F7 reviews with them."))
+				wx.CallAfter(board_message, _("Review options saved. F7 reviews with them."))
 			wx.CallAfter(self.focus_board_from_actions)
 
 		run_modal(dialog, done)
@@ -246,20 +245,20 @@ class ReviewActionsMixin:
 		if not self._moments:
 			GameSound.invalid.play()
 			# Translators: Spoken by Alt+Page Down before a review, or when it found nothing.
-			ui.message(_("No critical moments. F7 reviews the game."))
+			board_message(_("No critical moments. F7 reviews the game."))
 			return
 		index = self._moment_index + step
 		if not 0 <= index < len(self._moments):
 			GameSound.invalid.play()
 			# Translators: Spoken past the last or before the first critical moment.
-			ui.message(_("No more critical moments that way."))
+			board_message(_("No more critical moments that way."))
 			return
 		moment = self._moments[index]
 		if not still_in_game(moment):
 			self._moments = ()
 			GameSound.invalid.play()
 			# Translators: Spoken by Alt+Page Down when the reviewed moves were changed since the review.
-			ui.message(_("The game changed since the review. F7 reviews it again."))
+			board_message(_("The game changed since the review. F7 reviews it again."))
 			return
 		self._moment_index = index
 		self.tree.node = moment.node.parent

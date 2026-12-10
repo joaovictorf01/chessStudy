@@ -7,7 +7,6 @@ import typing
 
 import controlTypes
 import globalVars
-import ui
 import wx
 import speech
 import speech.commands
@@ -20,12 +19,13 @@ from .ui_components import (
 )
 from ..paths import import_bundled
 from ..sounds import GameSound
-from ..speaking import speak_next
+from ..speaking import board_message, speak_next
 from ..i18n import _, ngettext
 from ..board_geometry import pocket_contents
+from ..board_picture import Mark
 from ..spoken_messages import spoken_piece_name
 from ..typed_move import read_typed_move
-from .base import BaseChessboardCell, BaseVirtualChessboard, Color
+from .base import BaseChessboardCell, BaseVirtualChessboard
 from .ui_components import SimpleList
 
 
@@ -77,15 +77,15 @@ class UserDrivenCell(BaseChessboardCell):
 		if self.parent.is_drop_target(self.index):
 			GameSound.drop_target.play()
 
-	def get_highlight_color(self):
+	def get_mark(self) -> Mark:
 		is_drop_target = self.parent.is_drop_target(self.index)
 		if is_drop_target:
-			return Color.Green
+			return Mark.LEGAL
 		elif self is self.parent._dragged_cell:
-			return Color.Purple
+			return Mark.PICKED_UP
 		elif self.parent._dragged_cell is None:
-			return Color.Blue
-		return Color.Red
+			return Mark.FOCUS
+		return Mark.ILLEGAL
 
 	def toggle_dragging(self, announce=True):
 		self.is_dragging = not self.is_dragging
@@ -96,7 +96,7 @@ class UserDrivenCell(BaseChessboardCell):
 			self.parent.undrag_cell()
 		if announce:
 			eventHandler.executeEvent("stateChange", self)
-		self.update_visual_highlight()
+		self.parent.dialog.refresh_board()
 
 	# The game boards have no actions bar: Tab opens the move field itself.
 	# The boards that have one (puzzles, endgames, analysis) bind Tab in their own cell class.
@@ -111,10 +111,10 @@ class UserDrivenCell(BaseChessboardCell):
 		if self.parent.draw_offered:
 			self.parent.draw_offered = False
 			# Translators: Spoken when the player takes back a draw offer.
-			ui.message(_("Draw offer withdrawn"))
+			board_message(_("Draw offer withdrawn"))
 		else:
 			# Translators: Spoken when the player offers a draw.
-			ui.message(_("Draw offered."))
+			board_message(_("Draw offered."))
 			self.parent.draw_offered = True
 
 	@script(gesture="kb:f6")
@@ -142,6 +142,10 @@ class UserDrivenChessboard(BaseVirtualChessboard):
 			return None
 		# Translators: Asked when Escape is pressed during a game between two people at the keyboard.
 		return _("Leave the game? The moves played so far will be lost.")
+
+	@property
+	def picked_up_square(self):
+		return None if self._dragged_cell is None else self._dragged_cell.index
 
 	def set_dragged_cell(self, cell):
 		if self._dragged_cell:

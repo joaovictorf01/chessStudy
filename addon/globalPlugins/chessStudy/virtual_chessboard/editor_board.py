@@ -25,14 +25,13 @@ import functools
 import api
 import eventHandler
 import inputCore
-import ui
 from scriptHandler import script
 
 from ..i18n import _
 from ..paths import import_bundled
 from ..position_editor import CASTLING_ROOKS, PositionDraft, spoken_piece
 from ..sounds import GameSound
-from ..speaking import speak_next
+from ..speaking import board_message, speak_next
 from ..spoken_messages import spoken_color_name
 from .actions_bar import ActionsBarMixin
 from .base import BaseChessboardCell, BaseVirtualChessboard
@@ -166,10 +165,10 @@ class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
 		square = self.spoken_square_name(cell.index)
 		if piece is None:
 			# Translators: Spoken by Enter on an empty square of the board editor, e.g. "e4 empty".
-			ui.message(_("{square} empty").format(square=square))
+			board_message(_("{square} empty").format(square=square))
 		else:
 			# Translators: A piece and its square in the board editor, e.g. "white king, e1".
-			ui.message(_("{piece}, {square}").format(piece=spoken_piece(piece), square=square))
+			board_message(_("{piece}, {square}").format(piece=spoken_piece(piece), square=square))
 
 	# -- editing -------------------------------------------------------------------
 
@@ -178,7 +177,7 @@ class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
 		self._sync()
 		GameSound.drop_piece.play()
 		# Translators: A piece and its square in the board editor, e.g. "white king, e1".
-		ui.message(
+		board_message(
 			_("{piece}, {square}").format(piece=spoken_piece(piece), square=self.spoken_square_name(index)),
 		)
 
@@ -187,24 +186,24 @@ class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
 		if removed is None:
 			GameSound.invalid.play()
 			# Translators: Spoken when Delete is pressed on an empty square of the board editor.
-			ui.message(_("Already empty"))
+			board_message(_("Already empty"))
 			return
 		self._sync()
 		# Translators: Spoken after a piece was removed in the board editor, e.g. "removed white knight".
-		ui.message(_("removed {piece}").format(piece=spoken_piece(removed)))
+		board_message(_("removed {piece}").format(piece=spoken_piece(removed)))
 
 	def switch_turn(self):
 		self.draft.set_turn(not self.draft.board.turn)
 		self._sync()
 		# Translators: Spoken after switching whose move it is, e.g. "black to move".
-		ui.message(_("{color} to move").format(color=spoken_color_name(self.draft.board.turn)))
+		board_message(_("{color} to move").format(color=spoken_color_name(self.draft.board.turn)))
 
 	def switch_castling(self, rook_square):
 		name = castling_name(rook_square)
 		if not self.draft.castling_available(rook_square):
 			GameSound.invalid.play()
 			# Translators: Spoken when a castling right is asked for while king or rook is not on its square.
-			ui.message(
+			board_message(
 				_("{castling}: not possible, the king or the rook is not on its starting square").format(
 					castling=name,
 				),
@@ -213,25 +212,27 @@ class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
 		on = self.draft.toggle_castling(rook_square)
 		self._sync()
 		# Translators: Spoken after switching a castling right, e.g. "white short castling: allowed".
-		ui.message((_("{castling}: allowed") if on else _("{castling}: not allowed")).format(castling=name))
+		board_message(
+			(_("{castling}: allowed") if on else _("{castling}: not allowed")).format(castling=name),
+		)
 
 	def standard_position(self):
 		self.draft.standard()
 		self._sync()
 		# Translators: Spoken after the board editor was set to the starting position.
-		ui.message(_("Starting position"))
+		board_message(_("Starting position"))
 
 	def clear_board(self):
 		self.draft.clear_all()
 		self._sync()
 		# Translators: Spoken after the board editor was cleared.
-		ui.message(_("Board cleared"))
+		board_message(_("Board cleared"))
 
 	def flip_board(self):
 		self._flipped = not self._flipped
 		self._sync()
 		# Translators: Spoken after flipping the board, e.g. "black at the bottom".
-		ui.message(_("{color} at the bottom").format(color=spoken_color_name(not self._flipped)))
+		board_message(_("{color} at the bottom").format(color=spoken_color_name(not self._flipped)))
 
 	# -- checking and using ------------------------------------------------------------
 
@@ -245,13 +246,13 @@ class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
 		board = self.draft.board
 		if board.is_checkmate():
 			# Translators: Board editor check: a legal position that is already checkmate.
-			ui.message(_("Valid position: checkmate."))
+			board_message(_("Valid position: checkmate."))
 		elif board.is_stalemate():
 			# Translators: Board editor check: a legal position that is already stalemate.
-			ui.message(_("Valid position: stalemate."))
+			board_message(_("Valid position: stalemate."))
 		else:
 			# Translators: Board editor check, e.g. "Valid position, white to move.".
-			ui.message(_("Valid position, {color} to move.").format(color=spoken_color_name(board.turn)))
+			board_message(_("Valid position, {color} to move.").format(color=spoken_color_name(board.turn)))
 
 	def analyse(self):
 		if not self.draft.is_valid():
@@ -269,7 +270,7 @@ class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
 		fen = self.draft.fen()
 		if api.copyToClip(fen):
 			# Translators: Spoken after the position was copied as FEN.
-			ui.message(_("FEN copied: {fen}").format(fen=fen))
+			board_message(_("FEN copied: {fen}").format(fen=fen))
 
 	def paste_fen(self):
 		text = (api.getClipData() or "").strip()
@@ -278,16 +279,16 @@ class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
 		except ValueError:
 			GameSound.invalid.play()
 			# Translators: Spoken when the clipboard does not hold a FEN.
-			ui.message(_("The clipboard does not hold a FEN."))
+			board_message(_("The clipboard does not hold a FEN."))
 			return
 		self._sync()
 		# Translators: Spoken after a FEN was pasted into the board editor.
-		ui.message(
+		board_message(
 			_("Position pasted, {color} to move.").format(color=spoken_color_name(self.draft.board.turn)),
 		)
 
 	def _sync(self):
 		self.board = self.draft.board
 		if self.dialog:
-			self.dialog.set_board_image()
+			self.dialog.refresh_board()
 		eventHandler.queueEvent("nameChange", self._chess_cells[self._focused_cell])

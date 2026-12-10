@@ -113,6 +113,7 @@ class NewGameOptionsDialog(gui.SettingsDialog):
 		# Use visuals
 		# Translators: Checkbox of the new game dialog: draw the focused square on the board picture.
 		self.useVisualsCheckbox = wx.CheckBox(self, -1, label=_("Visually highlight board interactions"))
+		self.useVisualsCheckbox.SetValue(True)
 		secondaryOptionsSizerHelper.addItem(self.useVisualsCheckbox)
 		# Add sizers to the main sizer
 		mainSizerHelper.addItem(primaryOptionsSizerHelper)

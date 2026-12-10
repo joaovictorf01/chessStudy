@@ -2,7 +2,6 @@
 # pyright: basic
 
 import bisect
-import enum
 import functools
 import itertools
 import math
@@ -36,12 +35,13 @@ from ..spoken_messages import (
 from ..i18n import _
 from ..notation import DESCRIPTIVE, render_san, render_square
 from ..addon_config import get_move_notation
+from ..board_picture import Mark
 from ..board_geometry import DOWN, LEFT, RIGHT, UP, neighbour, square_color
 from ..paths import import_bundled
 from ..played_move import PlayedMove
 from ..position_text import describe_position
 from ..sounds import GameSound
-from ..speaking import intersperse, speak_next
+from ..speaking import board_message, intersperse, speak_next
 from ..signals import (
 	move_completed_signal,
 	game_started_signal,
@@ -53,24 +53,6 @@ from ..signals import (
 with import_bundled():
 	import chess
 	import chess.pgn
-	import chess.svg
-
-
-class Color(enum.Enum):
-	"""Colors of the ring drawn on the focused square, and of the last-move arrow.
-
-	Chosen to stand out on the cream and brown squares for whoever watches the
-	screen: the focus ring is blue, a legal destination green, a square the
-	dragged piece cannot go to red, the picked-up piece purple.
-	"""
-
-	Red = "#d93025"
-	Blue = "#1e6fd9"
-	Green = "#15a34a"
-	Yellow = "#f2c200"
-	Purple = "#8e3fbf"
-	# The last move, drawn over its highlighted squares.
-	DarkGray = "#15781b"
 
 
 class BaseChessboardCell(KeyboardNavigableNVDAObjectMixin, NVDAObject):
@@ -149,32 +131,16 @@ class BaseChessboardCell(KeyboardNavigableNVDAObjectMixin, NVDAObject):
 			color=color_name,
 		)
 
-	def get_highlight_color(self):
-		return Color.Blue
-
-	def update_visual_highlight(self):
-		if not self.parent.use_visuals:
-			return
-		arrows = [chess.svg.Arrow(self.index, self.index, color=self.get_highlight_color().value)]
-		last_move = None
-		if self.parent.board.move_stack:
-			last_move = self.parent.board.move_stack[-1]
-			if self.parent.visual_arrows:
-				arrows.append(
-					chess.svg.Arrow(
-						last_move.from_square,
-						last_move.to_square,
-						color=Color.DarkGray.value,
-					),
-				)
-		self.parent.dialog.set_board_image(arrows=arrows, lastmove=last_move)
+	def get_mark(self) -> Mark:
+		"""How the square is marked on the picture of the board while it has the focus."""
+		return Mark.FOCUS
 
 	def event_gainFocus(self):
 		super().event_gainFocus()
 		self.parent._focused_cell = self.index
 		if self.square_color is chess.BLACK:
 			GameSound.black_square.play()
-		self.update_visual_highlight()
+		self.parent.dialog.refresh_board()
 
 	def script_activate_cell(self, gesture):
 		self.on_activate()
@@ -217,20 +183,20 @@ class BaseChessboardCell(KeyboardNavigableNVDAObjectMixin, NVDAObject):
 		if self.parent.time_control is NULL_TIME_CONTROL:
 			GameSound.invalid.play()
 			# Translators: Spoken when the clock is asked for in a game without time control.
-			return ui.message(_("No Time Control"))
+			return board_message(_("No Time Control"))
 		color = self.parent.board.turn
 		remaining = self.get_remaining_time(color)
-		ui.message(remaining)
+		board_message(remaining)
 
 	@script(gesture="kb:shift+f2")
 	def script_announce_time_for_other_turn(self, gesture):
 		if self.parent.time_control is NULL_TIME_CONTROL:
 			GameSound.invalid.play()
 			# Translators: Spoken by F2 when the game has no clock.
-			return ui.message(_("No Time Control"))
+			return board_message(_("No Time Control"))
 		color = not self.parent.board.turn
 		remaining = self.get_remaining_time(color)
-		ui.message(remaining)
+		board_message(remaining)
 
 	@script(gesture="kb:d")
 	def script_position_text(self, gesture):
@@ -254,20 +220,20 @@ class BaseChessboardCell(KeyboardNavigableNVDAObjectMixin, NVDAObject):
 			eventHandler.queueEvent("gainFocus", self.parent.score_sheet_menu)
 		else:
 			# Translators: Spoken when the score sheet is opened before any move.
-			ui.message(_("Score sheet is empty"))
+			board_message(_("Score sheet is empty"))
 
 	@script(gesture="kb:control+s")
 	def script_save_board_pgn(self, gesture):
 		if globalVars.appArgs.secure:
 			# Translators: Spoken when saving is refused because NVDA runs in secure mode.
-			return ui.message(_("Could not save game. NVDA running in secure mode."))
+			return board_message(_("Could not save game. NVDA running in secure mode."))
 		self.parent.save_game()
 
 	@script(gesture="kb:control+shift+s")
 	def script_save_board_image(self, gesture):
 		if globalVars.appArgs.secure:
 			# Translators: Spoken when saving the picture is refused because NVDA runs in secure mode.
-			return ui.message(_("Could not save game. NVDA running in secure mode."))
+			return board_message(_("Could not save game. NVDA running in secure mode."))
 		self.parent.save_board_image()
 
 	@script(gesture="kb:escape")
@@ -397,6 +363,15 @@ class BaseVirtualChessboard(
 	@property
 	def is_board_visually_flipped(self):
 		return self.is_board_flipped
+
+	@property
+	def focused_mark(self) -> Mark:
+		return self._chess_cells[self._focused_cell].get_mark()
+
+	@property
+	def picked_up_square(self) -> "chess.Square | None":
+		"""The square of the piece being moved, on the boards where the user moves pieces."""
+		return None
 
 	def game_over(self, dialog_title=None):
 		was_over = self.is_game_over
@@ -537,7 +512,7 @@ class BaseVirtualChessboard(
 		# nothing left to speak -- the move would land on the board and the
 		# announcement would simply vanish, with no error raised.
 		speak_next(list(itertools.chain(*spoken_commands)))
-		self.dialog.set_board_image(lastmove=move)
+		self.dialog.refresh_board()
 		move_completed_signal.send(self, move=move, move_maker=move_maker)
 
 	def _describe_move(self, played: PlayedMove):
@@ -616,7 +591,7 @@ class BaseVirtualChessboard(
 		fen = self.board.fen()
 		if api.copyToClip(fen):
 			# Translators: Spoken after the position was copied as FEN.
-			ui.message(_("FEN copied: {fen}").format(fen=fen))
+			board_message(_("FEN copied: {fen}").format(fen=fen))
 
 	def jump_to_piece(self, piece_type, piece_color):
 		target_squares = tuple(self.board.pieces(piece_type, piece_color))
@@ -624,7 +599,7 @@ class BaseVirtualChessboard(
 			piece = chess.Piece(piece_type, piece_color)
 			piece_name = self.game_announcer.describe_piece(piece)
 			# Translators: Spoken when jumping to a piece that is no longer on the board, e.g. "No white knight".
-			ui.message(_("No {piece}").format(piece=piece_name))
+			board_message(_("No {piece}").format(piece=piece_name))
 			return
 		target_pos = bisect.bisect_right(target_squares, self._focused_cell)
 		if target_pos == len(target_squares):

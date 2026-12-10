@@ -8,8 +8,10 @@
 
 import braille
 import speech
+import ui
 
 from .braille_text import braille_text
+from .signals import text_spoken_signal
 
 
 def intersperse(lst, item) -> speech.SpeechSequence:
@@ -26,6 +28,18 @@ def intersperse(lst, item) -> speech.SpeechSequence:
 def speak_next(speech_sequence: speech.SpeechSequence, priority=speech.priorities.Spri.NEXT) -> None:
 	"""Speaks after what's already queued, without interrupting what NVDA is currently saying."""
 	speech.speak(speech_sequence, priority=priority)
+	_show_beside_board(braille_text(speech_sequence))
+
+
+def board_message(text: str) -> None:
+	"""NVDA's `ui.message` (speech and braille), also written beside the board for whoever watches the screen."""
+	ui.message(text)
+	_show_beside_board(text)
+
+
+def _show_beside_board(text: str) -> None:
+	if text:
+		text_spoken_signal.send(text=text)
 
 
 def speak_and_show(speech_sequence: speech.SpeechSequence) -> None:

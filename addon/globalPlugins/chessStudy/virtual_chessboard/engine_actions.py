@@ -15,7 +15,6 @@ import typing
 
 import speech
 import speech.commands
-import ui
 import wx
 from logHandler import log
 
@@ -26,7 +25,7 @@ from ..i18n import _, ngettext
 from ..openings import lookup
 from ..paths import import_bundled
 from ..sounds import GameSound
-from ..speaking import speak_and_show
+from ..speaking import board_message, speak_and_show
 from ..spoken_messages import spoken_color_name
 from .analysis_engine import DEEP_SECONDS, QUICK_SECONDS, result_of
 
@@ -65,14 +64,14 @@ class EngineActionsMixin:
 			return True
 		GameSound.invalid.play()
 		# Translators: Spoken when an engine key is pressed while the engine is still thinking.
-		ui.message(_("The engine is still thinking"))
+		board_message(_("The engine is still thinking"))
 		return False
 
 	def evaluate_position(self, deep=False):
 		board = self.tree.board()
 		if board.is_game_over():
 			# Translators: Spoken when E is pressed on a checkmate or stalemate.
-			ui.message(_("There is nothing to evaluate: the game is over in this position."))
+			board_message(_("There is nothing to evaluate: the game is over in this position."))
 			return
 		if self._say_tablebase(board):
 			return
@@ -80,14 +79,14 @@ class EngineActionsMixin:
 			# E pressed twice: the first press is thinking; the second turns into the long think after it.
 			self._deep_pending = True
 			# Translators: Spoken when the engine starts the long think (E pressed twice).
-			ui.message(_("Thinking longer, {seconds} seconds").format(seconds=int(DEEP_SECONDS)))
+			board_message(_("Thinking longer, {seconds} seconds").format(seconds=int(DEEP_SECONDS)))
 			return
 		if not self._claim_engine():
 			return
 		seconds = DEEP_SECONDS if deep else QUICK_SECONDS
 		if deep:
 			# Translators: Spoken when the engine starts the long think (E pressed twice).
-			ui.message(_("Thinking longer, {seconds} seconds").format(seconds=int(seconds)))
+			board_message(_("Thinking longer, {seconds} seconds").format(seconds=int(seconds)))
 		node = self.tree.node
 		self._evaluating = True
 		self.engine.evaluate(board, seconds).add_done_callback(
@@ -203,9 +202,9 @@ class EngineActionsMixin:
 			GameSound.invalid.play()
 			if board.is_check():
 				# Translators: Spoken by X when the side to move is in check.
-				ui.message(_("In check: the threat is already on the board."))
+				board_message(_("In check: the threat is already on the board."))
 			else:
-				ui.message(_("There is nothing to evaluate: the game is over in this position."))
+				board_message(_("There is nothing to evaluate: the game is over in this position."))
 			return
 		if not self._claim_engine():
 			return
@@ -226,7 +225,7 @@ class EngineActionsMixin:
 		threat = evaluations[0]
 		if threat.best_move is None:
 			# Translators: Spoken by X when the engine finds no move for the other side.
-			ui.message(_("No threat found."))
+			board_message(_("No threat found."))
 			return
 		spoken: list = [
 			# Translators: The threat found by X, e.g. "Threat: Qxf7, white mates in 1.".
@@ -245,11 +244,11 @@ class EngineActionsMixin:
 		if node.parent is None:
 			GameSound.invalid.play()
 			# Translators: Spoken when Shift+E is pressed before any move.
-			ui.message(_("Play or go to a move first; the engine reviews the move that led here."))
+			board_message(_("Play or go to a move first; the engine reviews the move that led here."))
 			return
 		opening = lookup(node.board())
 		if opening is not None:
-			ui.message(
+			board_message(
 				# Translators: Shift+E on a move that is still opening theory, e.g. "Nf3: theory, Sicilian Defense, B50.".
 				_("{move}: theory, {name}, {eco}.").format(
 					move=self._san_text(node.parent.board(), node.move),
@@ -261,7 +260,7 @@ class EngineActionsMixin:
 		if not self._claim_engine():
 			return
 		# Translators: Spoken while the engine reviews the move, e.g. "Reviewing 12. Nf3".
-		ui.message(_("Reviewing {move}").format(move=self._numbered_move()))
+		board_message(_("Reviewing {move}").format(move=self._numbered_move()))
 		self.engine.review_move(node.parent.board(), node.move).add_done_callback(
 			lambda future: wx.CallAfter(self._on_review, node, future),
 		)
@@ -314,12 +313,12 @@ class EngineActionsMixin:
 		if last is None or last[0] is not node:
 			GameSound.invalid.play()
 			# Translators: Spoken when Control+E is pressed before evaluating this position.
-			ui.message(_("Evaluate this position first with E; then Control+E adds the engine's line."))
+			board_message(_("Evaluate this position first with E; then Control+E adds the engine's line."))
 			return
 		evaluation = last[1]
 		if not evaluation.line:
 			# Translators: Spoken when the engine returned no moves for the position.
-			ui.message(_("The engine has no line for this position."))
+			board_message(_("The engine has no line for this position."))
 			return
 		line = evaluation.line[:ENGINE_LINE_MOVES]
 		first = self.tree.add_line(
@@ -331,14 +330,14 @@ class EngineActionsMixin:
 		)
 		if first is None:
 			# Translators: Spoken by Control+E when every move of the engine's line is already recorded.
-			ui.message(_("The engine's line is already recorded here."))
+			board_message(_("The engine's line is already recorded here."))
 			return
 		self.unsaved = True
 		self._rebuild_score_sheet()
 		followed = first.ply() - self.tree.node.ply() - 1
 		added = len(line) - followed
 		if followed == 0:
-			ui.message(
+			board_message(
 				# Translators: Spoken after Control+E, e.g. "Engine line added from 12. Nf3, 8 moves. Alt+Down lists it.".
 				ngettext(
 					"Engine line added from {move}, {count} move. Alt+Down lists it.",
@@ -347,7 +346,7 @@ class EngineActionsMixin:
 				).format(move=self._numbered_move(first), count=added),
 			)
 			return
-		ui.message(
+		board_message(
 			# Translators: Spoken after Control+E when the engine agrees with recorded moves first, e.g. "The engine follows 2 recorded moves, then branches at 13. Bb5: 6 moves added.".
 			ngettext(
 				"The engine follows {followed} recorded move, then branches at {move}: {count} moves added.",
@@ -368,7 +367,7 @@ class EngineActionsMixin:
 		return spoken_pawns(assessment.centipawns)
 
 	def _say_engine_error(self, error):
-		ui.message(
+		board_message(
 			# Translators: Spoken when the engine failed, followed by the error.
 			_("The engine could not answer. Details: {error}").format(error=error),
 		)
