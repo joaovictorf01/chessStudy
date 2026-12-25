@@ -34,7 +34,13 @@ class TestStudyLog(unittest.TestCase):
 		self.connection.commit()
 
 	def _endgame(
-		self, when: str, position_id: str, held: bool, ms: int = 60000, correct=True, outcome="checkmate"
+		self,
+		when: str,
+		position_id: str,
+		held: bool,
+		ms: int = 60000,
+		correct=True,
+		outcome="checkmate",
 	):
 		self.connection.execute(
 			"INSERT INTO endgame_attempts (lesson_id, position_id, answer_correct, kept_result, moves, elapsed_ms,"
@@ -60,7 +66,7 @@ class TestStudyLog(unittest.TestCase):
 		self.assertEqual(
 			study_log.render_days(summaries),
 			[
-				"2026-09-19: tactics: 2 puzzles, 1 solved, 15 min; endgames: 1 positions, 1 held, 5 min. Total 20 min."
+				"2026-09-19: tactics: 2 puzzles, 1 solved, 15 min; endgames: 1 positions, 1 held, 5 min. Total 20 min.",
 			],
 		)
 		self.assertEqual(len(study_log.daily_summaries(self.connection, 30, today=today)), 2)

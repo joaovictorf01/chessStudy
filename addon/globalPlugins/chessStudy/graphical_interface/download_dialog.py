@@ -329,7 +329,10 @@ class PuzzleDownloadDialog(DownloadDialogBase):
 		def work():
 			try:
 				puzzle_download.install_from_files(
-					paths, self.target_path, progress=self._progress, cancel=self._cancel
+					paths,
+					self.target_path,
+					progress=self._progress,
+					cancel=self._cancel,
 				)
 				wx.CallAfter(self._prepare_catalog_status)
 				self._rebuild_theme_catalog()

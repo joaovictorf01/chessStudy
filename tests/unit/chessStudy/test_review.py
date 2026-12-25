@@ -289,11 +289,13 @@ class TestRedoMissed(ReviewDatabaseTestCase):
 		self.miss("mid1")
 		queue = missed_puzzles(self.history_path)
 		self.assertEqual(
-			redo_missed_label(queue, datetime.date.today()), "Redo missed puzzles: 3, 2 due today"
+			redo_missed_label(queue, datetime.date.today()),
+			"Redo missed puzzles: 3, 2 due today",
 		)
 		self.assertEqual(
 			redo_missed_label(
-				missed_puzzles(Path(self.history_dir.name) / "empty.db"), datetime.date.today()
+				missed_puzzles(Path(self.history_dir.name) / "empty.db"),
+				datetime.date.today(),
 			),
 			"Redo missed puzzles: none",
 		)

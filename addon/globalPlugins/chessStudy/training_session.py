@@ -219,7 +219,9 @@ class TrainingSession:
 		self._load_reviews()
 
 	def _load_reviews(
-		self, today: datetime.date | None = None, limit: int | None = REVIEWS_PER_SESSION
+		self,
+		today: datetime.date | None = None,
+		limit: int | None = REVIEWS_PER_SESSION,
 	) -> None:
 		"""The misses due today open the session, whatever its plan: a missed pattern is worth it at any level.
 

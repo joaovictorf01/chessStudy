@@ -124,7 +124,11 @@ class TestPuzzles(StoreTestCase):
 		for puzzle_id, *_ in PUZZLES:
 			if puzzle_id != "mid2":
 				self.repository.record_attempt(
-					puzzle_id, solved=True, mistakes=0, hints_used=0, elapsed_ms=1000
+					puzzle_id,
+					solved=True,
+					mistakes=0,
+					hints_used=0,
+					elapsed_ms=1000,
 				)
 		fresh_only = PuzzleFilters(exclude_attempted=True)
 		for _ in range(10):
@@ -216,13 +220,21 @@ class TestRatingDecay(StoreTestCase):
 		self.settle()
 		self.idle(60)
 		after_break = self.repository.record_attempt(
-			"hard1", solved=False, mistakes=1, hints_used=0, elapsed_ms=1000
+			"hard1",
+			solved=False,
+			mistakes=1,
+			hints_used=0,
+			elapsed_ms=1000,
 		)
 		self.history_dir.cleanup()
 		self.setUp()
 		self.settle()
 		no_break = self.repository.record_attempt(
-			"hard1", solved=False, mistakes=1, hints_used=0, elapsed_ms=1000
+			"hard1",
+			solved=False,
+			mistakes=1,
+			hints_used=0,
+			elapsed_ms=1000,
 		)
 		self.assertLess(after_break.rating_delta, no_break.rating_delta)
 
@@ -231,7 +243,11 @@ class TestRatingDecay(StoreTestCase):
 		self.idle(30)
 		widened = self.repository.rating().deviation
 		result = self.repository.record_attempt(
-			"mid1", solved=True, mistakes=0, hints_used=0, elapsed_ms=1000
+			"mid1",
+			solved=True,
+			mistakes=0,
+			hints_used=0,
+			elapsed_ms=1000,
 		)
 		# One attempt shrinks it again, but from the widened value, not the old one.
 		self.assertLess(result.deviation, widened)
