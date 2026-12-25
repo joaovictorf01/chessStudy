@@ -54,17 +54,89 @@ Si NVDA no llega al servidor de descarga pero tu navegador sí, descarga la base
 
 ### La barra de Tab
 
-El tablero de problemas, los tableros de finales, el tablero de análisis y el Editor de tablero tienen cada uno una barra de acciones, que se abre con **Tab** desde el tablero. **Tab** cae en su primera acción y **Shift+Tab** en la última. Dentro de la barra, **Tab** y **Flecha derecha** van a la acción siguiente, **Shift+Tab** y **Flecha izquierda** a la anterior, e **Intro** ejecuta la acción enfocada. **Escape**, la acción "Volver al tablero" o pasar de cualquiera de los extremos de la barra devuelven al tablero. Las acciones de cada barra aparecen junto con los comandos de su tablero.
+Todos los tableros tienen una barra de acciones, que se abre con **Tab** desde el tablero. **Tab** cae en su primera acción y **Shift+Tab** en la última. Dentro de la barra, **Tab** y **Flecha derecha** van a la acción siguiente, **Shift+Tab** y **Flecha izquierda** a la anterior, e **Intro** ejecuta la acción enfocada. **Escape**, la acción "Volver al tablero" o pasar de cualquiera de los extremos de la barra devuelven al tablero. Las acciones de cada barra aparecen junto con los comandos de su tablero.
 
-### Escribir la jugada
+### El modo texto: escribir las jugadas
 
-Además de ir hasta la pieza y pulsar Intro en su casilla y luego en la de destino, se puede escribir la jugada, como en el modo para ciegos de Lichess. En el tablero de partida (contra la computadora o entre dos personas), **Tab** abre el campo directamente; en los tableros de problemas, de finales y de análisis, "Escribir jugada..." es la primera acción de la barra de Tab, así que **Tab, Intro** lo abre. Escribe la jugada y pulsa **Intro**; **Escape** cierra el campo sin jugar.
+Además de ir hasta la pieza y pulsar Intro en su casilla y luego en la de destino, se puede escribir la jugada. **F5** cambia cualquier tablero, menos el editor, al modo texto, y F5 otra vez vuelve a las casillas. "Modo texto, F5" es también la primera acción de la barra de Tab, así que **Tab, Intro** también lleva allí.
 
-El campo acepta la jugada en SAN, como se anota en una planilla: **Nf3**, **exd5**, **Qxf7#**, **O-O**, **e8=Q**; o por sus dos casillas: **g1f3**, **e7e8q**. Mayúsculas y minúsculas dan igual ("nf3" funciona), los signos de jaque y de comentario se pueden omitir, **0-0** es enroque, y el signo de coronación es opcional ("e8q"). Una **b** minúscula es el peón de la columna b cuando esa jugada es legal, y el alfil cuando no; **Bxc4** con B mayúscula es siempre el alfil. Las letras de las piezas son las del inglés (K rey, Q dama, R torre, B alfil, N caballo), sea cual sea el idioma de NVDA. Cuando dos piezas pueden hacer la jugada, pide la columna o la fila, como en **Nbd2**; cuando solo se escriben las dos casillas de una coronación, el menú de coronación pregunta la pieza. Una jugada que no es legal se repite con lo que se escribió: "e5 no es una jugada legal aquí."
+En el modo texto, Tab pasa por cuatro cosas: el campo **Jugada o comando**, donde queda el foco mientras juegas; el **Historial**, con todo lo que se dijo desde que se abrió el tablero; las **Piezas**, siempre escritas, las blancas y luego las negras, un tipo por línea, para leerlas con las flechas sin abrir nada; y el botón **Acciones**. Escribe la jugada y pulsa **Intro**. **h** e Intro muestra los comandos del tablero en el que estás.
+
+El campo acepta la jugada en SAN, como se anota en una planilla: **Nf3**, **exd5**, **Qxf7#**, **O-O**, **e8=Q**; o por sus dos casillas: **g1f3**, **e7e8q**. Mayúsculas y minúsculas dan igual ("nf3" funciona), los signos de jaque y de comentario se pueden omitir, **0-0** es enroque, y el signo de coronación es opcional ("e8q"). Una **b** minúscula es el peón de la columna b cuando esa jugada es legal, y el alfil cuando no; **Bxc4** con B mayúscula es siempre el alfil. Las letras de las piezas son las del inglés (K rey, Q dama, R torre, B alfil, N caballo), sea cual sea el idioma de NVDA. Cuando dos piezas pueden hacer la jugada, pide la columna o la fila, como en **Nbd2**; cuando solo se escriben las dos casillas de una coronación, pide que añadas la pieza, como en **e7e8=Q**. Una jugada que no es legal se repite con lo que se escribió: "e5 no es una jugada legal aquí."
+
+Lo que escribes también puede ser un comando. Las letras y palabras son las mismas en cualquier idioma, y muchas son las de Lichess. La casilla, la pieza o el texto va después de un espacio.
+
+En todos los tableros con modo texto:
+
+| Comando | Qué hace |
+|---|---|
+| h | Los comandos de este tablero |
+| l | La última jugada |
+| p N, p n | Dónde están los caballos blancos, y los negros; vale cualquier letra de pieza, mayúscula para las blancas |
+| p A, p a | Todas las piezas blancas, y todas las negras |
+| s e, s 4 | Las piezas de una columna o de una fila |
+| b e4 | Qué hay en una casilla |
+| a e4 | Qué ataca una casilla |
+| m | El recuento de material |
+| d | La posición completa, en una ventana |
+
+En la partida:
+
+| Comando | Qué hace |
+|---|---|
+| c | Los relojes |
+| draw | Ofrecer tablas, o retirar la oferta; entre dos personas, también aceptar las ofrecidas |
+
+En un problema:
+
+| Comando | Qué hace |
+|---|---|
+| hint | Una pista |
+| v | Jugar la jugada esperada |
+| n | El siguiente problema |
+| r | Reiniciar este problema |
+
+En los finales:
+
+| Comando | Qué hace |
+|---|---|
+| g | El objetivo del ejercicio, o la regla de la lección |
+| t | Lo que dice la tablebase |
+| hint | Las mejores jugadas |
+| n | Otra posición |
+| c | Los relojes, en un ejercicio |
+| u | Deshacer la última jugada, en una lección |
+| r | Reiniciar esta posición, en una lección |
+| 1, 2, 3 | Victoria, tablas o derrota, cuando la lección pregunta |
+
+En el tablero de análisis:
+
+| Comando | Qué hace |
+|---|---|
+| next, prev | La siguiente jugada y la anterior |
+| v, v 2 | Las jugadas registradas desde aquí; entrar en la segunda |
+| out | Salir de la variante |
+| u | Deshacer la última jugada |
+| e | Evaluar la posición; otra vez mientras piensa, por más tiempo |
+| review | El motor evalúa la jugada hecha |
+| x | La amenaza |
+| o | La apertura |
+| t | El reloj de la partida |
+| c | Leer el comentario de la jugada; **c** y un texto lo escribe |
+| !, ?, !!, ??, !?, ?! | Marcar la jugada |
+
+En la reproducción de PGN:
+
+| Comando | Qué hace |
+|---|---|
+| next, o solo Intro | La siguiente jugada de la partida |
+| prev | La jugada anterior |
+
+Las teclas de cada tablero que usan Control, Alt o una tecla de función, como Control+S, funcionan allí también; las letras solas se escriben. Para que todos los tableros se abran así, marca **Abrir los tableros en modo texto** en las opciones.
 
 ### La posición en texto
 
-**D** en cualquier tablero abre la posición entera en una ventana que lees línea por línea con las flechas, como una página web: a quién le toca y si hay jaque, la última jugada, las piezas de cada bando por tipo ("Torre: a1, f1"), quién puede enrocar todavía, la captura al paso, el balance de material, el tablero fila por fila desde la 8ª ("Fila 8: a8 torre de las negras, e8 rey de las negras.") y el FEN. El botón **Copiar** de la ventana lo copia todo; **Escape** la cierra. **Control+C** en el tablero copia solo el FEN. En los tableros de problemas, de finales y de análisis, "Posición en texto, D" también está en la barra de Tab.
+**D** en cualquier tablero abre la posición entera en una ventana que lees línea por línea con las flechas, como una página web: a quién le toca y si hay jaque, la última jugada, las piezas de cada bando por tipo ("Torres: a1, f1"), quién puede enrocar todavía, la captura al paso, el balance de material, el tablero fila por fila desde la 8ª ("Fila 8: a8 torre de las negras, e8 rey de las negras.") y el FEN. El botón **Copiar** de la ventana lo copia todo; **Escape** la cierra. **Control+C** en el tablero copia solo el FEN. "Posición en texto, D" también está en la barra de Tab de todos los tableros, menos el Editor de tablero.
 
 ## Entrenamiento de táctica
 
@@ -109,7 +181,7 @@ Control+N o Siguiente problema durante un repaso pregunta si quieres saltar los 
 | Control+F1 | Detalles del problema: el id del problema, el rating, la popularidad, el número de veces jugado, los temas (solo una vez resuelto: con el problema abierto, cuestan una pista), las etiquetas de apertura y si la partida de origen está disponible en Lichess |
 | Control+F2 | Estado de la sesión: resueltos, errores, pistas |
 | Control+Shift+R | Tu rating de táctica actual |
-| Tab / Shift+Tab | Las acciones de entrenamiento: Escribir jugada..., Posición en texto, Repetir instrucción, Pista, Detalles del problema, Estado de la sesión, Reiniciar problema, Siguiente problema, Volver al tablero |
+| Tab / Shift+Tab | Las acciones de entrenamiento: Modo texto, Posición en texto, Repetir instrucción, Pista, Detalles del problema, Estado de la sesión, Reiniciar problema, Siguiente problema, Volver al tablero |
 | Escape | Salir del entrenamiento. Pregunta antes; un problema que no has tocado no se cuenta |
 
 Los comandos del tablero de partida (consulta "Comandos de teclado en el tablero") también funcionan en el tablero de problemas, salvo Control+D, que aquí no hace nada, y F2 / Shift+F2, que dicen "Sin control de tiempo".
@@ -144,7 +216,7 @@ Cada intento queda registrado en tu historial (`tactic.db`): la posición inicia
 
 | Tecla | Acción |
 |---|---|
-| Tab / Shift+Tab | La barra de acciones, que empieza con Escribir jugada... y Posición en texto. En un ejercicio: Repetir objetivo, Veredicto de la tablebase, Mejores jugadas, Nueva posición, Volver al tablero. En una lección: Repetir regla, Veredicto de la tablebase, Mejores jugadas, Deshacer jugada, Reiniciar posición, Siguiente posición, Volver al tablero |
+| Tab / Shift+Tab | La barra de acciones, que empieza con Modo texto y Posición en texto. En un ejercicio: Repetir objetivo, Veredicto de la tablebase, Mejores jugadas, Nueva posición, Volver al tablero. En una lección: Repetir regla, Veredicto de la tablebase, Mejores jugadas, Deshacer jugada, Reiniciar posición, Siguiente posición, Volver al tablero |
 | Control+F1 | Repetir el objetivo (ejercicio) o la regla (lección) |
 | Control+N | Otra posición del ejercicio, o la siguiente posición de la lección |
 | Control+R | La misma posición de la lección otra vez (solo en las lecciones) |
@@ -185,7 +257,8 @@ La ventana del tablero también muestra la partida a un profesor, amigo o rival 
 |---|---|
 | Flechas | Moverse entre casillas; cada casilla anuncia su pieza y su nombre |
 | Intro, Intro del teclado numérico o Barra espaciadora | Seleccionar la pieza que se va a mover, y luego la casilla de destino |
-| Tab | Escribir la jugada en su lugar (ver "Escribir la jugada") |
+| Tab / Shift+Tab | Las acciones como una barra. En la partida y en la reproducción de PGN: Modo texto, Posición en texto, Guardar, Ofrecer tablas (cuando puede haberlas), Volver al tablero |
+| F5 | El modo texto, para escribir las jugadas (ver "El modo texto: escribir las jugadas") |
 | D | La posición entera en texto, en una ventana (ver "La posición en texto") |
 | Control+C | Copiar la posición como FEN |
 | R, N, B, Q, K, P | Saltar a tu siguiente torre, caballo, alfil, dama, rey o peón. Cuando no llevas un bando (humano contra humano, el tablero de análisis) saltan a las piezas del bando que mueve. En el Editor de tablero, en cambio, colocan piezas |
@@ -263,7 +336,7 @@ Los comandos del tablero de partida también funcionan aquí (flechas, Intro, A,
 | Alt+Avance página / Alt+Retroceso página | Momento crítico siguiente / anterior de la revisión |
 | T | El reloj de la partida, de ambos bandos (partidas importadas) |
 | O | La apertura en la que está la línea, con su código ECO, y si la posición todavía es teoría |
-| Tab / Shift+Tab | Todas estas acciones como una barra, cada una con su tecla: para cuando se olvida una tecla. La barra empieza con Escribir jugada... y Posición en texto, y también tiene Opciones de la revisión..., Marcar la jugada, Jugar desde aquí contra la computadora..., Girar el tablero y Volver al tablero |
+| Tab / Shift+Tab | Todas estas acciones como una barra, cada una con su tecla: para cuando se olvida una tecla. La barra empieza con Modo texto y Posición en texto, y también tiene Opciones de la revisión..., Marcar la jugada, Jugar desde aquí contra la computadora..., Girar el tablero y Volver al tablero |
 | Escape | Cerrar el tablero; si algo cambió desde la última vez que guardaste, pregunta antes |
 
 "Jugar desde aquí contra la computadora...", en la barra de Tab, abre el diálogo Nueva partida con esta posición como inicio y con el bando que mueve como el tuyo: elige allí la fuerza del motor y el reloj.
@@ -284,6 +357,7 @@ Los comandos del tablero de partida también funcionan aquí (flechas, Intro, A,
 * **Plan de entrenamiento predeterminado**, **Nivel de desafío predeterminado**, el resumen del entrenador y **Temas predeterminados**, para las nuevas sesiones de táctica y para Problema al azar.
 * **Reiniciar progreso de táctica...**: borra, después de preguntar, todos los intentos de problemas, el rating y la cola de repaso, y el rating vuelve a empezar en 1500. El progreso de los finales y las opciones se mantienen. Antes se guarda una copia del historial anterior junto a `tactic.db`, con el nombre `tactic.before-reset-` seguido de la fecha y la hora.
 * **Notación de jugadas**: cómo se dicen las jugadas y las casillas.
+* **Abrir los tableros en modo texto**: todos los tableros, menos el Editor de tablero, se abren con el campo para escribir jugadas, en lugar de en las casillas (consulta "El modo texto: escribir las jugadas"). Desactivada por defecto; F5 sigue cambiando el tablero en el que estás.
 * **Carpeta de partidas**: dónde guarda las partidas el tablero de análisis, con **Examinar carpeta...**.
 * **Guardar las partidas analizadas automáticamente, cuando ya tengan archivo**: activada por defecto (consulta "Registrar y analizar una partida").
 * **Revisión de la partida (F7 en el tablero de análisis)**: las opciones de la revisión (consulta "Revisión de la partida").

@@ -4,8 +4,6 @@
 import functools
 import time
 
-import api
-import eventHandler
 import queueHandler
 import speech
 import speech.commands
@@ -13,14 +11,15 @@ import wx
 from logHandler import log
 from scriptHandler import getLastScriptRepeatCount, script
 
+from .. import text_command
 from ..sounds import GameSound
+from ..braille_text import braille_text
 from ..speaking import board_message, speak_next
 from ..i18n import _, ngettext
 from ..tactic.models import AttemptResult
 from ..tactic.review import ReviewOutcome
 from ..puzzle_attempt import AttemptState, SessionStats, player_move_progress
 from ..training_session import PuzzleInfo, TrainingSession
-from .actions_bar import ActionsBarMixin
 from .user_driven import UserDrivenCell, UserDrivenChessboard
 
 
@@ -31,14 +30,6 @@ PUZZLE_SOLVED_DELAY_MS = 250
 
 class PuzzleCell(UserDrivenCell):
 	parent: "PuzzleChessboard"
-
-	@script(gesture="kb:tab")
-	def script_open_training_actions(self, gesture):
-		self.parent.focus_action_bar()
-
-	@script(gesture="kb:shift+tab")
-	def script_open_training_actions_reverse(self, gesture):
-		self.parent.focus_action_bar(reverse=True)
 
 	@script(gesture="kb:control+f1")
 	def script_puzzle_info(self, gesture):
@@ -62,31 +53,7 @@ class PuzzleCell(UserDrivenCell):
 
 	@script(gesture="kb:control+n")
 	def script_next_puzzle(self, gesture):
-		# Puzzle finished: Control+N goes through immediately. Puzzle in
-		# progress: requires a second press, because an accidental Control+N
-		# throws away the puzzle on the board and its id with it (never
-		# reaches the database).
-		puzzle = self.parent.puzzle
-		if self.parent.review_in_progress:
-			# Skipping a review asks in a dialog instead of a second press: the
-			# point is to make skipping it a decision, not a reflex.
-			self.parent.ask_to_skip_reviews()
-			return
-		if puzzle is not None and self.parent.current_expected_move is not None:
-			if getLastScriptRepeatCount() == 0:
-				speak_next(
-					[
-						# Translators: Spoken after the first Control+N during a puzzle: it asks for a second press.
-						_("Press Control+N twice to skip tactic {puzzle_id}.").format(
-							puzzle_id=puzzle.puzzle_id,
-						),
-					],
-				)
-				return
-			log.info("chessStudy: tactic %s skipped with Control+N", puzzle.puzzle_id)
-			# Translators: Spoken on the second Control+N: the puzzle is skipped.
-			speak_next([_("Skipping tactic {puzzle_id}.").format(puzzle_id=puzzle.puzzle_id)])
-		self.parent.next_puzzle()
+		self.parent.next_puzzle_from_key(confirmed=getLastScriptRepeatCount() > 0)
 
 	@script(gesture="kb:control+r")
 	def script_retry_puzzle(self, gesture):
@@ -94,26 +61,14 @@ class PuzzleCell(UserDrivenCell):
 
 	@script(gesture="kb:control+enter")
 	def script_solve_puzzle(self, gesture):
-		solution_move = self.parent.current_expected_move
-		if solution_move is None:
-			speak_next(
-				[
-					speech.commands.WaveFileCommand(GameSound.invalid.filename),
-					# Translators: Spoken by Control+Enter on a finished puzzle.
-					_("This tactic is already finished."),
-				],
-			)
-			return
-		if getLastScriptRepeatCount() > 0:
-			self.parent.move_piece_and_check_game_status(solution_move, auto_solved=True)
-		else:
-			# Translators: Spoken after the first Control+Enter: it asks for a second press.
-			speak_next([_("Press Control+Enter twice to play the expected move.")])
+		self.parent.play_expected_move(confirmed=getLastScriptRepeatCount() > 0)
 
 
-class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
+class PuzzleChessboard(UserDrivenChessboard):
 	cell_class = PuzzleCell
 	can_draw = False
+	supports_text_mode = True
+	says_game_end_in_text_mode = False
 
 	def __init__(self, *args, session: TrainingSession, **kwargs):
 		super().__init__(*args, **kwargs)
@@ -136,8 +91,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			# Translators: Name of the tactics actions bar, reached with Tab.
 			name=_("Training actions"),
 			items=[
-				# Translators: Button of the actions bars: opens the field that takes a move typed as text.
-				(_("Type a move..."), self._from_actions(self.type_move)),
+				self.text_mode_item(),
 				# Translators: Button of the actions bars: opens the position as text, with its key.
 				(_("Position as text, D"), self._from_actions(self.show_position_text)),
 				# Translators: Button of the tactics actions bar.
@@ -180,6 +134,10 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			return None
 		return self.puzzle.solution_moves[self._attempt.solution_index]
 
+	@property
+	def _on_last_move(self) -> bool:
+		return self.puzzle is not None and self._attempt.solution_index == len(self.puzzle.solution_moves) - 1
+
 	def leave_prompt(self):
 		# Always asks: leaving loses the session scoreboard too, not just the
 		# puzzle. The text says whether the current puzzle will count as unsolved.
@@ -211,6 +169,97 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			self.ask_to_skip_reviews()
 			return
 		self.next_puzzle()
+
+	# -- keys that ask for a second press --------------------------------------
+
+	def next_puzzle_from_key(self, confirmed: bool):
+		"""Control+N. Puzzle finished: it goes through immediately.
+
+		Puzzle in progress: requires a second press, because an accidental
+		Control+N throws away the puzzle on the board and its id with it (never
+		reaches the database).
+		"""
+		puzzle = self.puzzle
+		if self.review_in_progress:
+			# Skipping a review asks in a dialog instead of a second press: the
+			# point is to make skipping it a decision, not a reflex.
+			self.ask_to_skip_reviews()
+			return
+		if puzzle is not None and self.current_expected_move is not None:
+			if not confirmed:
+				speak_next(
+					[
+						# Translators: Spoken after the first Control+N during a puzzle: it asks for a second press.
+						_("Press Control+N twice to skip tactic {puzzle_id}.").format(
+							puzzle_id=puzzle.puzzle_id,
+						),
+					],
+				)
+				return
+			log.info("chessStudy: tactic %s skipped with Control+N", puzzle.puzzle_id)
+			# Translators: Spoken on the second Control+N: the puzzle is skipped.
+			speak_next([_("Skipping tactic {puzzle_id}.").format(puzzle_id=puzzle.puzzle_id)])
+		self.next_puzzle()
+
+	def play_expected_move(self, confirmed: bool):
+		"""Control+Enter, twice: the solution's next move, played for the player."""
+		solution_move = self.current_expected_move
+		if solution_move is None:
+			self.say_no_more_moves()
+		elif self.board.turn != self.prospective:
+			# The opponent's move is about to be played: the expected move is not the player's yet.
+			GameSound.invalid.play()
+		elif confirmed:
+			self.move_piece_and_check_game_status(solution_move, auto_solved=True)
+		else:
+			# Translators: Spoken after the first Control+Enter: it asks for a second press.
+			speak_next([_("Press Control+Enter twice to play the expected move.")])
+
+	# -- the text mode -----------------------------------------------------------
+
+	def side_name(self, color):
+		if color == self.prospective:
+			# Translators: The player, before each of their moves in the history of the text mode and before their clock.
+			return _("You")
+		# Translators: The other side of a puzzle, before each of its moves in the history of the text mode.
+		return _("Opponent")
+
+	def say_no_more_moves(self):
+		speak_next(
+			[
+				speech.commands.WaveFileCommand(GameSound.invalid.filename),
+				# Translators: Spoken by Control+Enter on a finished puzzle.
+				_("This tactic is already finished."),
+			],
+		)
+
+	def extra_text_commands(self):
+		return text_command.puzzle_commands()
+
+	def _run_command(self, command):
+		# A command typed and confirmed with Enter is deliberate: no second press.
+		if command.name == text_command.HINT:
+			self.speak_hint()
+		elif command.name == text_command.REVEAL:
+			self.play_expected_move(confirmed=True)
+		elif command.name == text_command.NEXT:
+			self.next_puzzle_from_key(confirmed=True)
+		elif command.name == text_command.RESTART:
+			self.retry_current_puzzle()
+		else:
+			super()._run_command(command)
+
+	def text_mode_keys(self):
+		return {
+			"control+h": self.speak_hint,
+			"control+n": lambda: self.next_puzzle_from_key(confirmed=self.pressed_twice("control+n")),
+			"control+r": self.retry_current_puzzle,
+			"control+shift+r": self.report_rating,
+			"control+enter": lambda: self.play_expected_move(confirmed=self.pressed_twice("control+enter")),
+			"control+f1": self.announce_puzzle_info,
+			"control+f2": self.announce_training_status,
+			"control+s": self.save_game,
+		}
 
 	# -- reviews ---------------------------------------------------------------
 
@@ -255,13 +304,12 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		next_puzzle = self.session.next_puzzle()
 		if next_puzzle is None:
 			if self.puzzle is None:
-				speak_next(
-					[
-						speech.commands.WaveFileCommand(GameSound.invalid.filename),
-						# Translators: Message shown when no puzzle matches the selection.
-						_("No tactics were found for the current selection."),
-					],
-				)
+				spoken = [
+					speech.commands.WaveFileCommand(GameSound.invalid.filename),
+					# Translators: Message shown when no puzzle matches the selection.
+					_("No tactics were found for the current selection."),
+				]
+				self.say_at_opening(functools.partial(speak_next, spoken))
 				# Translators: Title of the message shown when no puzzle matches the selection.
 				self.game_over(_("No tactics available"))
 				return
@@ -310,7 +358,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		self.score_sheet_menu.clear()
 		self._update_dialog_title()
 		self.dialog.refresh_board()
-		eventHandler.queueEvent("stateChange", api.getFocusObject())
+		self.announce_state_change()
 		if is_retry:
 			# Translators: Spoken when the puzzle starts again.
 			pre_speech = [_("Restarting puzzle.")]
@@ -322,7 +370,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 					total=self.session.reviews_total,
 				),
 			]
-		elif self._announced_puzzle_shortcuts:
+		elif self._callback_token > 1:
 			# Translators: Spoken while the next puzzle loads.
 			pre_speech = [_("Loading next training puzzle.")]
 		else:
@@ -338,15 +386,19 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			# Translators: Spoken when the first new puzzle follows the reviews.
 			pre_speech[:0] = [_("Reviews done. Now new puzzles."), speech.commands.BreakCommand(120)]
 		filters_text = self.session.describe_filters()
-		if filters_text and not self._announced_puzzle_shortcuts:
+		if filters_text and self._callback_token == 1:
 			pre_speech.extend(
 				[
 					speech.commands.BreakCommand(120),
 					filters_text,
 				],
 			)
-		queueHandler.queueFunction(queueHandler.eventQueue, speak_next, pre_speech)
+		say = functools.partial(speak_next, pre_speech)
 		current_token = self._callback_token
+		if current_token == 1:
+			# The first puzzle loads while the window is still opening.
+			say = functools.partial(self.say_at_opening, say)
+		queueHandler.queueFunction(queueHandler.eventQueue, say)
 		wx.CallLater(
 			PUZZLE_FIRST_MOVE_DELAY_MS,
 			functools.partial(self._perform_puzzle_first_move, current_token),
@@ -387,7 +439,10 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			# Translators: Spoken when a puzzle starts; {color} is white or black.
 			_("{color} to move.").format(color=color_name),
 		]
-		if not self._announced_puzzle_shortcuts:
+		if self.text_mode:
+			# Not the keys: h lists what can be typed.
+			pass
+		elif not self._announced_puzzle_shortcuts:
 			post_speech.extend(
 				[
 					speech.commands.BreakCommand(150),
@@ -471,13 +526,21 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 						*self._rating_speech(),
 					],
 				)
-			speak_next(spoken)
+			if self.text_mode:
+				# The board does not change, so the history is where the wrong move is written.
+				tried = self._move_line(self.prospective, self._short_move_text(move))
+				speak_next(spoken, written=f"{tried}\n{braille_text(spoken)}")
+			else:
+				speak_next(spoken)
 			return
 
 		follow_up = list(post_speech)
 		if auto_solved:
 			self._attempt.auto_solved = True
 			self._settle_on_help()
+		elif self.text_mode and self._on_last_move:
+			# The last move: "Tactic solved" comes right after and says it.
+			pass
 		else:
 			follow_up.extend(
 				[
@@ -526,7 +589,9 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		super().move_piece_and_check_game_status(
 			reply,
 			pre_speech=(),
-			post_speech=[
+			post_speech=()
+			if self.text_mode
+			else [
 				speech.commands.BreakCommand(150),
 				# Translators: Spoken after the opponent's reply in a puzzle; {color} is white or black.
 				_("{color} to move.").format(color=color_name),
@@ -542,7 +607,20 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 		self.is_game_over = True
 		# Translators: Window title after a puzzle is solved.
 		self.dialog.SetTitle(_("Solved tactic {puzzle_id}").format(puzzle_id=self.puzzle.puzzle_id))
-		eventHandler.queueEvent("stateChange", api.getFocusObject())
+		self.announce_state_change()
+		how_to_go_on = [
+			# Translators: Spoken after a puzzle ends: how to go on.
+			_("Control+N loads another puzzle."),
+		]
+		if not self.text_mode:
+			how_to_go_on += [
+				speech.commands.BreakCommand(100),
+				# Translators: Part of the puzzle shortcuts announcement.
+				_("Press Tab for training actions."),
+				speech.commands.BreakCommand(100),
+				# Translators: Spoken after a puzzle ends: how to try it again.
+				_("Control+R restarts this one."),
+			]
 		speak_next(
 			[
 				speech.commands.BreakCommand(200),
@@ -553,14 +631,7 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 				speech.commands.BreakCommand(120),
 				*self._themes_speech(),
 				*self._solved_rating_speech(),
-				# Translators: Spoken after a puzzle ends: how to go on.
-				_("Control+N loads another puzzle."),
-				speech.commands.BreakCommand(100),
-				# Translators: Part of the puzzle shortcuts announcement.
-				_("Press Tab for training actions."),
-				speech.commands.BreakCommand(100),
-				# Translators: Spoken after a puzzle ends: how to try it again.
-				_("Control+R restarts this one."),
+				*how_to_go_on,
 			],
 		)
 
@@ -724,6 +795,10 @@ class PuzzleChessboard(ActionsBarMixin, UserDrivenChessboard):
 			)
 			return
 		color_name = self.game_announcer.color_name(self.prospective)
+		if self.text_mode:
+			# Translators: Spoken when a puzzle starts; {color} is white or black.
+			board_message(_("{color} to move.").format(color=color_name))
+			return
 		speak_next(
 			[
 				# Translators: Spoken when a puzzle starts; {color} is white or black.

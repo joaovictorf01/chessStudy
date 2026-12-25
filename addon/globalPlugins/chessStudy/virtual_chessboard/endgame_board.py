@@ -17,7 +17,6 @@ defense is what makes the technique matter. Attempts are recorded to `endgame.lo
 import time
 import typing
 
-import api
 import eventHandler
 import queueHandler
 import wx
@@ -26,6 +25,7 @@ import speech.commands
 from logHandler import log as nvda_log
 from scriptHandler import script
 
+from .. import text_command
 from ..addon_config import get_move_notation
 from ..endgame import judge, tablebase
 from ..endgame import log as endgame_log
@@ -43,7 +43,7 @@ from ..notation import render_san
 from ..paths import import_bundled
 from ..signals import chessboard_closed_signal
 from ..sounds import GameSound
-from ..speaking import speak_next
+from ..speaking import board_message, speak_next
 from ..time_control import NullChessTimeControl
 from .actions_bar import ActionsBarMixin
 from .ui_components import MenuItemObject, MenuObject
@@ -73,7 +73,6 @@ class TablebaseJudgeMixin(ActionsBarMixin):
 	board: chess.Board
 	prospective: chess.Color
 	game_announcer: typing.Any
-	type_move: typing.Callable[[], None]
 	show_position_text: typing.Callable[[], None]
 	tablebase: typing.Any = None
 	spoiled_moves: int = 0
@@ -86,13 +85,21 @@ class TablebaseJudgeMixin(ActionsBarMixin):
 			# Translators: Name of the toolbar reached with Tab on the endgame board.
 			name=_("Endgame actions"),
 			items=[
-				# Translators: Button of the actions bars: opens the field that takes a move typed as text.
-				(_("Type a move..."), self._from_actions(self.type_move)),
+				self.text_mode_item(),
 				# Translators: Button of the actions bars: opens the position as text, with its key.
 				(_("Position as text, D"), self._from_actions(self.show_position_text)),
 				*items,
 			],
 		)
+
+	def _run_command(self, command: text_command.TextCommand):
+		"""What the drill and the lesson share in the text mode; the rest is each one's."""
+		if command.name == text_command.VERDICT:
+			self.announce_verdict()
+		elif command.name == text_command.HINT:
+			self.announce_best_moves()
+		else:
+			super()._run_command(command)  # pyright: ignore[reportAttributeAccessIssue]
 
 	def hints_note(self):
 		"""Said at the end of a drill or lesson position when the tablebase gave hints."""
@@ -214,14 +221,6 @@ class EndgameDrillCell(UserDrivenCell):
 	# Gestures live here, not in a mixin: NVDA's metaclass only collects
 	# `script_*` from the class's own namespace (see baseObject.ScriptableType).
 
-	@script(gesture="kb:tab")
-	def script_open_actions(self, gesture):
-		self.parent.focus_action_bar()
-
-	@script(gesture="kb:shift+tab")
-	def script_open_actions_reverse(self, gesture):
-		self.parent.focus_action_bar(reverse=True)
-
 	@script(gesture="kb:control+f1")
 	def script_drill_goal(self, gesture):
 		self.parent.announce_goal()
@@ -274,7 +273,11 @@ class EndgameDrillChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 			],
 		)
 		self.dialog.SetTitle(drill_label(drill))
-		queueHandler.queueFunction(queueHandler.eventQueue, self.announce_goal, True)
+		queueHandler.queueFunction(
+			queueHandler.eventQueue,
+			self.say_at_opening,
+			lambda: self.announce_goal(with_shortcuts=True),
+		)
 
 	def leave_prompt(self):
 		if not self.board.move_stack:
@@ -282,13 +285,33 @@ class EndgameDrillChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 		# Translators: Asked when Escape is pressed during an endgame drill.
 		return _("Leave the drill? The position will be lost.")
 
+	def extra_text_commands(self):
+		return text_command.drill_commands()
+
+	def _run_command(self, command):
+		if command.name == text_command.GOAL:
+			self.announce_goal()
+		elif command.name == text_command.NEXT:
+			self.new_position()
+		else:
+			super()._run_command(command)
+
+	def text_mode_keys(self):
+		return {
+			"control+f1": self.announce_goal,
+			"control+n": self.new_position,
+			"control+t": self.announce_verdict,
+			"control+shift+t": self.announce_best_moves,
+			"control+s": self.save_game,
+		}
+
 	def announce_goal(self, with_shortcuts=False):
 		spoken: list = [
 			drill_label(self.drill),
 			speech.commands.BreakCommand(150),
 			drill_description(self.drill),
 		]
-		if with_shortcuts:
+		if with_shortcuts and not self.text_mode:
 			spoken.extend(
 				[
 					speech.commands.BreakCommand(150),
@@ -308,6 +331,8 @@ class EndgameDrillChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 		up the game. No confirmation: restarting is normal training use.
 		"""
 		callback = self.new_position_callback
+		if callback is not None:
+			self.keep_mode_in_next_window()
 		self.hide_board_gui()
 		if callback is not None:
 			queueHandler.queueFunction(queueHandler.eventQueue, callback)
@@ -397,14 +422,6 @@ class ResultQuestionMenu(MenuObject):
 class EndgameLessonCell(UserDrivenCell):
 	parent: "EndgameLessonChessboard"
 
-	@script(gesture="kb:tab")
-	def script_open_actions(self, gesture):
-		self.parent.focus_action_bar()
-
-	@script(gesture="kb:shift+tab")
-	def script_open_actions_reverse(self, gesture):
-		self.parent.focus_action_bar(reverse=True)
-
 	@script(gesture="kb:control+f1")
 	def script_lesson_rule(self, gesture):
 		self.parent.announce_rule()
@@ -471,7 +488,7 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 			],
 		)
 		self.dialog.SetTitle(f"{lesson_label(lesson)}: {position_title(position)}")
-		queueHandler.queueFunction(queueHandler.eventQueue, self._ask)
+		queueHandler.queueFunction(queueHandler.eventQueue, self.say_at_opening, self._ask)
 
 	# -- the question -----------------------------------------------------------
 
@@ -479,20 +496,31 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 		# The engine only plays after the answer, and only if the move is its turn.
 		return
 
-	def _ask(self):
+	def _how_to_answer(self) -> str:
+		# Translators: How the question of an endgame lesson is answered in the text mode. The numbers are typed as shown.
+		return _("Type 1 for win, 2 for draw, 3 for loss.")
+
+	def _ask(self, as_menu=False):
 		color_name = self.game_announcer.color_name(self.prospective)
 		turn_name = self.game_announcer.color_name(self.board.turn)
+		# Translators: The lesson question, e.g. "The king leads. You play white, white to move. Win, draw or loss for white?".
+		text = _("{title}. You play {color}, {turn} to move. Win, draw or loss for {color}?").format(
+			title=position_title(self.position),
+			color=color_name,
+			turn=turn_name,
+		)
+		if self.text_mode and not as_menu:
+			board_message(f"{text} {self._how_to_answer()}")
+			return
 		question = ResultQuestionMenu(
 			choice_callback=self._on_answer,
-			# Translators: The lesson question, e.g. "The king leads. You play white, white to move. Win, draw or loss for white?".
-			name=_("{title}. You play {color}, {turn} to move. Win, draw or loss for {color}?").format(
-				title=position_title(self.position),
-				color=color_name,
-				turn=turn_name,
-			),
+			name=text,
 			parent=self,
 		)
 		self._current_focused_object = question
+		if self.text_mode:
+			# F5 is about to leave the field: the window's focus opens the question.
+			return
 		GameSound.menu_open.play()
 		eventHandler.queueEvent("gainFocus", question)
 
@@ -513,7 +541,7 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 			spoken.append(_("No: it is a {result}.").format(result=names[self.position.expected].lower()))
 		spoken.extend([speech.commands.BreakCommand(300), position_rule(self.position)])
 		spoken.extend([speech.commands.BreakCommand(300), play_goal(self.position)])
-		if self.position.playable:
+		if self.position.playable and not self.text_mode:
 			spoken.extend(
 				[
 					speech.commands.BreakCommand(200),
@@ -536,6 +564,67 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 			self._record_attempt(outcome="question", kept=correct)
 			self.game_over(dialog_title=self.dialog.GetTitle())
 			self.set_focus_to_cell(self._focused_cell)
+
+	# -- the text mode -----------------------------------------------------------
+
+	def toggle_text_mode(self):
+		if self.text_mode and self.answer is None:
+			# Back on the board the question is a menu again, and it takes the focus.
+			self._ask(as_menu=True)
+		super().toggle_text_mode()
+
+	def extra_text_commands(self):
+		return text_command.lesson_commands()
+
+	def run_text(self, text):
+		answers = {"1": judge.WIN, "2": judge.DRAW, "3": judge.LOSS}
+		if self.answer is None and text.strip() in answers:
+			self._on_answer(answers[text.strip()])
+			return
+		super().run_text(text)
+
+	def _question_first(self) -> bool:
+		"""While the question is open nothing is played, and the tablebase does not give the answer away."""
+		if self.answer is not None:
+			return False
+		GameSound.invalid.play()
+		# Translators: Spoken in the text mode when a move or a tablebase command is typed before the question of the endgame lesson was answered.
+		board_message(_("First the question: win, draw or loss?") + " " + self._how_to_answer())
+		return True
+
+	def play_typed_move(self, text):
+		if not self._question_first():
+			super().play_typed_move(text)
+
+	def announce_verdict(self):
+		if not self._question_first():
+			super().announce_verdict()
+
+	def announce_best_moves(self):
+		if not self._question_first():
+			super().announce_best_moves()
+
+	def _run_command(self, command):
+		if command.name == text_command.GOAL:
+			self.announce_rule()
+		elif command.name == text_command.NEXT:
+			self.next_position()
+		elif command.name == text_command.RESTART:
+			self.restart_position()
+		elif command.name == text_command.TAKE_BACK:
+			self.take_back()
+		else:
+			super()._run_command(command)
+
+	def text_mode_keys(self):
+		return {
+			"control+f1": self.announce_rule,
+			"control+n": self.next_position,
+			"control+r": self.restart_position,
+			"control+t": self.announce_verdict,
+			"control+shift+t": self.announce_best_moves,
+			"control+s": self.save_game,
+		}
 
 	def announce_rule(self):
 		if self.answer is None:
@@ -570,8 +659,11 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 				extra.extend(
 					[
 						speech.commands.BreakCommand(150),
+						# Translators: Spoken after the judge flagged a move in a lesson, in the text mode: the letter u is typed.
+						_("Type u to take it back.")
+						if self.text_mode
 						# Translators: Spoken after the judge flagged a move in a lesson.
-						_("Backspace takes it back."),
+						else _("Backspace takes it back."),
 					],
 				)
 		super().move_piece_and_check_game_status(move, pre_speech, list(post_speech) + extra)
@@ -590,7 +682,7 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 			self.score_sheet_menu.pop_move()
 		self.take_backs += 1
 		self.dialog.refresh_board()
-		eventHandler.queueEvent("stateChange", api.getFocusObject())
+		self.announce_state_change()
 		speak_next(
 			[
 				# Translators: Spoken after a move was taken back in a lesson, e.g. "Took back Kd6. Your move."
@@ -657,6 +749,7 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 			# Translators: Spoken when Control+N is pressed on the last position of a lesson.
 			speak_next([_("This was the last position of the lesson.")])
 			return
+		self.keep_mode_in_next_window()
 		self.hide_board_gui()
 		queueHandler.queueFunction(queueHandler.eventQueue, callback)
 
@@ -664,5 +757,6 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 		callback = self.restart_callback
 		if callback is None:
 			return
+		self.keep_mode_in_next_window()
 		self.hide_board_gui()
 		queueHandler.queueFunction(queueHandler.eventQueue, callback)

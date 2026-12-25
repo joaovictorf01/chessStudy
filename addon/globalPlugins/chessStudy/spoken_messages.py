@@ -83,6 +83,25 @@ def spoken_piece_name(piece_type: chess.PieceType) -> str:
 	}[piece_type]
 
 
+def spoken_piece_group_name(piece_type: chess.PieceType, count: int) -> str:
+	"""The heading of a list of pieces of one type: "pawns" before many squares, "pawn" before one."""
+	plurals = {
+		# Translators: Plural piece name.
+		chess.PAWN: _("pawns"),
+		# Translators: Plural piece name.
+		chess.KNIGHT: _("knights"),
+		# Translators: Plural piece name.
+		chess.BISHOP: _("bishops"),
+		# Translators: Plural piece name.
+		chess.ROOK: _("rooks"),
+		# Translators: Plural piece name.
+		chess.QUEEN: _("queens"),
+	}
+	if count > 1 and piece_type in plurals:
+		return plurals[piece_type]
+	return spoken_piece_name(piece_type)
+
+
 def spoken_color_name(color: chess.Color) -> str:
 	# Translators: The side that plays the white pieces.
 	# Translators: The side that plays the black pieces.

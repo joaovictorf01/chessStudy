@@ -25,10 +25,18 @@ def intersperse(lst, item) -> speech.SpeechSequence:
 	return result
 
 
-def speak_next(speech_sequence: speech.SpeechSequence, priority=speech.priorities.Spri.NEXT) -> None:
-	"""Speaks after what's already queued, without interrupting what NVDA is currently saying."""
+def speak_next(
+	speech_sequence: speech.SpeechSequence,
+	priority=speech.priorities.Spri.NEXT,
+	*,
+	written: str | None = None,
+) -> None:
+	"""Speaks after what's already queued, without interrupting what NVDA is currently saying.
+
+	`written` is what the board window writes, when it is not the words spoken.
+	"""
 	speech.speak(speech_sequence, priority=priority)
-	_show_beside_board(braille_text(speech_sequence))
+	_show_beside_board(braille_text(speech_sequence) if written is None else written)
 
 
 def board_message(text: str) -> None:

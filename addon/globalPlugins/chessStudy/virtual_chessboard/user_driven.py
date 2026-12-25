@@ -6,8 +6,6 @@ import functools
 import typing
 
 import controlTypes
-import globalVars
-import wx
 import speech
 import speech.commands
 import queueHandler
@@ -98,24 +96,9 @@ class UserDrivenCell(BaseChessboardCell):
 			eventHandler.executeEvent("stateChange", self)
 		self.parent.dialog.refresh_board()
 
-	# The game boards have no actions bar: Tab opens the move field itself.
-	# The boards that have one (puzzles, endgames, analysis) bind Tab in their own cell class.
-	@script(gesture="kb:tab")
-	def script_type_move(self, gesture):
-		self.parent.type_move()
-
 	@script(gesture="kb:control+d")
 	def script_make_draw_offer(self, gesture):
-		if self.parent.is_game_over or not self.parent.can_draw:
-			return
-		if self.parent.draw_offered:
-			self.parent.draw_offered = False
-			# Translators: Spoken when the player takes back a draw offer.
-			board_message(_("Draw offer withdrawn"))
-		else:
-			# Translators: Spoken when the player offers a draw.
-			board_message(_("Draw offered."))
-			self.parent.draw_offered = True
+		self.parent.toggle_draw_offer()
 
 	@script(gesture="kb:f6")
 	def script_my_pocket(self, gesture):
@@ -135,6 +118,24 @@ class UserDrivenChessboard(BaseVirtualChessboard):
 		super().__init__(*args, **kwargs)
 		self._dragged_cell = None
 		self.draw_offered = False
+
+	def toggle_draw_offer(self):
+		if self.is_game_over or not self.can_draw:
+			return
+		if self.draw_offered:
+			self.draw_offered = False
+			# Translators: Spoken when the player takes back a draw offer.
+			board_message(_("Draw offer withdrawn"))
+		else:
+			# Translators: Spoken when the player offers a draw.
+			board_message(_("Draw offered."))
+			self.draw_offered = True
+
+	def toggle_text_mode(self):
+		if self.supports_text_mode and self._dragged_cell is not None:
+			# A piece picked up on the board is put back: the text mode has no picked up piece.
+			self._dragged_cell.toggle_dragging(announce=False)
+		super().toggle_text_mode()
 
 	def leave_prompt(self):
 		# With no move played there's nothing to lose; from the first one on, it asks.
@@ -232,31 +233,8 @@ class UserDrivenChessboard(BaseVirtualChessboard):
 	# -- a move typed as text ----------------------------------------------------
 
 	def typed_moves_allowed(self):
-		"""Whether the move field may open now; the endgame lesson says no while its question is asked."""
+		"""Whether a typed move may be played now; the endgame lesson says no while its question is asked."""
 		return not self.is_game_over
-
-	def type_move(self):
-		if globalVars.appArgs.secure:
-			return
-		if not self.typed_moves_allowed():
-			GameSound.invalid.play()
-			return
-		from ..graphical_interface.messages import run_modal
-
-		dialog = wx.TextEntryDialog(
-			self.dialog,
-			# Translators: Prompt of the field that takes a move typed as text.
-			_("Your move, such as Nf3, exd5, O-O, or the two squares, g1f3:"),
-			# Translators: Title of the field that takes a move typed as text.
-			_("Type a move"),
-		)
-		run_modal(dialog, functools.partial(self._on_typed_move_dialog, dialog))
-
-	def _on_typed_move_dialog(self, dialog, result):
-		text = dialog.GetValue()
-		queueHandler.queueFunction(queueHandler.eventQueue, self.set_focus_to_cell, self._focused_cell)
-		if result == wx.ID_OK:
-			queueHandler.queueFunction(queueHandler.eventQueue, self.play_typed_move, text)
 
 	def play_typed_move(self, text):
 		if not self.typed_moves_allowed():
@@ -273,8 +251,14 @@ class UserDrivenChessboard(BaseVirtualChessboard):
 			speak_next([speech.commands.WaveFileCommand(GameSound.invalid.filename), typed.problem])
 			return
 		if typed.needs_promotion:
-			# Only the squares were typed: the promotion menu asks for the piece, as with the arrows.
-			self.user_play(typed.move.from_square, typed.move.to_square)
+			# No menu here: it would take the focus from the field.
+			speak_next(
+				[
+					speech.commands.WaveFileCommand(GameSound.invalid.filename),
+					# Translators: Spoken in the text mode when a pawn reaches the last rank and the piece was not typed; {move} is what was typed, e.g. "e7e8".
+					_("Add the piece the pawn becomes, such as {move}=Q.").format(move=text.strip()),
+				],
+			)
 			return
 		self.move_piece_and_check_game_status(typed.move)
 

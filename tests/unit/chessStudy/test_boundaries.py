@@ -47,6 +47,7 @@ PURE_MODULES = (
 	"tactic.download",
 	"tactic.repository",
 	"tactic.store",
+	"text_command",
 	"theme_catalog",
 	"theme_names",
 	"trainer",

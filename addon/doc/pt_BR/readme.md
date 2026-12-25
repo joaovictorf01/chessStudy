@@ -54,17 +54,89 @@ Se o NVDA não alcança o servidor de download mas o seu navegador alcança, bai
 
 ### A barra do Tab
 
-O tabuleiro de puzzle, os tabuleiros de finais, o tabuleiro de análise e o Editor de tabuleiro têm cada um uma barra de ações, aberta com **Tab** a partir do tabuleiro. O **Tab** cai na primeira ação e o **Shift+Tab** na última. Dentro da barra, **Tab** e **Seta direita** vão para a próxima ação, **Shift+Tab** e **Seta esquerda** para a anterior, e **Enter** executa a ação em foco. **Escape**, a ação "Voltar ao tabuleiro" ou passar de qualquer uma das pontas da barra volta ao tabuleiro. As ações de cada barra estão listadas junto com os comandos do seu tabuleiro.
+Todo tabuleiro tem uma barra de ações, aberta com **Tab** a partir do tabuleiro. O **Tab** cai na primeira ação e o **Shift+Tab** na última. Dentro da barra, **Tab** e **Seta direita** vão para a próxima ação, **Shift+Tab** e **Seta esquerda** para a anterior, e **Enter** executa a ação em foco. **Escape**, a ação "Voltar ao tabuleiro" ou passar de qualquer uma das pontas da barra volta ao tabuleiro. As ações de cada barra estão listadas junto com os comandos do seu tabuleiro.
 
-### Digitar o lance
+### O modo texto: digitar os lances
 
-Além de ir até a peça e apertar Enter na casa dela e depois na de destino, dá para digitar o lance, como no modo para cegos do Lichess. No tabuleiro de partida (contra o computador ou entre duas pessoas), o **Tab** abre o campo direto; nos tabuleiros de puzzle, de finais e de análise, "Digitar lance..." é a primeira ação da barra do Tab, então **Tab, Enter** abre o campo. Digite o lance e aperte **Enter**; **Escape** fecha o campo sem jogar.
+Além de ir até a peça e apertar Enter na casa dela e depois na de destino, dá para digitar o lance. O **F5** muda qualquer tabuleiro, menos o editor, para o modo texto, e o F5 de novo volta para as casas. "Modo texto, F5" é também a primeira ação da barra do Tab, então **Tab, Enter** leva até lá.
 
-O campo aceita o lance em SAN, como se anota numa súmula: **Nf3**, **exd5**, **Qxf7#**, **O-O**, **e8=Q**; ou pelas duas casas: **g1f3**, **e7e8q**. Maiúscula e minúscula tanto faz ("nf3" funciona), os sinais de xeque e de comentário podem ficar de fora, **0-0** é roque, e o sinal de promoção é opcional ("e8q"). Um **b** minúsculo é o peão da coluna b quando esse lance é legal, e o bispo quando não é; **Bxc4** com B maiúsculo é sempre o bispo. As letras das peças são as do inglês (K rei, Q dama, R torre, B bispo, N cavalo), qualquer que seja o idioma do NVDA. Quando duas peças podem fazer o lance, ele pede a coluna ou a fileira, como em **Nbd2**; quando só as duas casas de uma promoção são digitadas, o menu de promoção pergunta a peça. Um lance que não é legal é repetido com o que foi digitado: "e5 não é um lance legal aqui."
+No modo texto, o Tab passa por quatro coisas: o campo **Lance ou comando**, onde o foco fica enquanto você joga; o **Histórico**, com tudo o que foi dito desde que o tabuleiro abriu; as **Peças**, sempre escritas, as brancas e depois as pretas, um tipo por linha, para ler com as setas sem abrir nada; e o botão **Ações**. Digite o lance e aperte **Enter**. **h** e Enter lista os comandos do tabuleiro em que você está.
+
+O campo aceita o lance em SAN, como se anota numa súmula: **Nf3**, **exd5**, **Qxf7#**, **O-O**, **e8=Q**; ou pelas duas casas: **g1f3**, **e7e8q**. Maiúscula e minúscula tanto faz ("nf3" funciona), os sinais de xeque e de comentário podem ficar de fora, **0-0** é roque, e o sinal de promoção é opcional ("e8q"). Um **b** minúsculo é o peão da coluna b quando esse lance é legal, e o bispo quando não é; **Bxc4** com B maiúsculo é sempre o bispo. As letras das peças são as do inglês (K rei, Q dama, R torre, B bispo, N cavalo), qualquer que seja o idioma do NVDA. Quando duas peças podem fazer o lance, ele pede a coluna ou a fileira, como em **Nbd2**; quando só as duas casas de uma promoção são digitadas, ele pede para acrescentar a peça, como em **e7e8=Q**. Um lance que não é legal é repetido com o que foi digitado: "e5 não é um lance legal aqui."
+
+O que você digita também pode ser um comando. As letras e palavras são as mesmas em qualquer idioma, e muitas são as do Lichess. A casa, a peça ou o texto vem depois de um espaço.
+
+Em todos os tabuleiros com modo texto:
+
+| Comando | O que faz |
+|---|---|
+| h | Os comandos deste tabuleiro |
+| l | O último lance |
+| p N, p n | Onde estão os cavalos brancos, e os pretos; vale qualquer letra de peça, maiúscula para as brancas |
+| p A, p a | Todas as peças brancas, e todas as pretas |
+| s e, s 4 | As peças de uma coluna ou de uma fileira |
+| b e4 | O que há numa casa |
+| a e4 | O que ataca uma casa |
+| m | A contagem de material |
+| d | A posição inteira, numa janela |
+
+Na partida:
+
+| Comando | O que faz |
+|---|---|
+| c | Os relógios |
+| draw | Oferecer empate, ou retirar a oferta; entre duas pessoas, também aceitar o oferecido |
+
+No puzzle:
+
+| Comando | O que faz |
+|---|---|
+| hint | Uma dica |
+| v | Jogar o lance esperado |
+| n | O próximo puzzle |
+| r | Reiniciar este puzzle |
+
+Nos finais:
+
+| Comando | O que faz |
+|---|---|
+| g | A meta do treino, ou a regra da lição |
+| t | O que diz a tablebase |
+| hint | Os melhores lances |
+| n | Outra posição |
+| c | Os relógios, no treino |
+| u | Desfazer o último lance, na lição |
+| r | Reiniciar esta posição, na lição |
+| 1, 2, 3 | Vitória, empate ou derrota, quando a lição pergunta |
+
+No tabuleiro de análise:
+
+| Comando | O que faz |
+|---|---|
+| next, prev | O próximo lance e o anterior |
+| v, v 2 | Os lances registrados daqui; entrar no segundo |
+| out | Sair da variante |
+| u | Desfazer o último lance |
+| e | Avaliar a posição; de novo enquanto ele pensa, por mais tempo |
+| review | O motor avalia o lance jogado |
+| x | A ameaça |
+| o | A abertura |
+| t | O relógio da partida |
+| c | Ler o comentário do lance; **c** e um texto escreve |
+| !, ?, !!, ??, !?, ?! | Marcar o lance |
+
+Na reprodução de PGN:
+
+| Comando | O que faz |
+|---|---|
+| next, ou só Enter | O próximo lance da partida |
+| prev | O lance anterior |
+
+As teclas de cada tabuleiro que usam Control, Alt ou uma tecla de função, como Control+S, funcionam ali também; as letras sozinhas são digitadas. Para que todo tabuleiro abra assim, marque **Abrir os tabuleiros no modo texto** nas configurações.
 
 ### A posição em texto
 
-**D** em qualquer tabuleiro abre a posição inteira numa janela que você lê linha por linha com as setas, como uma página da web: de quem é a vez e se é xeque, o último lance, as peças de cada lado por tipo ("Torre: a1, f1"), quem ainda pode rocar, en passant, o saldo de material, o tabuleiro fileira por fileira a partir da 8ª ("Fileira 8: a8 torre das pretas, e8 rei das pretas.") e o FEN. O botão **Copiar** da janela copia tudo; **Escape** fecha. **Control+C** no tabuleiro copia só o FEN. Nos tabuleiros de puzzle, de finais e de análise, "Posição em texto, D" também está na barra do Tab.
+**D** em qualquer tabuleiro abre a posição inteira numa janela que você lê linha por linha com as setas, como uma página da web: de quem é a vez e se é xeque, o último lance, as peças de cada lado por tipo ("Torres: a1, f1"), quem ainda pode rocar, en passant, o saldo de material, o tabuleiro fileira por fileira a partir da 8ª ("Fileira 8: a8 torre das pretas, e8 rei das pretas.") e o FEN. O botão **Copiar** da janela copia tudo; **Escape** fecha. **Control+C** no tabuleiro copia só o FEN. "Posição em texto, D" também está na barra do Tab de todos os tabuleiros, menos o Editor de tabuleiro.
 
 ## Treino de táticas
 
@@ -109,7 +181,7 @@ Control+N ou Próximo puzzle durante uma revisão pergunta se você quer pular a
 | Control+F1 | Detalhes do puzzle: o id do puzzle, rating, popularidade, número de jogadas, temas (só depois de resolvido: com o puzzle aberto, eles custam uma dica), tags de abertura, e se a partida de origem está disponível no Lichess |
 | Control+F2 | Estado da sessão: resolvidos, erros, dicas |
 | Control+Shift+R | O seu rating de táticas atual |
-| Tab / Shift+Tab | As ações de treino: Digitar lance..., Posição em texto, Repetir a instrução, Dica, Detalhes do puzzle, Estado da sessão, Reiniciar o puzzle, Próximo puzzle, Voltar ao tabuleiro |
+| Tab / Shift+Tab | As ações de treino: Modo texto, Posição em texto, Repetir a instrução, Dica, Detalhes do puzzle, Estado da sessão, Reiniciar o puzzle, Próximo puzzle, Voltar ao tabuleiro |
 | Escape | Sair do treino. Pergunta antes; um puzzle em que você não mexeu não é contado |
 
 Os comandos do tabuleiro de partida (veja "Comandos de teclado no tabuleiro") também funcionam no tabuleiro de puzzle, menos o Control+D, que aqui não faz nada, e o F2 / Shift+F2, que dizem "Sem controle de tempo".
@@ -144,7 +216,7 @@ Cada tentativa fica registrada no seu histórico (`tactic.db`): a posição de p
 
 | Tecla | Ação |
 |---|---|
-| Tab / Shift+Tab | A barra de ações, que começa com Digitar lance... e Posição em texto. Num treino: Repetir meta, Veredito da tablebase, Melhores lances, Nova posição, Voltar ao tabuleiro. Numa lição: Repetir regra, Veredito da tablebase, Melhores lances, Desfazer lance, Recomeçar posição, Próxima posição, Voltar ao tabuleiro |
+| Tab / Shift+Tab | A barra de ações, que começa com Modo texto e Posição em texto. Num treino: Repetir meta, Veredito da tablebase, Melhores lances, Nova posição, Voltar ao tabuleiro. Numa lição: Repetir regra, Veredito da tablebase, Melhores lances, Desfazer lance, Recomeçar posição, Próxima posição, Voltar ao tabuleiro |
 | Control+F1 | Repetir a meta (treino) ou a regra (lição) |
 | Control+N | Outra posição do treino, ou a próxima posição da lição |
 | Control+R | A mesma posição da lição de novo (só nas lições) |
@@ -185,7 +257,8 @@ A janela do tabuleiro também mostra a partida para um professor, amigo ou adver
 |---|---|
 | Setas | Andar pelas casas; cada casa anuncia a peça e o nome |
 | Enter, Enter do teclado numérico ou Espaço | Selecionar a peça a mover, depois a casa de destino |
-| Tab | Digitar o lance em vez disso (veja "Digitar o lance") |
+| Tab / Shift+Tab | As ações como uma barra. Na partida e na reprodução de PGN: Modo texto, Posição em texto, Salvar, Oferecer empate (quando pode haver), Voltar ao tabuleiro |
+| F5 | O modo texto, para digitar os lances (veja "O modo texto: digitar os lances") |
 | D | A posição inteira em texto, numa janela (veja "A posição em texto") |
 | Control+C | Copiar a posição como FEN |
 | R, N, B, Q, K, P | Ir para a sua próxima torre, cavalo, bispo, dama, rei ou peão. Quando você não é dono de um lado (humano contra humano, tabuleiro de análise), vão para as peças do lado que tem a vez. No Editor de tabuleiro, elas colocam peças |
@@ -263,7 +336,7 @@ Os comandos do tabuleiro de partida também funcionam aqui (setas, Enter, A, M, 
 | Alt+Page Down / Alt+Page Up | Próximo / anterior momento crítico da revisão |
 | T | O relógio da partida, dos dois lados (partidas importadas) |
 | O | A abertura em que a linha está, com o código ECO, e se a posição ainda é teoria |
-| Tab / Shift+Tab | Todas essas ações como uma barra, cada uma com a sua tecla: para quando você esquecer uma tecla. A barra começa com Digitar lance... e Posição em texto, e também tem Opções da revisão..., Marcar o lance, Jogar daqui contra o computador..., Virar o tabuleiro e Voltar ao tabuleiro |
+| Tab / Shift+Tab | Todas essas ações como uma barra, cada uma com a sua tecla: para quando você esquecer uma tecla. A barra começa com Modo texto e Posição em texto, e também tem Opções da revisão..., Marcar o lance, Jogar daqui contra o computador..., Virar o tabuleiro e Voltar ao tabuleiro |
 | Escape | Fechar o tabuleiro; se algo mudou desde a última vez que você salvou, pergunta antes |
 
 "Jogar daqui contra o computador...", na barra do Tab, abre o diálogo Nova partida com esta posição como início e o lado que tem a vez como o seu: escolha ali a força do motor e o relógio.
@@ -284,6 +357,7 @@ O **Escape** fecha o editor; quando há peças no tabuleiro, ele pergunta antes,
 * **Plano de treino padrão**, **Nível de desafio padrão**, o resumo do treino e **Temas padrão**, para as novas sessões de táticas e para o Puzzle aleatório.
 * **Zerar progresso de táticas...**: apaga, depois de perguntar, todas as tentativas de puzzle, o rating e a fila de revisão, e o rating recomeça de 1500. O progresso dos finais e as configurações continuam. Antes, uma cópia do histórico antigo é salva ao lado do `tactic.db`, com o nome `tactic.before-reset-` seguido da data e da hora.
 * **Notação dos lances**: como os lances e as casas são falados.
+* **Abrir os tabuleiros no modo texto**: todo tabuleiro, menos o Editor de tabuleiro, abre com o campo de digitar lances, em vez de nas casas (veja "O modo texto: digitar os lances"). Desligada por padrão; o F5 continua mudando o tabuleiro em que você está.
 * **Pasta de partidas**: onde o tabuleiro de análise salva as partidas, com **Procurar pasta...**.
 * **Salvar partidas analisadas automaticamente, depois que tiverem arquivo**: ligada por padrão (veja "Gravar e analisar uma partida").
 * **Revisão da partida (F7 no tabuleiro de análise)**: as opções da revisão (veja "Revisão da partida").

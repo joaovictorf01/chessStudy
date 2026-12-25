@@ -793,8 +793,12 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._active_board_dialogs.pop(dialog.GetHandle(), None)
 
 	def event_gainFocus(self, obj, nextHandler):
-		nextHandler()
 		board_dialog = self._active_board_dialogs.get(obj.windowHandle)
+		if board_dialog is not None and board_dialog.returning_to_squares:
+			# The square says the name of the window too: once is enough.
+			board_dialog.returning_to_squares = False
+		else:
+			nextHandler()
 		if (not board_dialog) or (not board_dialog.IsActive()):
 			return
 		if board_dialog.IsShown():

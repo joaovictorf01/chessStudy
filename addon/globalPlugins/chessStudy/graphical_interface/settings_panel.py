@@ -17,11 +17,13 @@ from ..addon_config import (
 	get_autosave_analysis,
 	get_games_folder,
 	get_move_notation,
+	get_open_in_text_mode,
 	get_tactics_defaults,
 	save_autosave_analysis,
 	save_games_folder,
 	save_review_options,
 	save_move_notation,
+	save_open_in_text_mode,
 	save_tactics_defaults,
 )
 from ..notation import NOTATION_STYLES
@@ -87,6 +89,11 @@ class ChessboardSettingsDialog(TacticsSetupMixin, gui.SettingsDialog):
 		guiHelper.associateElements(notationLabel, self.notationChoice)
 		helper.addItem(notationLabel)
 		helper.addItem(self.notationChoice)
+		self.textModeCheckBox = helper.addItem(
+			# Translators: Checkbox in the settings: the boards open in the text mode, where moves are typed, instead of on the squares.
+			wx.CheckBox(self, label=_("&Open the boards in text mode")),
+		)
+		self.textModeCheckBox.SetValue(get_open_in_text_mode())
 
 		# The same grouping NVDA uses for the portable copy folder: the group's
 		# label is what the screen reader says for the path field.
@@ -174,6 +181,7 @@ class ChessboardSettingsDialog(TacticsSetupMixin, gui.SettingsDialog):
 			),
 		)
 		save_move_notation(NOTATION_STYLES[self.notationChoice.GetSelection()][0])
+		save_open_in_text_mode(self.textModeCheckBox.GetValue())
 		save_games_folder(self.gamesFolderTextCtrl.GetValue())
 		save_autosave_analysis(self.autosaveCheckBox.GetValue())
 		save_review_options(options_from(self.reviewControls))

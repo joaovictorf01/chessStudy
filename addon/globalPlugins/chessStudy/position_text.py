@@ -15,7 +15,7 @@ Squares are named in the user's notation style (anna 1, alfa 1); the FEN stays a
 from .i18n import _, ngettext
 from .notation import DESCRIPTIVE, render_square
 from .paths import import_bundled
-from .spoken_messages import spoken_piece_name
+from .spoken_messages import spoken_piece_group_name, spoken_piece_name
 
 
 with import_bundled():
@@ -38,13 +38,7 @@ def describe_position(board: chess.Board, last_move: str | None = None, style: s
 		lines.append(_("Last move: {move}.").format(move=last_move))
 	for color in (chess.WHITE, chess.BLACK):
 		lines.append("")
-		if color == chess.WHITE:
-			# Translators: Heading of the white pieces in the position as text.
-			lines.append(_("White pieces:"))
-		else:
-			# Translators: Heading of the black pieces in the position as text.
-			lines.append(_("Black pieces:"))
-		lines.extend(_pieces_of(board, color, square_name))
+		lines.extend(_side(board, color, square_name))
 	lines.append("")
 	lines.extend(_castling(board))
 	if board.has_legal_en_passant() and board.ep_square is not None:
@@ -59,6 +53,17 @@ def describe_position(board: chess.Board, last_move: str | None = None, style: s
 	# Translators: Last line of the position as text; {fen} is the position in FEN.
 	lines.append(_("FEN: {fen}").format(fen=board.fen()))
 	return "\n".join(lines)
+
+
+def pieces_by_side(board: chess.Board, style: str = DESCRIPTIVE) -> str:
+	"""Where the pieces are, one type per line: what the text mode always has written, as on Lichess."""
+
+	def square_name(square: chess.Square) -> str:
+		return render_square(chess.square_name(square), style)
+
+	return "\n".join(
+		line for color in (chess.WHITE, chess.BLACK) for line in _side(board, color, square_name)
+	)
 
 
 def status_line(board: chess.Board) -> str:
@@ -85,8 +90,29 @@ def status_line(board: chess.Board) -> str:
 	return white_text if white else black_text
 
 
+def piece_on_square(square_name: str, piece: chess.Piece) -> str:
+	"""A piece and its square, whose name comes in the user's notation: "a1 white rook"."""
+	if piece.color == chess.WHITE:
+		# Translators: One white piece in the rank by rank description, e.g. "a1 white rook".
+		text = _("{square} white {piece}")
+	else:
+		# Translators: One black piece in the rank by rank description, e.g. "a8 black rook".
+		text = _("{square} black {piece}")
+	return text.format(square=square_name, piece=spoken_piece_name(piece.piece_type))
+
+
 def _capitalized(text: str) -> str:
 	return text[:1].upper() + text[1:]
+
+
+def _side(board: chess.Board, color: chess.Color, square_name) -> list[str]:
+	if color == chess.WHITE:
+		# Translators: Heading of the white pieces in the position as text.
+		heading = _("White pieces:")
+	else:
+		# Translators: Heading of the black pieces in the position as text.
+		heading = _("Black pieces:")
+	return [heading, *_pieces_of(board, color, square_name)]
 
 
 def _pieces_of(board: chess.Board, color: chess.Color, square_name) -> list[str]:
@@ -94,10 +120,10 @@ def _pieces_of(board: chess.Board, color: chess.Color, square_name) -> list[str]
 	for piece_type in PIECE_ORDER:
 		squares = board.pieces(piece_type, color)
 		if squares:
-			# Translators: One line of the pieces in the position as text, e.g. "Rook: a1, f1".
+			# Translators: One line of the pieces in the position as text, e.g. "Rooks: a1, f1".
 			lines.append(
 				_("{piece}: {squares}").format(
-					piece=_capitalized(spoken_piece_name(piece_type)),
+					piece=_capitalized(spoken_piece_group_name(piece_type, len(squares))),
 					squares=", ".join(square_name(square) for square in squares),
 				),
 			)
@@ -165,15 +191,7 @@ def _rank(board: chess.Board, rank: int, square_name) -> str:
 		square = chess.square(file, rank)
 		piece = board.piece_at(square)
 		if piece is not None:
-			if piece.color == chess.WHITE:
-				# Translators: One white piece in the rank by rank description, e.g. "a1 white rook".
-				text = _("{square} white {piece}")
-			else:
-				# Translators: One black piece in the rank by rank description, e.g. "a8 black rook".
-				text = _("{square} black {piece}")
-			occupied.append(
-				text.format(square=square_name(square), piece=spoken_piece_name(piece.piece_type)),
-			)
+			occupied.append(piece_on_square(square_name(square), piece))
 	if not occupied:
 		# Translators: A rank with no pieces in the rank by rank description; {rank} is its number.
 		return _("Rank {rank}: empty.").format(rank=rank + 1)

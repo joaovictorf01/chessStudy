@@ -4,6 +4,10 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Improvements
 
+- **Text mode (F5)**: a board played by typing, as in Lichess's blind mode, on every board but the editor. A field takes moves and commands (h lists them), the history keeps everything that was said, and the pieces of both sides are always written, one Tab after the history, with no window to open. F5 again goes back to the squares. **Open the boards in text mode**, in the settings, makes every board open like this; it is off by default.
+
+- **"Type a move..." is gone from the board read with the arrows**: the text mode takes its place, as the first action of the Tab bar, so Tab, Enter still leads to a field that takes a move. In a game, Tab used to open that field; now it opens a bar of actions, which a PGN replay has too: text mode, position as text, save, offer a draw and back to the board.
+
 - **A clearer board for whoever watches the screen.** The board opens in a normal window, sized to the screen, that can be moved, resized and maximized; it used to be a fixed square without a title bar, cut off on small screens. Beside the board are whose move it is, the moves, the last message spoken and the clocks. Each mark has its own symbol besides its color, and text and marks have the contrast WCAG asks for. The last-move arrow is thinner and passes under the pieces. "Visually highlight board interactions" now comes checked in New Game. The keys and the speech are the same.
 
 - **Install from file...** in the puzzle database dialog: for a computer where NVDA can't reach the download server but a browser can. Download `puzzles-light.db.gz`, or all the parts of the complete one, from the puzzle database release, and choose them; the parts join in the right order whatever order they are picked in. The file is checked to be whole and a puzzle database before it replaces the installed one.
@@ -30,7 +34,7 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 - **The material count (M)** names the colors on boards without a player: the analysis board, the editor, a PGN replay and a game between two people now say "rooks: White 2, Black 1" and "White is up 5". It used to count from White's side, or from the side at the bottom, and say "you", so studying a game from Black's side heard White's balance as yours. In a game against the computer, a puzzle or an endgame it still counts from your side.
 
-- **The position as text (D)** now names the squares in your move notation style: with Anna, the pieces, the en passant square and the rank by rank lines say "eva 1" instead of "e1", as the last move already did; with NATO, "echo 1". The FEN stays as it is.
+- **The position as text (D)** now names the squares in your move notation style: with Anna, the pieces, the en passant square and the rank by rank lines say "eva 1" instead of "e1", as the last move already did; with NATO, "echo 1". The FEN stays as it is. A list with more than one piece uses the plural: "Pawns: a2, b2", not "Pawn".
 
 # Chess Study 2.1.0
 

@@ -7,6 +7,7 @@ import subprocess
 import wx
 import queueHandler
 from logHandler import log
+from .. import text_command
 from ..paths import BIN_DIRECTORY, import_bundled
 from ..i18n import _
 from ..signals import move_completed_signal, game_started_signal, game_over_signal
@@ -32,6 +33,11 @@ with import_bundled():
 
 
 class UserEngineChessboard(UserDrivenChessboard):
+	supports_text_mode = True
+
+	def extra_text_commands(self):
+		return text_command.game_commands()
+
 	def __init__(self, *args, uci_options, uci_time_limit, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.uci_options = uci_options or {}
@@ -68,6 +74,13 @@ class UserEngineChessboard(UserDrivenChessboard):
 		except chess.engine.EngineError:
 			# Already gone (an engine error ended the game): nothing to shut down.
 			log.debug("chessStudy: engine already gone at game over")
+
+	def side_name(self, color):
+		if color == self.prospective:
+			# Translators: The player, before each of their moves in the history of the text mode and before their clock.
+			return _("You")
+		# Translators: The engine, before each of its moves in the history of the text mode and before its clock.
+		return _("Computer")
 
 	def leave_prompt(self):
 		if not self.board.move_stack:
@@ -152,4 +165,4 @@ class UserEngineChessboard(UserDrivenChessboard):
 		t.start()
 
 	def on_game_started(self, sender):
-		queueHandler.queueFunction(queueHandler.eventQueue, self.make_first_move)
+		queueHandler.queueFunction(queueHandler.eventQueue, self.say_at_opening, self.make_first_move)

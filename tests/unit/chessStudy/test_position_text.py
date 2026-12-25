@@ -7,7 +7,7 @@ import unittest
 
 from chessStudy.paths import import_bundled
 from chessStudy.notation import ANNA, NATO
-from chessStudy.position_text import describe_position
+from chessStudy.position_text import describe_position, pieces_by_side
 
 with import_bundled():
 	import chess
@@ -18,9 +18,9 @@ class PositionTextTest(unittest.TestCase):
 		lines = describe_position(chess.Board()).splitlines()
 		self.assertEqual(lines[0], "White to move.")
 		self.assertIn("White pieces:", lines)
-		self.assertIn("Rook: a1, h1", lines)
-		self.assertIn("Pawn: a2, b2, c2, d2, e2, f2, g2, h2", lines)
-		self.assertIn("Knight: b8, g8", lines)
+		self.assertIn("Rooks: a1, h1", lines)
+		self.assertIn("Pawns: a2, b2, c2, d2, e2, f2, g2, h2", lines)
+		self.assertIn("Knights: b8, g8", lines)
 		self.assertIn("White can still castle short and long.", lines)
 		self.assertIn("Black can still castle short and long.", lines)
 		self.assertIn("Material: equal.", lines)
@@ -50,6 +50,22 @@ class PositionTextTest(unittest.TestCase):
 		self.assertEqual(lines[white + 1 : white + 7][0], "King: e1")
 		self.assertEqual(lines[white + 2], "Queen: d1")
 		self.assertEqual(lines[black + 1], "King: e8")
+
+	def test_pieces_alone_for_the_text_mode(self):
+		board = chess.Board("6k1/p5p1/8/8/8/8/PP3K2/R3R2q b - - 0 29")
+		self.assertEqual(
+			pieces_by_side(board, ANNA).splitlines(),
+			[
+				"White pieces:",
+				"King: felix 2",
+				"Rooks: anna 1, eva 1",
+				"Pawns: anna 2, bella 2",
+				"Black pieces:",
+				"King: gustav 8",
+				"Queen: hector 1",
+				"Pawns: anna 7, gustav 7",
+			],
+		)
 
 	def test_last_move_check_and_material(self):
 		board = chess.Board("4k3/8/8/8/8/8/3q4/R3K3 w Q - 0 30")

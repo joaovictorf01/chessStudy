@@ -41,6 +41,7 @@ import wx
 from logHandler import log
 from scriptHandler import getLastScriptRepeatCount, script
 
+from .. import text_command
 from ..addon_config import get_autosave_analysis, get_games_folder, get_move_notation
 from ..game_tree import (
 	MOVE_MARK_SYMBOLS,
@@ -53,6 +54,7 @@ from ..game_tree import (
 )
 from ..analysis_words import MARK_KEYS, spoken_clock_summary, spoken_mark, spoken_move_clock
 from ..game_clock import move_clocks, node_clock, plain_comment, summarize
+from ..braille_text import braille_text
 from ..i18n import _, ngettext
 from ..notation import render_san
 from ..openings import last_book_node, lookup, opening_of_line
@@ -64,7 +66,6 @@ from ..speaking import board_message, speak_next
 from ..spoken_messages import spoken_color_name
 from .analysis_engine import AnalysisEngine
 from ..played_move import PlayedMove
-from .actions_bar import ActionsBarMixin
 from .engine_actions import EngineActionsMixin
 from .review_actions import ReviewActionsMixin
 from .ui_components import MenuItemObject, MenuObject
@@ -210,18 +211,11 @@ class AnalysisCell(UserDrivenCell):
 	def script_clock(self, gesture):
 		self.parent.announce_clock_summary()
 
-	@script(gesture="kb:tab")
-	def script_actions(self, gesture):
-		self.parent.focus_action_bar()
 
-	@script(gesture="kb:shift+tab")
-	def script_actions_reverse(self, gesture):
-		self.parent.focus_action_bar(reverse=True)
-
-
-class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin, UserDrivenChessboard):
+class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, UserDrivenChessboard):
 	cell_class = AnalysisCell
 	can_draw = False
+	supports_text_mode = True
 
 	def __init__(self, *args, tree=None, source_path=None, flipped=False, on_play_from=None, **kwargs):
 		# Before super(): the base constructor already asks which side is at the bottom.
@@ -249,8 +243,7 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 			# Translators: Name of the Tab bar on the analysis board.
 			name=_("Analysis actions"),
 			items=[
-				# Translators: Button of the actions bars: opens the field that takes a move typed as text.
-				(_("Type a move..."), self._from_actions(self.type_move)),
+				self.text_mode_item(),
 				# Translators: Button of the actions bars: opens the position as text, with its key.
 				(_("Position as text, D"), self._from_actions(self.show_position_text)),
 				# Translators: Tab bar action on the analysis board, with its key.
@@ -320,6 +313,10 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 			# Translators: Spoken when a mark is set before any move on the analysis board.
 			board_message(_("Play or go to a move first; the mark belongs to a move."))
 			return
+		if self.text_mode:
+			# Translators: Spoken by the mark action in the text mode, where the marks are typed as shown.
+			board_message(_("Type the mark: !, ?, !!, ??, !? or ?!. Control+0 removes it."))
+			return
 		menu = MarkMenu(
 			choice_callback=self._on_mark_chosen,
 			# Translators: Name of the menu that marks the current move, e.g. "Mark 12. Nf3".
@@ -382,6 +379,96 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 	def is_busy(self, index):
 		return False
 
+	# -- the text mode -----------------------------------------------------------
+
+	@property
+	def reads_from_black(self):
+		return self._flipped
+
+	def extra_text_commands(self):
+		return text_command.analysis_commands()
+
+	def run_text(self, text):
+		mark = text_command.read_mark(text)
+		if mark is not None:
+			self.mark_move(mark)
+			return
+		super().run_text(text)
+
+	def _run_command(self, command):
+		if command.name == text_command.VARIATIONS and command.argument:
+			self.enter_variation(command.argument)
+			return
+		if command.name == text_command.COMMENT and command.argument:
+			self.write_comment(command.argument)
+			return
+		action = {
+			text_command.BACK: self.go_back,
+			text_command.CLOCK: self.announce_clock_summary,
+			text_command.COMMENT: self.read_comment,
+			# Typed again while the engine thinks, it asks for the long think, as E twice does.
+			text_command.EVALUATE: lambda: self.evaluate_position(deep=self._evaluating),
+			text_command.FORWARD: self.go_forward,
+			text_command.LEAVE_VARIATION: self.leave_variation,
+			text_command.OPENING: self.announce_opening,
+			text_command.REVIEW_MOVE: self.review_move,
+			text_command.TAKE_BACK: self.take_back,
+			text_command.THREAT: self.show_threat,
+			text_command.VARIATIONS: self.announce_alternatives,
+		}.get(command.name)
+		if action is None:
+			super()._run_command(command)
+		else:
+			action()
+
+	def text_mode_keys(self):
+		return {
+			"alt+leftarrow": self.go_back,
+			"alt+rightarrow": self.go_forward,
+			"alt+home": self.go_to_start,
+			"alt+end": self.go_to_end,
+			"alt+uparrow": self.leave_variation,
+			"alt+downarrow": self.announce_alternatives,
+			"control+0": functools.partial(self.mark_move, None),
+			**{
+				f"control+{number}": functools.partial(self.mark_move, mark)
+				for number, mark in enumerate(MARK_KEYS, start=1)
+			},
+			"control+p": self.promote_variation,
+			"control+e": self.add_engine_line,
+			"f7": self.review_game,
+			"alt+pagedown": self.next_moment,
+			"alt+pageup": functools.partial(self.next_moment, -1),
+			"control+s": self.save_game,
+			"control+alt+s": self.save_game_with_details,
+		}
+
+	def say_last_move(self):
+		speak_next(self._current_move_text())
+
+	def enter_variation(self, number: str):
+		"""`v 2`: goes to the second move recorded from here, in the order `v` lists them."""
+		alternatives = self.tree.alternatives()
+		if not number.isdecimal() or not 1 <= int(number) <= len(alternatives):
+			GameSound.invalid.play()
+			self.announce_alternatives()
+			return
+		self.tree.node = alternatives[int(number) - 1]
+		self._show_position()
+		self._say_arrival()
+
+	def write_comment(self, text: str):
+		if self.tree.at_start:
+			GameSound.invalid.play()
+			# Translators: Spoken when C is pressed before any move.
+			board_message(_("Play or go to a move first; the comment belongs to a move."))
+			return
+		self.tree.set_comment(text)
+		self.unsaved = True
+		self._rebuild_score_sheet()
+		# Translators: Spoken after the comment dialog was confirmed.
+		board_message(_("Comment saved"))
+
 	def leave_prompt(self):
 		if not self.unsaved:
 			return None
@@ -408,11 +495,26 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		elif self.tree.starts_variation():
 			# Translators: Spoken before a move that enters a variation already recorded.
 			spoken.append(_("variation"))
-		spoken += list(self._describe_move(played))
-		spoken += self._node_details()
-		spoken += self._book_note()
-		spoken += self._position_state()
-		speak_next(spoken)
+		details = self._node_details() + self._book_note() + self._position_state()
+		if self.text_mode:
+			move_text = render_san(played.san, move.uci(), get_move_notation())
+			speak_next(
+				[
+					*spoken,
+					speech.commands.WaveFileCommand(self._move_sound(played).filename),
+					speech.commands.BreakCommand(150),
+					move_text,
+					*details,
+				],
+				# The history also has the number of the move.
+				written=" ".join(
+					part
+					for part in (braille_text(spoken), self._numbered_move(), braille_text(details))
+					if part
+				),
+			)
+			return
+		speak_next(spoken + list(self._describe_move(played)) + details)
 
 	def go_back(self):
 		node = self.tree.node
@@ -436,6 +538,10 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 			board_message(_("End of the line"))
 			return
 		self._show_position()
+		self._say_arrival()
+
+	def _say_arrival(self):
+		"""The move the pointer went forward to."""
 		spoken: list = []
 		if self.tree.starts_variation():
 			# Translators: Spoken before a move that enters a variation already recorded.
@@ -475,6 +581,10 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 			return
 		board = self.tree.board()
 		names = [self._san_text(board, child.move) for child in alternatives]
+		if self.text_mode:
+			# Numbered, because the number is what v takes to enter one.
+			board_message(", ".join(f"{number}: {name}" for number, name in enumerate(names, start=1)))
+			return
 		if len(names) == 1:
 			# Translators: Spoken by Alt+Down: the only move recorded from this position.
 			board_message(_("Continues with {move}").format(move=names[0]))
@@ -735,7 +845,8 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 		self._rebuild_score_sheet()
 		if self.dialog:
 			self.dialog.refresh_board()
-		eventHandler.queueEvent("stateChange", self._chess_cells[self._focused_cell])
+		if not self.text_mode:
+			eventHandler.queueEvent("stateChange", self._chess_cells[self._focused_cell])
 
 	def _rebuild_score_sheet(self):
 		node = self.tree.node
@@ -802,6 +913,9 @@ class AnalysisChessboard(ReviewActionsMixin, EngineActionsMixin, ActionsBarMixin
 
 	def _position_state(self) -> list:
 		board = self.board
+		if self.text_mode and board.is_check():
+			# The move already ends in "check" or "checkmate".
+			return []
 		if board.is_checkmate():
 			# Translators: Spoken when a position on the analysis board is checkmate.
 			return [speech.commands.WaveFileCommand(GameSound.game_over.filename), _("checkmate")]

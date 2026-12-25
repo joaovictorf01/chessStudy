@@ -12,14 +12,35 @@ What the unit tests cannot see. After a change, run the parts it touches, with t
 - Maximize with Windows+Up Arrow, and open and close the window menu with Alt+Space: the focus is back on the same square and the arrows work.
 - On the analysis board, Alt+Left and Alt+Right move through the game and do not open the window menu.
 
-## Typing a move
+## The Tab bar
 
-- Game against the computer: Tab opens "Type a move"; Nf3 and Enter plays it, the move is spoken and the focus is back on the board. Escape closes the field without playing.
-- Tab while the computer is thinking, then a move: "It is not your turn."
-- A move that is not legal ("e5" on move 1, or "knight"): the invalid sound and the sentence; the board keeps the focus.
-- e7e8 with a pawn on the seventh: the promotion menu asks for the piece.
-- Puzzle, endgame and analysis boards: Tab, Enter on "Type a move..." opens the field; a typed move counts as on the arrows (puzzle right or wrong, endgame judge, a new variation on the analysis board).
-- Endgame lesson, during the win/draw/loss question: "Type a move..." only gives the invalid sound.
+- Game against the computer, two people and PGN replay: Tab opens "Game actions" on "Text mode, F5"; then position as text, save, offer a draw (not in a replay, nor after the end) and back to board. Past the last one, or Escape: back on the same square.
+- Every board but the editor: Tab, Enter goes to the field "Move or command", without saying the square on the way.
+- The computer checks while the bar is open: the focus goes to the king; Alt+Tab away and back returns to the square, not to the bar.
+- Puzzle, endgame, analysis and editor boards: Tab and Shift+Tab open their own bars, as before.
+
+## Text mode
+
+- "Open the boards in text mode" checked in the settings: a game, a puzzle, a drill, a lesson, the analysis board and a PGN replay open with the focus in the field, said once; the editor opens on its squares. The first puzzle says "Loading training puzzle" and the filters after the field, and the next ones do not repeat the filters.
+- The same, and F5 to the squares in a drill or a lesson: the next position opens on the squares too; a new game from the menu opens in the text mode.
+- F5 on a square: the focus goes to the field "Move or command"; F5 there: back on the board, on the same square.
+- e4 and Enter: the move is said once and the focus stays in the field; the computer's answer is said and the field keeps the focus.
+- A check, by either side: one sound and the word "check" at the end of the move, nothing else.
+- Checkmate: the move, "checkmate" and the winner, once each; a move typed afterwards says the game is over.
+- h, l, c, p N, s e, b e4, a e4, m, d; closing the window of d gives the focus back to the field.
+- Tab: field, history, pieces, Actions, field. Reading the history while the computer moves: the caret does not move.
+- Pieces: the arrows read White's and then Black's, one type per line; after a move they are up to date, and nothing is said about it. Reading them while the computer moves: the caret stays on the same line.
+- e7e8 typed with a pawn on the seventh: it asks for e7e8=Q, with no menu.
+- Escape in the field asks in a dialog; No gives the focus back to the field.
+- Alt+Tab away and back, and minimize and restore: the focus is where it was, also with a second board open.
+- Puzzles: a right move says "Good move" and then the reply, without whose move it is; the last one goes straight to "Tactic solved". A wrong move is written in the history.
+- Puzzles: hint, v, n, r typed in the field, and Control+H, N, R, Enter, F1, F2 there, do the same as on the board; Control+N and Control+Enter still ask for a second press, the typed commands do not.
+- Puzzles: n during a review asks in a dialog; No gives the focus back to the field.
+- Endgame drill: g, t, hint, n; the position n opens is also in the text mode.
+- Endgame lesson: the question is answered with 1, 2 or 3, and a move typed before that repeats how to answer; F5 with the question open brings its menu on the board. u takes back, r restarts, and the next position is also in the text mode.
+- Analysis: a move says its number only in the history; v lists the recorded moves with numbers and v 2 enters the second; "!?" alone marks the move; "c text" writes the comment; e, then e again while it thinks. Alt with the arrows, Control+E, Control+P and F7 work in the field; the comment and save dialogs give the focus back to it.
+- Two people: draw, a move, draw by the other side ends the game; a move instead declines it.
+- PGN replay: Enter alone plays the next move, prev takes it back, also from the last one.
 
 ## The position as text
 

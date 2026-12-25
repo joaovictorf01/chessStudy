@@ -5,6 +5,7 @@ import queueHandler
 import speech
 import speech.commands
 from scriptHandler import script
+from .. import text_command
 from ..addon_config import get_move_notation
 from ..i18n import _
 from ..notation import render_san
@@ -24,6 +25,7 @@ class PGNChessboardCell(BaseChessboardCell):
 class PGNPlayerChessboard(BaseVirtualChessboard):
 	cell_class = PGNChessboardCell
 	can_draw = False
+	supports_text_mode = True
 
 	def __init__(self, *args, **kwargs):
 		game = kwargs.pop("game")
@@ -35,6 +37,25 @@ class PGNPlayerChessboard(BaseVirtualChessboard):
 		info = self.game.info
 		self._title = f"{info.players} {info.date} {info.event} "
 		self.dialog.SetTitle(self._title)
+
+	def extra_text_commands(self):
+		return text_command.replay_commands()
+
+	def run_empty_text(self):
+		self.fast_forward()
+
+	def play_typed_move(self, text):
+		GameSound.invalid.play()
+		# Translators: Spoken in the text mode when a move is typed while a PGN file is replayed. The word prev is typed as shown.
+		board_message(_("This is a replay: Enter alone plays the next move, prev goes back."))
+
+	def _run_command(self, command):
+		if command.name == text_command.FORWARD:
+			self.fast_forward()
+		elif command.name == text_command.BACK:
+			self.rewind()
+		else:
+			super()._run_command(command)
 
 	def activate_cell(self, index):
 		self.fast_forward()

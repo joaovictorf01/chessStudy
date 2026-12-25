@@ -33,7 +33,6 @@ from ..position_editor import CASTLING_ROOKS, PositionDraft, spoken_piece
 from ..sounds import GameSound
 from ..speaking import board_message, speak_next
 from ..spoken_messages import spoken_color_name
-from .actions_bar import ActionsBarMixin
 from .base import BaseChessboardCell, BaseVirtualChessboard
 
 
@@ -83,16 +82,8 @@ class EditorCell(BaseChessboardCell):
 	def script_paste_fen(self, gesture):
 		self.parent.paste_fen()
 
-	@script(gesture="kb:tab")
-	def script_actions(self, gesture):
-		self.parent.focus_action_bar()
 
-	@script(gesture="kb:shift+tab")
-	def script_actions_reverse(self, gesture):
-		self.parent.focus_action_bar(reverse=True)
-
-
-class PositionEditorChessboard(ActionsBarMixin, BaseVirtualChessboard):
+class PositionEditorChessboard(BaseVirtualChessboard):
 	cell_class = EditorCell
 	can_draw = False
 

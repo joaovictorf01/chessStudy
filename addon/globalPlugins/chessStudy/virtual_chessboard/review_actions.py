@@ -69,6 +69,7 @@ class ReviewActionsMixin:
 	_engine_name: typing.Any
 	_is_open: typing.Any
 	dialog: typing.Any
+	text_mode: bool
 	focus_board_from_actions: typing.Any
 
 	_moments: tuple = ()
@@ -290,8 +291,12 @@ class ReviewActionsMixin:
 		reveal = reveal.reveal if reveal is not None else Reveal.NOTHING
 		best = moment.before.best_move
 		if reveal is Reveal.NOTHING or best is None:
-			# Translators: Said at a critical moment when the engine's move is kept hidden.
-			spoken.append(_("Look for a better move: play it, and Shift+E judges it."))
+			if self.text_mode:
+				# Translators: Said at a critical moment when the engine's move is kept hidden, in the text mode. The word review is typed as shown.
+				spoken.append(_("Look for a better move: play it, and review judges it."))
+			else:
+				# Translators: Said at a critical moment when the engine's move is kept hidden.
+				spoken.append(_("Look for a better move: play it, and Shift+E judges it."))
 		else:
 			spoken.append(
 				# Translators: The engine's move at a critical moment, e.g. "The engine preferred Nf3, equal, plus 0.1.".

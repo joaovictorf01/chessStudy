@@ -17,8 +17,10 @@ import speech
 import speech.commands
 from NVDAObjects import NVDAObject
 from scriptHandler import script
+from .actions_bar import ActionsBarMixin
 from .announcements import AnnouncementsMixin
 from .board_files import BoardFilesMixin
+from .text_mode import TextModeMixin
 from .ui_components import (
 	KeyboardNavigableNVDAObjectMixin,
 	MenuItemObject,
@@ -222,6 +224,18 @@ class BaseChessboardCell(KeyboardNavigableNVDAObjectMixin, NVDAObject):
 			# Translators: Spoken when the score sheet is opened before any move.
 			board_message(_("Score sheet is empty"))
 
+	@script(gesture="kb:tab")
+	def script_actions(self, gesture):
+		self.parent.focus_action_bar()
+
+	@script(gesture="kb:shift+tab")
+	def script_actions_reverse(self, gesture):
+		self.parent.focus_action_bar(reverse=True)
+
+	@script(gesture="kb:f5")
+	def script_text_mode(self, gesture):
+		self.parent.toggle_text_mode()
+
 	@script(gesture="kb:control+s")
 	def script_save_board_pgn(self, gesture):
 		if globalVars.appArgs.secure:
@@ -305,6 +319,8 @@ class LeaveGameMenu(MenuObject):
 class BaseVirtualChessboard(
 	AnnouncementsMixin,
 	BoardFilesMixin,
+	ActionsBarMixin,
+	TextModeMixin,
 	KeyboardNavigableNVDAObjectMixin,
 	NVDAObject,
 ):
@@ -332,6 +348,9 @@ class BaseVirtualChessboard(
 		self.parent = api.getFocusObject()
 		self.processID = self.parent.processID
 		self.dialog = dialog
+		# Known before the rest: what a board says as it opens depends on it.
+		in_text_mode = dialog.take_opening_mode()
+		self.text_mode = in_text_mode and self.supports_text_mode and not globalVars.appArgs.secure
 		self.variant = variant
 		self.game_announcer = game_announcer
 		self.prospective = prospective
@@ -381,7 +400,7 @@ class BaseVirtualChessboard(
 		if self.dialog:
 			# Translators: Window title when a game has ended.
 			self.dialog.SetTitle(dialog_title or _("Game Over"))
-		eventHandler.queueEvent("stateChange", api.getFocusObject())
+		self.announce_state_change()
 		# Only once: closing the window of an already-finished game calls this
 		# again, and whoever listens to the signal (the engine, for instance) has already detached.
 		if not was_over:
@@ -447,6 +466,14 @@ class BaseVirtualChessboard(
 		)
 
 	def set_focus_to_cell(self, index):
+		if self.text_mode:
+			# The focus stays where the user is typing; the square is where the board opens again.
+			self._focused_cell = index
+			self.dialog.refresh_board()
+			return
+		if self._current_focused_object is self._actions_bar:
+			# A move took the focus from the bar: the board opens on its squares again.
+			self._current_focused_object = None
 		eventHandler.executeEvent("gainFocus", self._chess_cells[index])
 
 	def activate_cell(self, cell):
@@ -474,7 +501,16 @@ class BaseVirtualChessboard(
 			white_moved,
 			" ".join(i for i in desc_generator if type(i) is str),
 		)
-		spoken_commands: list[Iterable] = [desc_generator]
+		if self.text_mode:
+			self.say_move_in_text_mode(played, pre_speech, post_speech)
+		else:
+			self._say_move_on_board(desc_generator, move_maker, pre_speech, post_speech)
+		self.dialog.refresh_board()
+		move_completed_signal.send(self, move=move, move_maker=move_maker)
+
+	def _say_move_on_board(self, description, move_maker, pre_speech, post_speech):
+		"""The move and what it did: the end of the game, or the check, with the focus on the king."""
+		spoken_commands: list[Iterable] = [description]
 		spoken_commands.append(pre_speech)
 		if self.board.is_game_over():
 			spoken_commands.append(self._get_game_over_messages())
@@ -512,8 +548,6 @@ class BaseVirtualChessboard(
 		# nothing left to speak -- the move would land on the board and the
 		# announcement would simply vanish, with no error raised.
 		speak_next(list(itertools.chain(*spoken_commands)))
-		self.dialog.refresh_board()
-		move_completed_signal.send(self, move=move, move_maker=move_maker)
 
 	def _describe_move(self, played: PlayedMove):
 		"""The spoken sequence for an already-played move: the move-type sound followed by the text."""
@@ -679,10 +713,25 @@ class BaseVirtualChessboard(
 		if prompt is None:
 			self.leave_game()
 			return
+		if self.text_mode:
+			self._ask_to_leave(prompt)
+			return
 		menu = LeaveGameMenu(choice_callback=self._on_leave_choice, name=prompt, parent=self)
 		self._current_focused_object = menu
 		GameSound.menu_open.play()
 		eventHandler.queueEvent("gainFocus", menu)
+
+	def _ask_to_leave(self, prompt):
+		"""The question as a dialog of its own: closing it gives the focus back to the field."""
+		from ..graphical_interface.messages import ask_yes_no_from_script
+
+		ask_yes_no_from_script(
+			prompt,
+			# Translators: Title of the question asked by Escape in the text mode.
+			_("Leave the game"),
+			lambda leave: self.leave_game() if leave else None,
+			parent=self.dialog,
+		)
 
 	def _on_leave_choice(self, leave):
 		self._current_focused_object = None
@@ -704,5 +753,8 @@ class BaseVirtualChessboard(
 		goes through `onClose`, which stops the timer, fires the close signal
 		(and with it, the end of the game), and destroys the window.
 		"""
-		eventHandler.queueEvent("gainFocus", self.parent)
+		if not self.text_mode:
+			# From the squares, which are not windows. The field is one: Windows moves the
+			# focus from it, and this event would read the text of every control instead.
+			eventHandler.queueEvent("gainFocus", self.parent)
 		self.dialog.Close()

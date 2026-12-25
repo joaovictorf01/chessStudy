@@ -30,6 +30,8 @@ CONFIG_SPEC = {
 	# How moves are spoken; see notation.py. Free text validated by us, not
 	# `option(...)`, so a value from a future version doesn't blow up the config.
 	"moveNotation": 'string(default="descriptive")',
+	# The boards open in the text mode (F5) instead of on the squares.
+	"openInTextMode": "boolean(default=False)",
 	# Where the analysis board saves games; empty means the default below.
 	"gamesFolder": 'string(default="")',
 	# The analysis board writes every change to the game's file, once it has one.
@@ -125,6 +127,14 @@ def save_move_notation(style: str) -> None:
 	from .notation import DEFAULT_STYLE, STYLE_IDS
 
 	_section()["moveNotation"] = style if style in STYLE_IDS else DEFAULT_STYLE
+
+
+def get_open_in_text_mode() -> bool:
+	return bool(_section()["openInTextMode"])
+
+
+def save_open_in_text_mode(enabled: bool) -> None:
+	_section()["openInTextMode"] = bool(enabled)
 
 
 def default_games_folder() -> str:

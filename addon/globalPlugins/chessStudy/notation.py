@@ -82,6 +82,11 @@ def _piece_names() -> dict[str, str]:
 	}
 
 
+def short_style(style: str) -> str:
+	"""The style of the text mode, where a move is as short as on Lichess: never the full sentence."""
+	return LITERATE if style == DESCRIPTIVE else style
+
+
 def render_file(file_letter: str, style: str) -> str:
 	"""The file (a-h) as spoken in the given style: letter, NATO or anna."""
 	if style == NATO:

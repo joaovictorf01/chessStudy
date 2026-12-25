@@ -4,6 +4,10 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
+- **Modo texto (F5)**: um tabuleiro jogado pela digitação, como no modo para cegos do Lichess, em todos os tabuleiros menos o editor. Um campo recebe lances e comandos (h lista os comandos), o histórico guarda tudo o que foi dito, e as peças dos dois lados ficam sempre escritas, um Tab depois do histórico, sem abrir janela. O F5 de novo volta para as casas. **Abrir os tabuleiros no modo texto**, nas configurações, faz todo tabuleiro abrir assim; vem desligada.
+
+- **"Digitar lance..." saiu do tabuleiro lido com as setas**: o modo texto fica no lugar dele, como primeira ação da barra do Tab, então Tab, Enter continua levando a um campo que recebe o lance. Na partida, o Tab abria esse campo; agora abre uma barra de ações, que a reprodução de PGN também ganhou: modo texto, posição em texto, salvar, oferecer empate e voltar ao tabuleiro.
+
 - **Um tabuleiro mais claro para quem acompanha pela tela.** O tabuleiro abre numa janela normal, do tamanho da tela, que pode ser movida, redimensionada e maximizada; antes era um quadrado fixo, sem barra de título, cortado em telas pequenas. Ao lado do tabuleiro ficam de quem é a vez, os lances, a última mensagem falada e os relógios. Cada marcação tem um símbolo próprio além da cor, e textos e marcações têm o contraste que a WCAG pede. A seta do último lance ficou mais fina e passa por baixo das peças. "Destacar visualmente as interações no tabuleiro" agora vem marcada em Nova partida. As teclas e a fala são as mesmas.
 
 - **Instalar de arquivo...** no diálogo da base de puzzles: para o computador em que o NVDA não alcança o servidor de download mas o navegador alcança. Baixe o `puzzles-light.db.gz`, ou todas as partes da completa, na versão da base de puzzles, e escolha os arquivos; as partes se juntam na ordem certa, seja qual for a ordem em que foram escolhidas. O add-on confere se o arquivo está inteiro e se é uma base de puzzles antes de trocar a instalada.
@@ -30,7 +34,7 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 - **A contagem de material (M)** diz as cores nos tabuleiros sem jogador: o tabuleiro de análise, o editor, a reprodução de PGN e a partida entre duas pessoas agora dizem "torres: Brancas 2, Pretas 1" e "Brancas estão com 5 a mais". Antes contava pelas Brancas, ou pelo lado de baixo, e dizia "você", então quem estudava uma partida pelo lado das Pretas ouvia o saldo das Brancas como se fosse o seu. Na partida contra o computador, nos puzzles e nos finais continua contando pelo seu lado.
 
-- **A posição em texto (D)** agora diz as casas no seu estilo de notação de lances: com Anna, as peças, a casa do en passant e as linhas fileira por fileira dizem "eva 1" em vez de "e1", como o último lance já dizia; com NATO, "echo 1". O FEN continua como está.
+- **A posição em texto (D)** agora diz as casas no seu estilo de notação de lances: com Anna, as peças, a casa do en passant e as linhas fileira por fileira dizem "eva 1" em vez de "e1", como o último lance já dizia; com NATO, "echo 1". O FEN continua como está. A lista com mais de uma peça usa o plural: "Peões: a2, b2", não "Peão".
 
 # Chess Study 2.1.0
 
