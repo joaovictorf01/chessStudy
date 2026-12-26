@@ -92,6 +92,8 @@ ATTEMPT_COLUMNS = (
 )
 
 HISTORY_TABLES = ("attempts", "player_rating", "rating_history", "review_attempts")
+# What belongs to the player in `tactic.db`: the tactics and the endgame log (endgame/log.py).
+PLAYER_TABLES = (*HISTORY_TABLES, "endgame_attempts")
 
 
 # ---------------------------------------------------------------- connection
@@ -175,12 +177,13 @@ def connect(puzzles_path: Path, history_path: Path) -> sqlite3.Connection:
 def split_legacy_database(legacy_path: Path, puzzles_path: Path, history_path: Path) -> Path:
 	"""Split an old `tactic.db` that combined puzzles and history in a single file.
 
-	In the order that leaves the worst case recoverable:
+	In the order that leaves every failure recoverable:
 	1. the history is copied to a new file and to a dated backup;
-	2. the history tables are dropped from the old file;
-	3. the old file is renamed to `puzzles.db` and the new one to `tactic.db`.
-	If step 3 fails partway through, the old file (puzzles only) and the new
-	one (history only) sit side by side with provisional names, and nothing is lost.
+	2. the old file is renamed to `puzzles.db` and the new one to `tactic.db`;
+	3. the player's tables are dropped from `puzzles.db`.
+	Nothing is erased before both files are in place. A rename fails when
+	another program has the file open; then everything goes back to where it
+	was, and the next try starts from the whole old file.
 	Returns the backup path.
 	"""
 	if puzzles_path.exists():
@@ -191,18 +194,25 @@ def split_legacy_database(legacy_path: Path, puzzles_path: Path, history_path: P
 		if target.exists():
 			target.unlink()
 		_copy_history_tables(legacy_path, target)
-	legacy = sqlite3.connect(legacy_path)
-	try:
-		with legacy:
-			for table in HISTORY_TABLES:
-				legacy.execute(f"DROP TABLE IF EXISTS {table}")
-			placeholders = ", ".join("?" for _ in HISTORY_TABLES)
-			legacy.execute(f"DELETE FROM sqlite_sequence WHERE name IN ({placeholders})", HISTORY_TABLES)
-	finally:
-		legacy.close()
 	legacy_path.rename(puzzles_path)
-	fresh_path.rename(history_path)
+	try:
+		fresh_path.rename(history_path)
+	except OSError:
+		puzzles_path.rename(legacy_path)
+		raise
+	_drop_player_tables(puzzles_path)
 	return backup_path
+
+
+def _drop_player_tables(puzzles_path: Path) -> None:
+	connection = sqlite3.connect(file_uri(puzzles_path, "rw"), uri=True)
+	try:
+		with connection:
+			for table in PLAYER_TABLES:
+				# SQLite forgets the table's AUTOINCREMENT counter along with it.
+				connection.execute(f"DROP TABLE IF EXISTS {table}")
+	finally:
+		connection.close()
 
 
 def slim_legacy_history(history_path: Path) -> Path:
@@ -224,7 +234,11 @@ def slim_legacy_history(history_path: Path) -> Path:
 	if old_path.exists():
 		old_path.unlink()
 	history_path.replace(old_path)
-	fresh_path.replace(history_path)
+	try:
+		fresh_path.replace(history_path)
+	except OSError:
+		old_path.replace(history_path)
+		raise
 	old_path.unlink()
 	return backup_path
 
@@ -275,13 +289,16 @@ def _copy_history_tables(legacy_path: Path, target_path: Path) -> None:
 		connection.executescript(SCHEMA)
 		_migrate_attempts(connection)
 		connection.execute("ATTACH DATABASE ? AS old", (read_only_uri(legacy_path),))
-		for table in HISTORY_TABLES:
+		for table in PLAYER_TABLES:
 			exists = connection.execute(
-				"SELECT 1 FROM old.sqlite_master WHERE type = 'table' AND name = ?",
+				"SELECT sql FROM old.sqlite_master WHERE type = 'table' AND name = ?",
 				(table,),
 			).fetchone()
 			if exists is None:
 				continue
+			if table not in HISTORY_TABLES:
+				# Not in this module's SCHEMA: created as it was there.
+				connection.execute(exists[0])
 			# Only the columns both sides know about: the old database may predate
 			# a column's existence, while the new one is born with all of them.
 			old_columns = [row[1] for row in connection.execute(f"PRAGMA old.table_info({table})")]
