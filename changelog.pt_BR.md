@@ -4,7 +4,7 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
-- **Modo texto (F5)**: um tabuleiro jogado pela digitação, como no modo para cegos do Lichess, em todos os tabuleiros menos o editor. Um campo recebe lances e comandos (h lista os comandos), o histórico guarda tudo o que foi dito, e as peças dos dois lados ficam sempre escritas, um Tab depois do histórico, sem abrir janela. O F5 de novo volta para as casas. **Abrir os tabuleiros no modo texto**, nas configurações, faz todo tabuleiro abrir assim; vem desligada.
+- **Modo texto (F5)**: um tabuleiro jogado pela digitação, como no modo para cegos do Lichess, em todos os tabuleiros menos o editor. Um campo recebe lances e comandos (h lista os comandos), o histórico guarda o que foi dito, com cada lance na sua linha e sem os atalhos do tabuleiro, e as peças dos dois lados ficam sempre escritas, um Tab depois do histórico, sem abrir janela. O F5 de novo volta para as casas. **Abrir os tabuleiros no modo texto**, nas configurações, faz todo tabuleiro abrir assim; vem desligada.
 
 - **"Digitar lance..." saiu do tabuleiro lido com as setas**: o modo texto fica no lugar dele, como primeira ação da barra do Tab, então Tab, Enter continua levando a um campo que recebe o lance. Na partida, o Tab abria esse campo; agora abre uma barra de ações, que a reprodução de PGN também ganhou: modo texto, posição em texto, salvar, oferecer empate e voltar ao tabuleiro.
 

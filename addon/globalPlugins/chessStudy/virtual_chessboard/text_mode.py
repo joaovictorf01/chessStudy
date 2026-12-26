@@ -131,15 +131,23 @@ class TextModeMixin:
 		"""A legal move not played yet, as the text mode says it."""
 		return render_san(self.board.san(move), move.uci(), short_style(get_move_notation()))
 
+	def _played_move_text(self, played: PlayedMove, ended: bool) -> str:
+		"""A move already played, as the text mode says it."""
+		# At the end, the reason ("checkmate") comes in the sentences that follow.
+		san = played.san.rstrip("#") if ended else played.san
+		return render_san(san, played.move.uci(), short_style(get_move_notation()))
+
+	def _written_move(self, played: PlayedMove, after, ended: bool) -> str:
+		"""The entry of a move in the history: who played what on a line, and what was said after it on the next."""
+		lines = [self._move_line(played.mover, self._played_move_text(played, ended)), braille_text(after)]
+		return "\n".join(line for line in lines if line)
+
 	def say_move_in_text_mode(self, played: PlayedMove, pre_speech=(), post_speech=()):
 		"""The move already on the board, once: one sound, the move, and how the game ended if it did."""
 		ended = self.says_game_end_in_text_mode and self.board.is_game_over()
-		# At the end, the reason ("checkmate") comes in the sentences that follow.
-		san = played.san.rstrip("#") if ended else played.san
-		text = render_san(san, played.move.uci(), short_style(get_move_notation()))
+		text = self._played_move_text(played, ended)
 		sound = self._move_sound(played, ended)
 		after = [*pre_speech, *(self._get_game_over_messages() if ended else ()), *post_speech]
-		written = [self._move_line(played.mover, text), braille_text(after)]
 		speak_next(
 			[
 				speech.commands.WaveFileCommand(sound.filename),
@@ -147,7 +155,7 @@ class TextModeMixin:
 				text,
 				*after,
 			],
-			written="\n".join(line for line in written if line),
+			written=self._written_move(played, after, ended),
 		)
 		if ended:
 			# Not as a callback inside the speech: typing cuts the speech, and the end would be lost with it.

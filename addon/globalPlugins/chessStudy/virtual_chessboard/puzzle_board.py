@@ -439,45 +439,50 @@ class PuzzleChessboard(UserDrivenChessboard):
 			# Translators: Spoken when a puzzle starts; {color} is white or black.
 			_("{color} to move.").format(color=color_name),
 		]
-		if self.text_mode:
-			# Not the keys: h lists what can be typed.
-			pass
-		elif not self._announced_puzzle_shortcuts:
-			post_speech.extend(
-				[
-					speech.commands.BreakCommand(150),
-					# Translators: Part of the puzzle shortcuts announcement.
-					_("Control+H for a hint."),
-					speech.commands.BreakCommand(100),
-					# Translators: Part of the puzzle shortcuts announcement.
-					_("Control+N for the next puzzle."),
-					speech.commands.BreakCommand(100),
-					# Translators: Part of the puzzle shortcuts announcement.
-					_("Control+R to restart this puzzle."),
-					speech.commands.BreakCommand(100),
-					# Translators: Part of the puzzle shortcuts announcement.
-					_("Control+F1 for puzzle details."),
-					speech.commands.BreakCommand(100),
-					# Translators: Part of the puzzle shortcuts announcement.
-					_("Press Tab for training actions."),
-					speech.commands.BreakCommand(100),
-					# Translators: Part of the puzzle shortcuts announcement.
-					_("Control+Enter twice to play the expected move."),
-				],
-			)
-			self._announced_puzzle_shortcuts = True
-		post_speech.extend(
-			[
-				speech.commands.BreakCommand(100),
-				speech.commands.CallbackCommand(king_square_focus_callback),
-			],
-		)
+		focus_king = [
+			speech.commands.BreakCommand(100),
+			speech.commands.CallbackCommand(king_square_focus_callback),
+		]
+		# In the text mode not the keys: h lists what can be typed.
+		with_shortcuts = not self.text_mode and not self._announced_puzzle_shortcuts
+		if not with_shortcuts:
+			post_speech.extend(focus_king)
 		super().move_piece_and_check_game_status(
 			self.puzzle.auto_performed_move,
 			pre_speech=(),
 			post_speech=post_speech,
 		)
+		if with_shortcuts:
+			self._announced_puzzle_shortcuts = True
+			self._say_puzzle_shortcuts(focus_king)
 		self._attempt.started_at = time.monotonic()
+
+	def _say_puzzle_shortcuts(self, after):
+		"""The keys of the board, once per window; only spoken, since the history of the text mode has no use for them."""
+		speak_next(
+			[
+				speech.commands.BreakCommand(150),
+				# Translators: Part of the puzzle shortcuts announcement.
+				_("Control+H for a hint."),
+				speech.commands.BreakCommand(100),
+				# Translators: Part of the puzzle shortcuts announcement.
+				_("Control+N for the next puzzle."),
+				speech.commands.BreakCommand(100),
+				# Translators: Part of the puzzle shortcuts announcement.
+				_("Control+R to restart this puzzle."),
+				speech.commands.BreakCommand(100),
+				# Translators: Part of the puzzle shortcuts announcement.
+				_("Control+F1 for puzzle details."),
+				speech.commands.BreakCommand(100),
+				# Translators: Part of the puzzle shortcuts announcement.
+				_("Press Tab for training actions."),
+				speech.commands.BreakCommand(100),
+				# Translators: Part of the puzzle shortcuts announcement.
+				_("Control+Enter twice to play the expected move."),
+				*after,
+			],
+			written="",
+		)
 
 	# -- moves ---------------------------------------------------------------
 

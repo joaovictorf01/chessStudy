@@ -504,16 +504,19 @@ class BaseVirtualChessboard(
 		if self.text_mode:
 			self.say_move_in_text_mode(played, pre_speech, post_speech)
 		else:
-			self._say_move_on_board(desc_generator, move_maker, pre_speech, post_speech)
+			self._say_move_on_board(played, desc_generator, pre_speech, post_speech)
 		self.dialog.refresh_board()
 		move_completed_signal.send(self, move=move, move_maker=move_maker)
 
-	def _say_move_on_board(self, description, move_maker, pre_speech, post_speech):
+	def _say_move_on_board(self, played: PlayedMove, description, pre_speech, post_speech):
 		"""The move and what it did: the end of the game, or the check, with the focus on the king."""
+		move_maker = played.mover
+		ended = self.board.is_game_over()
+		game_over_messages = list(self._get_game_over_messages()) if ended else []
 		spoken_commands: list[Iterable] = [description]
 		spoken_commands.append(pre_speech)
-		if self.board.is_game_over():
-			spoken_commands.append(self._get_game_over_messages())
+		if ended:
+			spoken_commands.append(game_over_messages)
 			spoken_commands.append([speech.commands.CallbackCommand(self.game_over)])
 		elif self.board.is_check():
 			spoken_commands.append(
@@ -547,7 +550,11 @@ class BaseVirtualChessboard(
 		# iterator, NVDA consumes it once while inspecting the sequence, leaving
 		# nothing left to speak -- the move would land on the board and the
 		# announcement would simply vanish, with no error raised.
-		speak_next(list(itertools.chain(*spoken_commands)))
+		speak_next(
+			list(itertools.chain(*spoken_commands)),
+			# The history of the text mode keeps what is said here too, in the same lines.
+			written=self._written_move(played, [*pre_speech, *game_over_messages, *post_speech], ended),
+		)
 
 	def _describe_move(self, played: PlayedMove):
 		"""The spoken sequence for an already-played move: the move-type sound followed by the text."""

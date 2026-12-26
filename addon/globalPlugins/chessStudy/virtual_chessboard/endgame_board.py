@@ -27,6 +27,7 @@ from scriptHandler import script
 
 from .. import text_command
 from ..addon_config import get_move_notation
+from ..braille_text import braille_text
 from ..endgame import judge, tablebase
 from ..endgame import log as endgame_log
 from ..endgame.drills import EndgameDrill, drill_description, drill_label, drill_result_messages
@@ -311,6 +312,8 @@ class EndgameDrillChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 			speech.commands.BreakCommand(150),
 			drill_description(self.drill),
 		]
+		# The keys are only spoken: the history of the text mode has no use for them.
+		written = braille_text(spoken)
 		if with_shortcuts and not self.text_mode:
 			spoken.extend(
 				[
@@ -321,7 +324,7 @@ class EndgameDrillChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 					),
 				],
 			)
-		speak_next(spoken)
+		speak_next(spoken, written=written)
 
 	def new_position(self):
 		"""Another position of the same endgame: closes this board and whoever opened it opens the next one.
@@ -541,6 +544,8 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 			spoken.append(_("No: it is a {result}.").format(result=names[self.position.expected].lower()))
 		spoken.extend([speech.commands.BreakCommand(300), position_rule(self.position)])
 		spoken.extend([speech.commands.BreakCommand(300), play_goal(self.position)])
+		# The keys are only spoken here too.
+		written = braille_text(spoken)
 		if self.position.playable and not self.text_mode:
 			spoken.extend(
 				[
@@ -551,7 +556,7 @@ class EndgameLessonChessboard(TablebaseJudgeMixin, UserEngineChessboard):
 					),
 				],
 			)
-		speak_next(spoken)
+		speak_next(spoken, written=written)
 		if self.position.playable:
 			self.playing = True
 			self._started_at = time.monotonic()

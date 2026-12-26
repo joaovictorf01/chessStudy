@@ -4,7 +4,7 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Improvements
 
-- **Text mode (F5)**: a board played by typing, as in Lichess's blind mode, on every board but the editor. A field takes moves and commands (h lists them), the history keeps everything that was said, and the pieces of both sides are always written, one Tab after the history, with no window to open. F5 again goes back to the squares. **Open the boards in text mode**, in the settings, makes every board open like this; it is off by default.
+- **Text mode (F5)**: a board played by typing, as in Lichess's blind mode, on every board but the editor. A field takes moves and commands (h lists them), the history keeps what was said, with each move on its own line and without the keys of the board, and the pieces of both sides are always written, one Tab after the history, with no window to open. F5 again goes back to the squares. **Open the boards in text mode**, in the settings, makes every board open like this; it is off by default.
 
 - **"Type a move..." is gone from the board read with the arrows**: the text mode takes its place, as the first action of the Tab bar, so Tab, Enter still leads to a field that takes a move. In a game, Tab used to open that field; now it opens a bar of actions, which a PGN replay has too: text mode, position as text, save, offer a draw and back to the board.
 
