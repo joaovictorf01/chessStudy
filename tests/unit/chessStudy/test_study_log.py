@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from chessStudy import study_log
+from chessStudy import board_training_log, study_log
 from chessStudy.endgame import log
 from chessStudy.tactic.db import load_store
 
@@ -85,6 +85,24 @@ class TestStudyLog(unittest.TestCase):
 				"Tactics: 2 puzzles, 1 solved.",
 				"Endgames: 2 positions, 1 held, 1 stalemates.",
 			],
+		)
+
+	def test_board_training_counts_in_the_day_and_in_the_period(self):
+		self.connection.executescript(board_training_log.SCHEMA)
+		self.connection.executemany(
+			"INSERT INTO board_training_rounds (exercise_id, answered, correct, elapsed_ms, created_at)"
+			" VALUES ('squareColor', ?, ?, ?, '2026-09-19 12:00:00')",
+			[(20, 18, 60000), (10, 10, 60000)],
+		)
+		summaries = study_log.daily_summaries(self.connection, 7, today=datetime.date(2026, 9, 19))
+		self.assertFalse(summaries[0].empty)
+		self.assertEqual(
+			study_log.render_summary(summaries, 7),
+			["1 days with study in the last 7, 2 min in all.", "Board training: 30 questions, 28 right."],
+		)
+		self.assertEqual(
+			study_log.render_days(summaries),
+			["2026-09-19: board training: 30 questions, 28 right, 2 min. Total 2 min."],
 		)
 
 	def test_all_time_reaches_the_first_day(self):

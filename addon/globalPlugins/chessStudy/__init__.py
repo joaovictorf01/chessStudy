@@ -67,6 +67,13 @@ class ChessboardMenu(wx.Menu):
 			_("&Endgames..."),
 			_("Practice elementary endgames against the engine"),
 		)
+		board_training_item = self.Append(
+			wx.ID_ANY,
+			# Translators: Menu item that opens the board training.
+			_("Boar&d Training..."),
+			# Translators: Help text of the board training menu item.
+			_("Know the empty board by heart: the color of each square and where the knight goes"),
+		)
 		study_item = self.Append(
 			wx.ID_ANY,
 			# Translators: Menu item that opens the study log.
@@ -142,6 +149,7 @@ class ChessboardMenu(wx.Menu):
 			tactics_item.GetId(): self.onTactics,
 			random_puzzle_item.GetId(): self.onRandomPuzzle,
 			endgames_item.GetId(): self.onEndgames,
+			board_training_item.GetId(): self.onBoardTraining,
 			study_item.GetId(): self.onStudyLog,
 			replay_pgn_file_item.GetId(): self.onReplayPGN,
 			record_game_item.GetId(): self.onRecordGame,
@@ -359,6 +367,17 @@ class ChessboardMenu(wx.Menu):
 			),
 		)
 		self.global_plugin_object.initialize_and_show_chessboard_dialog(EndgameLessonChessboard, game_info)
+
+	def onBoardTraining(self, event):
+		from .graphical_interface.board_training_dialog import BoardTrainingDialog
+
+		run_modal(BoardTrainingDialog(gui.mainFrame, callback=self.open_board_training))
+
+	def open_board_training(self, exercise, length):
+		from .graphical_interface.board_training_dialog import BoardTrainingRoundDialog
+
+		# Created on the next GUI cycle, when the dialog that chose it is gone: its opening speech counts from then.
+		wx.CallAfter(lambda: run_modal(BoardTrainingRoundDialog(gui.mainFrame, exercise, length)))
 
 	def onStudyLog(self, event):
 		from .graphical_interface.study_dialog import StudyLogDialog
@@ -740,6 +759,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	)
 	def script_open_endgames(self, gesture):
 		self._menu_action("onEndgames")
+
+	@script(
+		# Translators: Description of the shortcut that opens the board training.
+		description=_("Opens Chess Study board training"),
+	)
+	def script_board_training(self, gesture):
+		self._menu_action("onBoardTraining")
 
 	@script(
 		# Translators: Description of the shortcut that opens the study log.

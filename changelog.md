@@ -4,6 +4,8 @@ Versioning follows [Semantic Versioning](https://semver.org/): a patch release (
 
 ## Improvements
 
+- **Board Training**, new in the menu: questions about the empty board, answered by typing. **Color of the square** says "f5" and you type l or d, for light or dark; **Knight moves** says where the knight is and you type every square it can go to, and it tells which were missing. A round has 10, 20 or 40 questions, or 1, 3 or 5 minutes; at the end come the score, the average time and the squares you missed, and whether you beat your **record**, one for each exercise and length. It all goes into My Study.
+
 - **Text mode (F5)**: a board played by typing, as in Lichess's blind mode, on every board but the editor. A field takes moves and commands (h lists them), the history keeps what was said, with each move on its own line and without the keys of the board, and the pieces of both sides are always written, one Tab after the history, with no window to open. F5 again goes back to the squares. **Open the boards in text mode**, in the settings, makes every board open like this; it is off by default.
 
 - **"Type a move..." is gone from the board read with the arrows**: the text mode takes its place, as the first action of the Tab bar, so Tab, Enter still leads to a field that takes a move. In a game, Tab used to open that field; now it opens a bar of actions, which a PGN replay has too: text mode, position as text, save, offer a draw and back to the board.

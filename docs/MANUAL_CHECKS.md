@@ -73,6 +73,13 @@ What the unit tests cannot see. After a change, run the parts it touches, with t
 - Control+N goes to the next position. Tab opens the actions bar.
 - Lesson 3b comes after lesson 3 and offers "Book example" and "Random position" with the clock enabled; with the tablebases, Control+N puts the pawn on any file; promoting and mating says the moves with no target; My Study names the drill, not its id.
 
+## Board training
+
+- NVDA+Alt+X, Board Training: the exercise and the length are named; OK opens the window, which says the instruction, the record and "Press Enter to start" after the field; Enter brings the first question.
+- Color of the square: l and d (c and e in Portuguese); the correction and the next question come in one message, not cut by the key. Enter alone repeats the question.
+- Knight moves: a wrong answer says what is missing and what is extra.
+- At the end: score, average, missed squares and the record (first, new or still the old one); reopening says the same record; Enter starts another round; Escape closes and the focus goes back. My Study counts the round, and one left halfway.
+
 ## Analysis board
 
 - Moves for both sides; going back with Alt+Left and playing another move says "new variation".

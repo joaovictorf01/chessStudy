@@ -44,7 +44,7 @@ msgid "&Random Puzzle"
 msgstr "Puzzle &aleatório"
 
 #. Menu item that replays a PGN file, and its help text.
-#: addon/globalPlugins/chessStudy/__init__.py:79
+#: addon/globalPlugins/chessStudy/__init__.py:86
 msgid "&Replay PGN File..."
 msgstr "&Reproduzir arquivo PGN..."
 
@@ -54,7 +54,7 @@ msgid "&Save training setup as default"
 msgstr "&Salvar esta configuração de treino como padrão"
 
 #. Menu item that opens the add-on settings, and its help text.
-#: addon/globalPlugins/chessStudy/__init__.py:127
+#: addon/globalPlugins/chessStudy/__init__.py:134
 msgid "&Settings..."
 msgstr "&Configurações..."
 
@@ -130,8 +130,8 @@ msgstr "Disponível: base do Lichess de {when}."
 #: addon/globalPlugins/chessStudy/virtual_chessboard/actions_bar.py:119
 #: addon/globalPlugins/chessStudy/virtual_chessboard/analysis_board.py:302
 #: addon/globalPlugins/chessStudy/virtual_chessboard/editor_board.py:125
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:272
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:487
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:273
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:490
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:108
 msgid "Back to board"
 msgstr "Voltar ao tabuleiro"
@@ -144,7 +144,7 @@ msgstr "bispo"
 
 #. The side that plays the black pieces, beside its clock on the board window.
 #. Side choice in the new game dialog: play the black pieces.
-#: addon/globalPlugins/chessStudy/chessboard.py:336
+#: addon/globalPlugins/chessStudy/chessboard.py:340
 #: addon/globalPlugins/chessStudy/game_elements.py:173
 #: addon/globalPlugins/chessStudy/virtual_chessboard/text_mode.py:122
 msgid "Black"
@@ -213,7 +213,7 @@ msgid "Challenge level"
 msgstr "Nível de desafio"
 
 #. Part of the session description, e.g. "Challenge: Intermediate".
-#: addon/globalPlugins/chessStudy/training_session.py:342
+#: addon/globalPlugins/chessStudy/training_session.py:344
 msgid "Challenge: {level}"
 msgstr "Desafio: {level}"
 
@@ -251,7 +251,7 @@ msgid "Chess Game *.pgn | *.pgn"
 msgstr "Partida de xadrez *.pgn | *.pgn"
 
 #. Accessible name of the chessboard window.
-#: addon/globalPlugins/chessStudy/chessboard.py:75
+#: addon/globalPlugins/chessStudy/chessboard.py:77
 msgid "Chessboard"
 msgstr "Chess Study"
 
@@ -262,7 +262,7 @@ msgstr "Táticas do Chess Study"
 
 #. Summary/title for this add-on Category of the add-on's scripts in the Input
 #. Gestures dialog. Title of the Chess Study settings dialog.
-#: buildVars.py:25 addon/globalPlugins/chessStudy/__init__.py:685
+#: buildVars.py:25 addon/globalPlugins/chessStudy/__init__.py:704
 #: addon/globalPlugins/chessStudy/graphical_interface/settings_panel.py:41
 msgid "Chess Study"
 msgstr "Chess Study"
@@ -307,37 +307,37 @@ msgid "Complete"
 msgstr "Completa"
 
 #. Part of the puzzle shortcuts announcement.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:465
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:481
 msgid "Control+Enter twice to play the expected move."
 msgstr "Control+Enter duas vezes joga o lance esperado."
 
 #. Part of the puzzle shortcuts announcement.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:459
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:475
 msgid "Control+F1 for puzzle details."
 msgstr "Control+F1 para os detalhes do puzzle."
 
 #. Part of the puzzle shortcuts announcement.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:450
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:466
 msgid "Control+H for a hint."
 msgstr "Control+H para uma dica."
 
 #. Part of the puzzle shortcuts announcement.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:453
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:469
 msgid "Control+N for the next puzzle."
 msgstr "Control+N para o próximo puzzle."
 
 #. Spoken after a puzzle ends: how to go on.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:613
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:618
 msgid "Control+N loads another puzzle."
 msgstr "Control+N carrega outro puzzle."
 
 #. Spoken after a puzzle ends: how to try it again.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:622
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:627
 msgid "Control+R restarts this one."
 msgstr "Control+R reinicia este."
 
 #. Part of the puzzle shortcuts announcement.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:456
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:472
 msgid "Control+R to restart this puzzle."
 msgstr "Control+R para reiniciar este puzzle."
 
@@ -356,7 +356,7 @@ msgstr "Não foi possível salvar a partida. O NVDA está em modo seguro."
 
 #. Spoken after the first wrong move of a puzzle: the rating is settled, the
 #. puzzle goes on.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:524
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:529
 msgid "Counted as a failure. Keep going to learn the solution."
 msgstr "Contado como erro. Continue para aprender a solução."
 
@@ -372,7 +372,7 @@ msgid "Custom Time Control"
 msgstr "Controle de tempo personalizado"
 
 #. Part of the session status: all puzzles ever tried.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:969
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:974
 msgid "Database history: {solved} solved out of {total} attempts."
 msgstr "Histórico da base: {solved} resolvidos em {total} tentativas."
 
@@ -407,13 +407,13 @@ msgid "Do&wnload or update..."
 msgstr "Bai&xar ou atualizar..."
 
 #. Shown after the user cancels the puzzle database download.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:420
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:423
 msgid "Download cancelled."
 msgstr "Download cancelado."
 
 #. Announced after the download, while the list of puzzle themes is being
 #. prepared.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:378
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:381
 msgid "Download complete. Preparing the theme catalog, this takes a moment..."
 msgstr ""
 "Download concluído. Preparando o catálogo de temas, isso leva um momento..."
@@ -446,7 +446,7 @@ msgid "dropped a {piece}"
 msgstr "colocaram {piece}"
 
 #. Spoken after an en passant capture.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:597
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:604
 msgid "en passant"
 msgstr "en passant"
 
@@ -472,12 +472,12 @@ msgstr "Tempo de reflexão do motor (em segundos)"
 
 #. Part of the session status: the themes and levels in use; "none" when there
 #. are none.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:974
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:979
 msgid "Filters: {filters}."
 msgstr "Filtros: {filters}."
 
 #. Completes the rating report, e.g. "Rating 1450, from 40 rated attempts".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:759
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:764
 msgid "from {count} rated attempts"
 msgstr "em {count} tentativas valendo rating"
 
@@ -523,7 +523,7 @@ msgid "Game terminated due to an error"
 msgstr "Partida encerrada por um erro"
 
 #. Spoken after a correct move in a puzzle that is not finished yet.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:549
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:554
 msgid "Good move."
 msgstr "Bom lance."
 
@@ -533,22 +533,22 @@ msgid "Hint"
 msgstr "Dica"
 
 #. Third hint of a puzzle: the destination square.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:893
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:898
 msgid "Hint: the move ends on {square}."
 msgstr "Dica: o lance termina em {square}."
 
 #. Second hint of a puzzle: the square the piece moves from.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:889
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:894
 msgid "Hint: the move starts from {square}."
 msgstr "Dica: o lance começa em {square}."
 
 #. First hint of a puzzle: its tactical themes.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:882
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:887
 msgid "Hint: themes include {themes}."
 msgstr "Dica: os temas incluem {themes}."
 
 #. Part of the puzzle details: hints used in this puzzle.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:947
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:952
 msgid "Hints here: {count}."
 msgstr "Dicas neste puzzle: {count}."
 
@@ -669,7 +669,7 @@ msgid "Material."
 msgstr "Material."
 
 #. Part of the session description.
-#: addon/globalPlugins/chessStudy/training_session.py:352
+#: addon/globalPlugins/chessStudy/training_session.py:354
 msgid "Minimum popularity: {popularity}"
 msgstr "Popularidade mínima: {popularity}"
 
@@ -679,7 +679,7 @@ msgid "minor pieces"
 msgstr "peças menores"
 
 #. Part of the puzzle details: wrong moves in this puzzle.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:944
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:949
 msgid "Mistakes here: {count}."
 msgstr "Erros neste puzzle: {count}."
 
@@ -714,12 +714,12 @@ msgid "No Database Selected"
 msgstr "Nenhuma base selecionada"
 
 #. Part of the puzzle details.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:950
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:955
 msgid "No mistakes and no hints so far."
 msgstr "Nenhum erro e nenhuma dica até agora."
 
 #. Spoken when every hint of the puzzle was already given.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:900
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:905
 msgid "No more hints for this puzzle."
 msgstr "Não há mais dicas para este puzzle."
 
@@ -730,9 +730,9 @@ msgstr "Não há mais táticas nesta sessão."
 
 #. Spoken when a puzzle action is used before a puzzle is on the board.
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:336
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:784
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:822
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:962
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:789
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:827
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:967
 msgid "No puzzle loaded."
 msgstr "Nenhum puzzle carregado."
 
@@ -743,7 +743,7 @@ msgstr "Nenhum puzzle encontrado para os filtros escolhidos."
 
 #. Completes the rating report, e.g. "Provisional rating 1500, ..., no rated
 #. attempts yet".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:762
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:767
 msgid "no rated attempts yet"
 msgstr "ainda sem tentativas valendo rating"
 
@@ -753,12 +753,12 @@ msgid "No tactics available"
 msgstr "Nenhuma tática disponível"
 
 #. Title of the warning shown when no puzzle matches the options.
-#: addon/globalPlugins/chessStudy/__init__.py:226
+#: addon/globalPlugins/chessStudy/__init__.py:234
 msgid "No Tactics Found"
 msgstr "Nenhuma tática encontrada"
 
 #. Spoken by Control+Shift+R before any rated puzzle.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:755
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:760
 msgid "No tactics rating yet."
 msgstr "Ainda não há rating de táticas."
 
@@ -773,7 +773,7 @@ msgid "No theme filter at all: the whole puzzle database is in play."
 msgstr "Nenhum filtro de tema: a base inteira entra em jogo."
 
 #. Puzzle details when the puzzle has no themes.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:829
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:834
 msgid "No themes"
 msgstr "Sem temas"
 
@@ -787,7 +787,7 @@ msgstr "Nenhum tema foi encontrado na base selecionada."
 #: addon/globalPlugins/chessStudy/game_elements.py:74
 #: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:188
 #: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:198
-#: addon/globalPlugins/chessStudy/virtual_chessboard/text_mode.py:173
+#: addon/globalPlugins/chessStudy/virtual_chessboard/text_mode.py:181
 msgid "No Time Control"
 msgstr "Sem controle de tempo"
 
@@ -798,17 +798,17 @@ msgstr "Não, recusar a oferta e continuar a partida"
 
 #. Part of the session status: the themes and levels in use; "none" when there
 #. are none.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:974
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:979
 msgid "none"
 msgstr "nenhum"
 
 #. Help text of the add-on submenu.
-#: addon/globalPlugins/chessStudy/__init__.py:137
+#: addon/globalPlugins/chessStudy/__init__.py:144
 msgid "Open a chess game, tactics session, replay, or settings"
 msgstr "Abrir uma partida, sessão de táticas, reprodução ou configurações"
 
 #. Title of the dialog that opens a PGN file.
-#: addon/globalPlugins/chessStudy/__init__.py:604
+#: addon/globalPlugins/chessStudy/__init__.py:623
 msgid "Open PGN File"
 msgstr "Abrir arquivo PGN"
 
@@ -818,7 +818,7 @@ msgid "Open tactics from the Lichess tactics database"
 msgstr "Abrir táticas da base de táticas do Lichess"
 
 #. Part of the puzzle details: the opening of the source game.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:856
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:861
 msgid "Opening tags: {opening}."
 msgstr "Abertura: {opening}."
 
@@ -856,7 +856,7 @@ msgid "Play Mode"
 msgstr "Modo de jogo"
 
 #. Part of the puzzle details: how many times it was played on Lichess.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:845
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:850
 msgid "Plays: {plays}."
 msgstr "Jogadas: {plays}."
 
@@ -886,14 +886,14 @@ msgstr ""
 "Exemplo: 10+5 para 10 minutos de base com 5 segundos de acréscimo por lance."
 
 #. Part of the puzzle details: the Lichess popularity score.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:840
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:845
 msgid "Popularity: {popularity}."
 msgstr "Popularidade: {popularity}."
 
 #. Title of the dialog that opens a PGN file on the analysis board. File type
 #. filter of the PGN open dialog.
-#: addon/globalPlugins/chessStudy/__init__.py:397
-#: addon/globalPlugins/chessStudy/__init__.py:607
+#: addon/globalPlugins/chessStudy/__init__.py:416
+#: addon/globalPlugins/chessStudy/__init__.py:626
 msgid "Portable Game Notation *.pgn | *.pgn"
 msgstr "Portable Game Notation *.pgn | *.pgn"
 
@@ -923,8 +923,8 @@ msgid "Press Control+R to retry the current puzzle."
 msgstr "Pressione Control+R para tentar de novo o puzzle atual."
 
 #. Part of the puzzle shortcuts announcement.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:462
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:619
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:478
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:624
 msgid "Press Tab for training actions."
 msgstr "Pressione Tab para as ações de treino."
 
@@ -947,7 +947,7 @@ msgstr "promove a"
 
 #. Rating report while the rating is uncertain, e.g. "Provisional rating 1500,
 #. somewhere between 1200 and 1800, from 3 rated attempts".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:766
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:771
 msgid ""
 "Provisional rating {rating}, somewhere between {low} and {high}, {attempts}."
 msgstr ""
@@ -955,10 +955,10 @@ msgstr ""
 
 #. Title of the message about the puzzle database. Title of the puzzle
 #. database download dialog.
-#: addon/globalPlugins/chessStudy/__init__.py:240
+#: addon/globalPlugins/chessStudy/__init__.py:248
 #: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:49
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:410
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:437
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:413
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:440
 msgid "Puzzle Database"
 msgstr "Base de puzzles"
 
@@ -978,7 +978,7 @@ msgid "Puzzle ID mode"
 msgstr "Modo de ID de puzzle"
 
 #. Session description when one puzzle was opened by id.
-#: addon/globalPlugins/chessStudy/training_session.py:337
+#: addon/globalPlugins/chessStudy/training_session.py:339
 msgid "Puzzle ID {puzzle_id}"
 msgstr "Puzzle de ID {puzzle_id}"
 
@@ -988,12 +988,12 @@ msgid "Puzzle not found: {puzzle_id}"
 msgstr "Puzzle não encontrado: {puzzle_id}"
 
 #. Spoken when a puzzle is solved.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:790
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:795
 msgid "Puzzle solved."
 msgstr "Puzzle resolvido."
 
 #. Part of the puzzle details: the Lichess puzzle id.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:834
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:839
 msgid "Puzzle {puzzle_id}."
 msgstr "Puzzle {puzzle_id}."
 
@@ -1060,27 +1060,27 @@ msgid "Rapid Play (15+10)"
 msgstr "Rápida (15+10)"
 
 #. Spoken after a rated puzzle, e.g. "Rating 1432, down 12.".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:732
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:737
 msgid "Rating {rating}, down {delta}."
 msgstr "Rating {rating}, caiu {delta}."
 
 #. Spoken after a rated puzzle that did not change the rating.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:735
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:740
 msgid "Rating {rating}, unchanged."
 msgstr "Rating {rating}, sem mudança."
 
 #. Spoken after a rated puzzle, e.g. "Rating 1450, up 13.".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:729
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:734
 msgid "Rating {rating}, up {delta}."
 msgstr "Rating {rating}, subiu {delta}."
 
 #. Rating report, e.g. "Rating 1450, from 40 rated attempts.".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:776
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:781
 msgid "Rating {rating}, {attempts}."
 msgstr "Rating {rating}, {attempts}."
 
 #. Part of the puzzle details: the puzzle rating.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:837
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:842
 msgid "Rating: {rating}."
 msgstr "Rating: {rating}."
 
@@ -1105,7 +1105,7 @@ msgid "Restarting puzzle."
 msgstr "Reiniciando o puzzle."
 
 #. Spoken after solving a retried puzzle: retries do not change the rating.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:664
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:669
 msgid "Retry: not rated."
 msgstr "Nova tentativa: não vale rating."
 
@@ -1152,8 +1152,8 @@ msgid "Select &themes..."
 msgstr "Selecionar &temas..."
 
 #. Title of the list of games in a PGN file.
-#: addon/globalPlugins/chessStudy/__init__.py:458
-#: addon/globalPlugins/chessStudy/__init__.py:641
+#: addon/globalPlugins/chessStudy/__init__.py:477
+#: addon/globalPlugins/chessStudy/__init__.py:660
 msgid "Select Game"
 msgstr "Selecionar partida"
 
@@ -1200,17 +1200,17 @@ msgid "Solved after a mistake, not rated: {count}."
 msgstr "Resolvidos depois de um erro, sem valer rating: {count}."
 
 #. Spoken when a puzzle is finished after a wrong move.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:670
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:675
 msgid "Solved after a mistake: already counted as a failure."
 msgstr "Resolvido depois de um erro: já contado como falha."
 
 #. Window title after a puzzle is solved.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:609
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:614
 msgid "Solved tactic {puzzle_id}"
 msgstr "Tática {puzzle_id} resolvida"
 
 #. Part of the puzzle details.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:864
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:869
 msgid "Source game available on Lichess."
 msgstr "Partida de origem disponível no Lichess."
 
@@ -1260,7 +1260,7 @@ msgid "Starting FEN"
 msgstr "FEN inicial"
 
 #. Spoken when a puzzle is solved.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:630
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:635
 msgid "Tactic solved."
 msgstr "Tática resolvida."
 
@@ -1280,7 +1280,7 @@ msgid "Tactics database"
 msgstr "Base de táticas"
 
 #. Title of the error shown when the puzzle database is missing.
-#: addon/globalPlugins/chessStudy/__init__.py:222
+#: addon/globalPlugins/chessStudy/__init__.py:230
 msgid "Tactics Database Not Found"
 msgstr "Base de táticas não encontrada"
 
@@ -1290,26 +1290,26 @@ msgid "takes"
 msgstr "toma"
 
 #. Spoken after a wrong move in a puzzle.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:505
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:510
 msgid "That move does not solve the tactic."
 msgstr "Esse lance não resolve a tática."
 
 #. Message shown when the puzzle database download failed. Message shown when
 #. the tablebase download failed.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:433
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:436
 #: addon/globalPlugins/chessStudy/graphical_interface/tablebase_dialog.py:191
 msgid "The download failed: {reason}"
 msgstr "O download falhou: {reason}"
 
 #. Spoken when the chosen PGN file has no games.
-#: addon/globalPlugins/chessStudy/__init__.py:448
-#: addon/globalPlugins/chessStudy/__init__.py:631
+#: addon/globalPlugins/chessStudy/__init__.py:467
+#: addon/globalPlugins/chessStudy/__init__.py:650
 msgid "The file contains no games"
 msgstr "O arquivo não contém partidas"
 
 #. Prompt of the list of games in a PGN file.
-#: addon/globalPlugins/chessStudy/__init__.py:456
-#: addon/globalPlugins/chessStudy/__init__.py:639
+#: addon/globalPlugins/chessStudy/__init__.py:475
+#: addon/globalPlugins/chessStudy/__init__.py:658
 msgid "The file contains the following games"
 msgstr "O arquivo contém as seguintes partidas"
 
@@ -1321,7 +1321,7 @@ msgstr "A partida foi encerrada por: {reason}"
 
 #. Error when the tactics dialog finds no puzzle database. Keep "puzzles.db"
 #. as is.
-#: addon/globalPlugins/chessStudy/__init__.py:210
+#: addon/globalPlugins/chessStudy/__init__.py:218
 msgid ""
 "The tactics database was not found. Use Browse in the tactics dialog to "
 "point at your puzzle database, or place it in the add-on's data folder as "
@@ -1337,7 +1337,7 @@ msgid "The theme catalog could not be built."
 msgstr "Não foi possível montar o catálogo de temas."
 
 #. Message shown when the puzzle database was installed successfully.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:405
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:408
 msgid "The {name} puzzle database is installed: {count:,} puzzles."
 msgstr "A base de puzzles {name} está instalada: {count:,} puzzles."
 
@@ -1369,28 +1369,28 @@ msgstr ""
 "Temas: {count} em jogo, escolhidos pelo plano de treino e não pelo nível."
 
 #. Part of the session description, e.g. "Themes: Fork, Pin".
-#: addon/globalPlugins/chessStudy/training_session.py:347
+#: addon/globalPlugins/chessStudy/training_session.py:349
 msgid "Themes: {themes}"
 msgstr "Temas: {themes}"
 
 #. Part of the puzzle details: its tactical themes.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:649
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:831
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:654
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:836
 msgid "Themes: {themes}."
 msgstr "Temas: {themes}."
 
 #. Spoken by Control+H when the puzzle is finished.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:873
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:878
 msgid "There are no more hints for this puzzle."
 msgstr "Não há mais dicas para este puzzle."
 
 #. Part of the puzzle details.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:934
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:939
 msgid "This puzzle is already solved."
 msgstr "Este puzzle já foi resolvido."
 
 #. Part of the puzzle details, e.g. "your move 2 of 3".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:937
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:942
 msgid "This puzzle: your move {current} of {total}."
 msgstr "Este puzzle: seu lance {current} de {total}."
 
@@ -1401,7 +1401,7 @@ msgstr "Esta casa não está atacada"
 
 #. Spoken by Control+Enter on a finished puzzle.
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:232
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:495
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:500
 msgid "This tactic is already finished."
 msgstr "Esta tática já terminou."
 
@@ -1436,7 +1436,7 @@ msgid "Training plan"
 msgstr "Plano de treino"
 
 #. Part of the session description, e.g. "Training plan: Fundamentals".
-#: addon/globalPlugins/chessStudy/training_session.py:340
+#: addon/globalPlugins/chessStudy/training_session.py:342
 msgid "Training plan: {plan}"
 msgstr "Plano de treino: {plan}"
 
@@ -1451,29 +1451,29 @@ msgstr "UCI: g1f3"
 #. played on Lichess.
 #: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:175
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:412
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:837
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:841
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:842
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:846
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:851
 msgid "unknown"
 msgstr "desconhecido"
 
 #. Part of the first-puzzle instructions.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:811
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:816
 msgid "Use Enter to make a move on the virtual board."
 msgstr "Use Enter para fazer um lance no tabuleiro virtual."
 
 #. Spoken after a puzzle ends.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:793
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:798
 msgid "Use Tab for next puzzle or restart."
 msgstr "Use Tab para o próximo puzzle ou para reiniciar."
 
 #. Part of the first-puzzle instructions.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:814
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:819
 msgid "Use Tab for training actions."
 msgstr "Use Tab para as ações de treino."
 
 #. Part of the first-puzzle instructions.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:808
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:813
 msgid "Use the arrow keys to inspect the board."
 msgstr "Use as setas para examinar o tabuleiro."
 
@@ -1495,7 +1495,7 @@ msgstr "estava em {square}"
 
 #. The side that plays the white pieces, beside its clock on the board window.
 #. Side choice in the new game dialog: play the white pieces.
-#: addon/globalPlugins/chessStudy/chessboard.py:334
+#: addon/globalPlugins/chessStudy/chessboard.py:338
 #: addon/globalPlugins/chessStudy/game_elements.py:171
 #: addon/globalPlugins/chessStudy/virtual_chessboard/text_mode.py:120
 msgid "White"
@@ -1543,7 +1543,7 @@ msgstr "Sua base de puzzles está atualizada (base do Lichess de {when})."
 
 #. Spoken when a king is in check, e.g. "white is in check".
 #: addon/globalPlugins/chessStudy/virtual_chessboard/analysis_board.py:929
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:524
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:527
 msgid "{color} is in check"
 msgstr "{color} em xeque"
 
@@ -1555,7 +1555,7 @@ msgstr "{color} oferecem empate. Quer aceitar?"
 #. Spoken to name the winner, e.g. "white is the winner". Spoken at game over,
 #. e.g. "white is the winner".
 #: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:451
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:672
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:679
 msgid "{color} is the winner"
 msgstr "{color} venceram"
 
@@ -1572,9 +1572,9 @@ msgstr "{color} desistiram da partida"
 #. Spoken when a puzzle starts; {color} is white or black. Spoken after the
 #. opponent's reply in a puzzle; {color} is white or black.
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:440
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:597
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:800
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:602
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:805
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:810
 msgid "{color} to move."
 msgstr "{color} jogam."
 
@@ -2602,7 +2602,7 @@ msgstr "{name}: {rating_range}"
 
 #. Spoken when jumping to a piece that is no longer on the board, e.g. "No
 #. white knight".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:636
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:643
 msgid "No {piece}"
 msgstr "Sem {piece}"
 
@@ -2679,8 +2679,8 @@ msgstr "Mate em {moves} lances."
 
 #. Spoken when an endgame drill ends. Spoken when the player runs out of time
 #. in an endgame drill.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:361
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:372
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:364
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:375
 msgid "Control+N opens another position."
 msgstr "Control+N abre outra posição."
 
@@ -2700,7 +2700,7 @@ msgid "King and pawn against king"
 msgstr "Rei e peão contra rei"
 
 #. Asked when Escape is pressed during an endgame drill.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:286
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:287
 msgid "Leave the drill? The position will be lost."
 msgstr "Sair do treino? A posição será perdida."
 
@@ -2741,7 +2741,7 @@ msgid "The target was under {target} moves."
 msgstr "A meta era menos de {target} lances."
 
 #. Spoken when the player runs out of time in an endgame drill.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:370
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:373
 msgid ""
 "Time over with the position won. The technique is what saves the clock."
 msgstr ""
@@ -2836,12 +2836,12 @@ msgid "About this lesson"
 msgstr "Sobre esta lição"
 
 #. Spoken after the judge flagged a move in a lesson.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:666
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:671
 msgid "Backspace takes it back."
 msgstr "Backspace desfaz."
 
 #. Spoken with the moves that keep the tablebase result.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:200
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:201
 msgid "Best moves: {moves}"
 msgstr "Melhores lances: {moves}"
 
@@ -2876,12 +2876,12 @@ msgid "Clock for the mate drills (minutes+seconds, empty for none)"
 msgstr "Relógio dos treinos de mate (minutos+segundos; vazio é sem relógio)"
 
 #. Spoken at the end of a lesson position.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:714
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:719
 msgid "Control+N goes to the next position."
 msgstr "Control+N vai para a próxima posição."
 
 #. Spoken when the lesson question was answered correctly.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:538
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:541
 msgid "Correct: {result}."
 msgstr "Certo: {result}."
 
@@ -3017,7 +3017,7 @@ msgid "Knight against a rook pawn on the seventh"
 msgstr "Cavalo contra peão de torre na sétima"
 
 #. Asked when Escape is pressed while playing out a lesson position.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:643
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:648
 msgid "Leave the lesson? This attempt will count as not held."
 msgstr "Sair da lição? Esta tentativa vai contar como resultado não mantido."
 
@@ -3048,18 +3048,18 @@ msgid "Lucena: the bridge"
 msgstr "Lucena: a ponte"
 
 #. Spoken when the position is not covered by the installed tablebases.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:178
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:179
 msgid "No tablebase for this position."
 msgstr "Sem tablebase para esta posição."
 
 #. Spoken when a tablebase key is pressed and no tablebases are installed.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:176
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:177
 msgid "No tablebases installed. Download them from the Endgames dialog."
 msgstr "Nenhuma tablebase instalada. Baixe no diálogo de Finais."
 
 #. Spoken when the lesson question was answered wrongly, e.g. "No: it is a
 #. draw."
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:541
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:544
 msgid "No: it is a {result}."
 msgstr "Não: é {result}."
 
@@ -3093,7 +3093,7 @@ msgstr ""
 
 #. Spoken with the only move that keeps the tablebase result, e.g. "Only move:
 #. Kd6".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:197
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:198
 msgid "Only move: {moves}"
 msgstr "Único lance: {moves}"
 
@@ -3150,7 +3150,7 @@ msgstr "Philidor: a torre na terceira fileira"
 #. Label for the list of positions of the chosen lesson. Title of the window
 #. with the position as text.
 #: addon/globalPlugins/chessStudy/graphical_interface/endgame_dialog.py:61
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:619
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:626
 msgid "Position"
 msgstr "Posição"
 
@@ -3181,12 +3181,12 @@ msgstr "Posição sorteada"
 
 #. Spoken when a lesson position was played out keeping the theoretical
 #. result.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:699
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:704
 msgid "Result held, with no slip. This one is yours."
 msgstr "Resultado mantido, sem escorregar. Esta é sua."
 
 #. Spoken when the result was kept but with slips or take-backs along the way.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:702
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:707
 msgid ""
 "Result held, with {slips} slips and {takebacks} take-backs. Once more "
 "without them."
@@ -3415,7 +3415,7 @@ msgstr ""
 "rei, cuidado com o afogamento. Menos de 10 lances."
 
 #. Spoken when the lesson position was not held.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:710
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:715
 msgid "The result slipped. Control+R plays the same position again."
 msgstr "O resultado escapou. Control+R joga a mesma posição de novo."
 
@@ -3515,13 +3515,13 @@ msgstr ""
 "Esta está perdida com o melhor jogo; não há o que jogar. Control+N segue."
 
 #. Spoken when Control+N is pressed on the last position of a lesson.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:750
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:755
 msgid "This was the last position of the lesson."
 msgstr "Esta era a última posição da lição."
 
 #. Spoken after a move was taken back in a lesson, e.g. "Took back Kd6. Your
 #. move."
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:689
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:694
 msgid "Took back {move}. Your move."
 msgstr "Desfeito {move}. Sua vez."
 
@@ -3633,7 +3633,7 @@ msgstr "{title} ({streak} seguidas)"
 
 #. The lesson question, e.g. "The king leads. You play white, white to move.
 #. Win, draw or loss for white?".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:507
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:510
 msgid ""
 "{title}. You play {color}, {turn} to move. Win, draw or loss for {color}?"
 msgstr ""
@@ -3646,7 +3646,7 @@ msgid "&Copy to clipboard"
 msgstr "&Copiar para a área de transferência"
 
 #. Menu item that opens the study log.
-#: addon/globalPlugins/chessStudy/__init__.py:73
+#: addon/globalPlugins/chessStudy/__init__.py:80
 msgid "&My Study..."
 msgstr "&Meu estudo..."
 
@@ -3667,17 +3667,17 @@ msgstr "Lições de final: até onde você vai"
 
 #. One day's endgame work in the study log, e.g. "endgames: 4 positions, 3
 #. held, 18 min".
-#: addon/globalPlugins/chessStudy/study_log.py:269
+#: addon/globalPlugins/chessStudy/study_log.py:296
 msgid "endgames: {n} positions, {held} held, {minutes} min"
 msgstr "finais: {n} posições, {held} mantidas, {minutes} min"
 
 #. Shown when every lesson is firm.
-#: addon/globalPlugins/chessStudy/study_log.py:349
+#: addon/globalPlugins/chessStudy/study_log.py:385
 msgid "Every lesson is firm. Time for the next book."
 msgstr "Todas as lições estão firmes. Hora do próximo livro."
 
 #. Explains what "firm" means in the study log.
-#: addon/globalPlugins/chessStudy/study_log.py:355
+#: addon/globalPlugins/chessStudy/study_log.py:391
 msgid ""
 "Firm means held {streak} times in a row, question answered right and result "
 "kept without a slip."
@@ -3686,7 +3686,7 @@ msgstr ""
 " mantido sem escorregar."
 
 #. Menu item that opens the study log.
-#: addon/globalPlugins/chessStudy/__init__.py:74
+#: addon/globalPlugins/chessStudy/__init__.py:81
 msgid ""
 "How much and how you studied, by day, and how far the endgame lessons go"
 msgstr ""
@@ -3708,7 +3708,7 @@ msgid "My Study"
 msgstr "Meu estudo"
 
 #. Shown in the study log when nothing was recorded in the period.
-#: addon/globalPlugins/chessStudy/study_log.py:192
+#: addon/globalPlugins/chessStudy/study_log.py:210
 msgid "Nothing recorded in the last {days} days."
 msgstr "Nada registrado nos últimos {days} dias."
 
@@ -3724,7 +3724,7 @@ msgstr "Registro de estudo"
 
 #. One day's tactics in the study log, e.g. "tactics: 3 puzzles, 2 solved, 25
 #. min".
-#: addon/globalPlugins/chessStudy/study_log.py:251
+#: addon/globalPlugins/chessStudy/study_log.py:278
 msgid "tactics: {n} puzzles, {solved} solved, {minutes} min"
 msgstr "tática: {n} puzzles, {solved} certos, {minutes} min"
 
@@ -3740,46 +3740,46 @@ msgstr "Hoje"
 
 #. Where the player is in the endgame lessons, e.g. "You are at: 3. King and
 #. pawn against king."
-#: addon/globalPlugins/chessStudy/study_log.py:352
+#: addon/globalPlugins/chessStudy/study_log.py:388
 msgid "You are at: {lesson}."
 msgstr "Você está em: {lesson}."
 
 #. First line of the study log, e.g. "6 days with study in the last 7, 210 min
 #. in all."
-#: addon/globalPlugins/chessStudy/study_log.py:206
+#: addon/globalPlugins/chessStudy/study_log.py:224
 msgid "{active} days with study in the last {days}, {minutes} min in all."
 msgstr "{active} dias com estudo nos últimos {days}, {minutes} min ao todo."
 
 #. One day in the study log, e.g. "2026-09-19: tactics: ...; endgames: ...
 #. Total 43 min."
-#: addon/globalPlugins/chessStudy/study_log.py:277
+#: addon/globalPlugins/chessStudy/study_log.py:313
 msgid "{day}: {parts}. Total {minutes} min."
 msgstr "{day}: {parts}. Total {minutes} min."
 
 #. A lesson whose positions are all firm, e.g. "2. The king and the
 #. opposition: firm, 6 of 6."
-#: addon/globalPlugins/chessStudy/study_log.py:326
+#: addon/globalPlugins/chessStudy/study_log.py:362
 msgid "{lesson}: firm, {firm} of {total}."
 msgstr "{lesson}: firme, {firm} de {total}."
 
 #. A lesson not started yet.
-#: addon/globalPlugins/chessStudy/study_log.py:334
+#: addon/globalPlugins/chessStudy/study_log.py:370
 msgid "{lesson}: not started."
 msgstr "{lesson}: não começada."
 
 #. A lesson in progress, e.g. "3. King and pawn: 4 of 7 firm. Pending: ...".
-#: addon/globalPlugins/chessStudy/study_log.py:339
+#: addon/globalPlugins/chessStudy/study_log.py:375
 msgid "{lesson}: {firm} of {total} firm. Pending: {pending}."
 msgstr "{lesson}: {firm} de {total} firmes. Pendentes: {pending}."
 
 #. Action in the endgame toolbar.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:268
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:480
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:269
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:483
 msgid "Best moves"
 msgstr "Melhores lances"
 
 #. Spoken once when an endgame drill opens.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:319
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:322
 msgid ""
 "Control+F1 repeats the goal. Control+N opens another position. Control+T "
 "asks the tablebase. Tab opens the actions."
@@ -3788,7 +3788,7 @@ msgstr ""
 " tablebase. Tab abre as ações."
 
 #. Spoken once before the play phase of a lesson.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:549
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:554
 msgid ""
 "Control+F1 repeats the rule. Backspace takes a move back. Control+T asks the"
 " tablebase. Control+N goes to the next position. Tab opens the actions."
@@ -3797,49 +3797,49 @@ msgstr ""
 "tablebase. Control+N vai para a próxima posição. Tab abre as ações."
 
 #. Name of the toolbar reached with Tab on the endgame board.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:86
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:87
 msgid "Endgame actions"
 msgstr "Ações do final"
 
 #. Action in the endgame toolbar.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:270
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:271
 msgid "New position"
 msgstr "Nova posição"
 
 #. Action in the endgame toolbar.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:486
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:489
 msgid "Next position"
 msgstr "Próxima posição"
 
 #. Action in the endgame toolbar.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:264
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:265
 msgid "Repeat goal"
 msgstr "Repetir meta"
 
 #. Action in the endgame toolbar.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:478
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:481
 msgid "Repeat rule"
 msgstr "Repetir regra"
 
 #. Action in the endgame toolbar.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:484
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:487
 msgid "Restart position"
 msgstr "Recomeçar posição"
 
 #. Action in the endgame toolbar.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:266
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:479
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:267
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:482
 msgid "Tablebase verdict"
 msgstr "Veredito da tablebase"
 
 #. Action in the endgame toolbar.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:482
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:485
 msgid "Take back"
 msgstr "Desfazer lance"
 
 #. Spoken at the end of a drill or lesson that used tablebase hints; {hints}
 #. is a number.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:109
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:110
 msgid ""
 "With {hints} hints from the tablebase: it counts as practice, not as held."
 msgstr "Com {hints} ajudas da tablebase: vale como treino, não como mantida."
@@ -4117,37 +4117,37 @@ msgstr ""
 "Leve o rei ao peão e ganhe."
 
 #. Spoken when a shortcut is used while NVDA runs in secure mode.
-#: addon/globalPlugins/chessStudy/__init__.py:705
+#: addon/globalPlugins/chessStudy/__init__.py:724
 msgid "Chess Study is not available in secure mode."
 msgstr "O Chess Study não está disponível no modo seguro."
 
 #. Description of the shortcut that opens the endgame lessons.
-#: addon/globalPlugins/chessStudy/__init__.py:739
+#: addon/globalPlugins/chessStudy/__init__.py:758
 msgid "Opens Chess Study endgames"
 msgstr "Abre os Finais do Chess Study"
 
 #. Description of the shortcut that opens the study log.
-#: addon/globalPlugins/chessStudy/__init__.py:746
+#: addon/globalPlugins/chessStudy/__init__.py:772
 msgid "Opens Chess Study My Study"
 msgstr "Abre o Meu estudo do Chess Study"
 
 #. Description of the shortcut that shows the Chess Study menu.
-#: addon/globalPlugins/chessStudy/__init__.py:715
+#: addon/globalPlugins/chessStudy/__init__.py:734
 msgid "Shows the Chess Study menu"
 msgstr "Mostra o menu do Chess Study"
 
 #. Description of the shortcut that opens the tactics trainer.
-#: addon/globalPlugins/chessStudy/__init__.py:725
+#: addon/globalPlugins/chessStudy/__init__.py:744
 msgid "Opens Chess Study tactics"
 msgstr "Abre a Tática do Chess Study"
 
 #. Description of the shortcut that starts a new game.
-#: addon/globalPlugins/chessStudy/__init__.py:753
+#: addon/globalPlugins/chessStudy/__init__.py:779
 msgid "Starts a new Chess Study game"
 msgstr "Inicia uma nova partida do Chess Study"
 
 #. Description of the shortcut that starts a random puzzle.
-#: addon/globalPlugins/chessStudy/__init__.py:732
+#: addon/globalPlugins/chessStudy/__init__.py:751
 msgid "Starts a random Chess Study puzzle with the saved training setup"
 msgstr ""
 "Inicia um puzzle aleatório do Chess Study com a configuração de treino salva"
@@ -4170,7 +4170,7 @@ msgstr ""
 " ficam disponíveis quando a lista chegar."
 
 #. Spoken when the chosen PGN file cannot be read, followed by the error.
-#: addon/globalPlugins/chessStudy/__init__.py:660
+#: addon/globalPlugins/chessStudy/__init__.py:679
 msgid "Could not read the PGN file. Details: {error}"
 msgstr "Não foi possível ler o arquivo PGN. Detalhe: {error}"
 
@@ -4243,7 +4243,7 @@ msgid "{white} versus {black}"
 msgstr "{white} contra {black}"
 
 #. Asked when tactics are opened and no puzzle database is installed yet.
-#: addon/globalPlugins/chessStudy/__init__.py:236
+#: addon/globalPlugins/chessStudy/__init__.py:244
 msgid ""
 "Tactics need a puzzle database, which is downloaded once. The next dialog "
 "gives the size of each. Download it now?"
@@ -4253,7 +4253,7 @@ msgstr ""
 
 #. Announced when a piece of the download has to be fetched again; {reason} is
 #. the technical error.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:358
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:361
 msgid ""
 "{file} did not arrive whole (attempt {attempt} of {attempts}: {reason}). "
 "Downloading it again."
@@ -4288,7 +4288,7 @@ msgid "&White"
 msgstr "&Brancas"
 
 #. Menu item that opens a PGN file on the analysis board.
-#: addon/globalPlugins/chessStudy/__init__.py:110
+#: addon/globalPlugins/chessStudy/__init__.py:117
 msgid "Analyse PGN &File..."
 msgstr "Analisar arquivo &PGN..."
 
@@ -4354,7 +4354,7 @@ msgstr "Continua com {move}; variantes: {others}"
 
 #. Shown when the imported game could not be written, followed by the error.
 #. Spoken when the game could not be written, followed by the error.
-#: addon/globalPlugins/chessStudy/__init__.py:569
+#: addon/globalPlugins/chessStudy/__init__.py:588
 #: addon/globalPlugins/chessStudy/virtual_chessboard/analysis_board.py:728
 #: addon/globalPlugins/chessStudy/virtual_chessboard/analysis_board.py:763
 msgid "Could not save the game. Details: {error}"
@@ -4376,7 +4376,7 @@ msgid "End of the line"
 msgstr "Fim da linha"
 
 #. Help text of the menu item that opens an empty analysis board.
-#: addon/globalPlugins/chessStudy/__init__.py:87
+#: addon/globalPlugins/chessStudy/__init__.py:94
 msgid ""
 "Enter a game move by move, with variations, comments and marks, and save it "
 "in your games folder"
@@ -4453,7 +4453,7 @@ msgstr ""
 " voltar."
 
 #. Help text of the menu item that opens a PGN file on the analysis board.
-#: addon/globalPlugins/chessStudy/__init__.py:112
+#: addon/globalPlugins/chessStudy/__init__.py:119
 msgid ""
 "Open a saved game on the analysis board to go through it and add variations "
 "and comments"
@@ -4462,7 +4462,7 @@ msgstr ""
 "variantes e comentários"
 
 #. Title of the dialog that opens a PGN file on the analysis board.
-#: addon/globalPlugins/chessStudy/__init__.py:395
+#: addon/globalPlugins/chessStudy/__init__.py:414
 msgid "Open Game for Analysis"
 msgstr "Abrir partida para análise"
 
@@ -4485,7 +4485,7 @@ msgstr "Jogue ou vá até um lance primeiro; o sinal pertence a um lance."
 
 #. Menu item that opens the analysis board at the starting position, to record
 #. a game.
-#: addon/globalPlugins/chessStudy/__init__.py:85
+#: addon/globalPlugins/chessStudy/__init__.py:92
 msgid "Record and &Analyse Game"
 msgstr "&Gravar e analisar partida"
 
@@ -4825,30 +4825,30 @@ msgstr "{name}, {eco}, ainda teoria"
 
 #. Spoken after a rated puzzle while the rating is uncertain, e.g.
 #. "Provisional rating 1410, down 40.".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:723
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:728
 msgid "Provisional rating {rating}, down {delta}."
 msgstr "Rating provisório {rating}, caiu {delta}."
 
 #. Spoken after a rated puzzle while the rating is uncertain and did not
 #. change.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:726
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:731
 msgid "Provisional rating {rating}, unchanged."
 msgstr "Rating provisório {rating}, sem mudança."
 
 #. Spoken after a rated puzzle while the rating is uncertain, e.g.
 #. "Provisional rating 1450, up 40.".
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:720
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:725
 msgid "Provisional rating {rating}, up {delta}."
 msgstr "Rating provisório {rating}, subiu {delta}."
 
 #. Menu item that downloads a game from Lichess and opens it on the analysis
 #. board.
-#: addon/globalPlugins/chessStudy/__init__.py:101
+#: addon/globalPlugins/chessStudy/__init__.py:108
 msgid "&Import Lichess Game..."
 msgstr "&Importar partida do Lichess..."
 
 #. Spoken when the Lichess game was imported before; its saved copy opens.
-#: addon/globalPlugins/chessStudy/__init__.py:561
+#: addon/globalPlugins/chessStudy/__init__.py:580
 msgid "Already imported: opening your copy, with your notes."
 msgstr "Já importada: abrindo a sua cópia, com as suas anotações."
 
@@ -4879,12 +4879,12 @@ msgid "clock {left}, under a minute"
 msgstr "relógio {left}, menos de um minuto"
 
 #. Shown when a Lichess game could not be downloaded; {error} is the reason.
-#: addon/globalPlugins/chessStudy/__init__.py:546
+#: addon/globalPlugins/chessStudy/__init__.py:565
 msgid "Could not get the game from Lichess: {error}"
 msgstr "Não foi possível baixar a partida do Lichess: {error}"
 
 #. Help text of the menu item that imports a Lichess game.
-#: addon/globalPlugins/chessStudy/__init__.py:103
+#: addon/globalPlugins/chessStudy/__init__.py:110
 msgid ""
 "Download a game from Lichess, with the clock of every move, and open it on "
 "the analysis board"
@@ -4893,12 +4893,12 @@ msgstr ""
 "tabuleiro de análise"
 
 #. Spoken while the game is being downloaded from Lichess.
-#: addon/globalPlugins/chessStudy/__init__.py:534
+#: addon/globalPlugins/chessStudy/__init__.py:553
 msgid "Downloading from Lichess..."
 msgstr "Baixando do Lichess..."
 
 #. Prompt of the Lichess import dialog.
-#: addon/globalPlugins/chessStudy/__init__.py:513
+#: addon/globalPlugins/chessStudy/__init__.py:532
 msgid "Game link or code, or a Lichess username for that player's last game:"
 msgstr ""
 "Link ou código da partida, ou um usuário do Lichess para a última partida "
@@ -4908,10 +4908,10 @@ msgstr ""
 #. import dialog is not a game or a username. Shown when a Lichess game could
 #. not be downloaded; {error} is the reason. Title of the Lichess import
 #. messages.
-#: addon/globalPlugins/chessStudy/__init__.py:515
-#: addon/globalPlugins/chessStudy/__init__.py:528
+#: addon/globalPlugins/chessStudy/__init__.py:534
 #: addon/globalPlugins/chessStudy/__init__.py:547
-#: addon/globalPlugins/chessStudy/__init__.py:571
+#: addon/globalPlugins/chessStudy/__init__.py:566
+#: addon/globalPlugins/chessStudy/__init__.py:590
 msgid "Import Lichess Game"
 msgstr "Importar partida do Lichess"
 
@@ -4927,7 +4927,7 @@ msgstr "menor relógio {clock} no lance {move}"
 
 #. Shown when the text in the Lichess import dialog is not a game or a
 #. username.
-#: addon/globalPlugins/chessStudy/__init__.py:527
+#: addon/globalPlugins/chessStudy/__init__.py:546
 msgid "That is not a Lichess game link, game code or username."
 msgstr "Isso não é um link, código de partida ou usuário do Lichess."
 
@@ -4953,7 +4953,7 @@ msgid "{color}: under a minute from move {move}"
 msgstr "{color}: menos de um minuto a partir do lance {move}"
 
 #. Menu item that opens the board editor.
-#: addon/globalPlugins/chessStudy/__init__.py:94
+#: addon/globalPlugins/chessStudy/__init__.py:101
 msgid "&Board Editor"
 msgstr "&Editor de tabuleiro"
 
@@ -5054,7 +5054,7 @@ msgid "Editor actions"
 msgstr "Ações do editor"
 
 #. Spoken after the position was copied as FEN.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:628
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:635
 #: addon/globalPlugins/chessStudy/virtual_chessboard/editor_board.py:264
 msgid "FEN copied: {fen}"
 msgstr "FEN copiado: {fen}"
@@ -5082,7 +5082,7 @@ msgid "removed {piece}"
 msgstr "removido: {piece}"
 
 #. Help text of the board editor menu item.
-#: addon/globalPlugins/chessStudy/__init__.py:96
+#: addon/globalPlugins/chessStudy/__init__.py:103
 msgid "Set up a position square by square, check it, and analyse it"
 msgstr "Monte uma posição casa a casa, verifique e analise"
 
@@ -5541,7 +5541,7 @@ msgstr[1] ""
 "lances acrescentados."
 
 #. Spoken after a clean review that makes the puzzle firm.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:689
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:694
 msgid "Clean review. This one is firm: it leaves the review queue."
 msgstr "Revisão limpa. Esse ficou firme: sai da fila de revisão."
 
@@ -5552,19 +5552,19 @@ msgstr "Boa. De volta à revisão."
 
 #. The review queue in the study log, e.g. "In the queue: 3 due today, 5
 #. waiting for their day. Firm: 2.".
-#: addon/globalPlugins/chessStudy/study_log.py:293
+#: addon/globalPlugins/chessStudy/study_log.py:329
 msgid ""
 "In the queue: {due} due today, {waiting} waiting for their day. Firm: "
 "{firm}."
 msgstr "Na fila: {due} para hoje, {waiting} esperando o dia. Firmes: {firm}."
 
 #. Spoken after the first wrong move of a review: it will be reviewed again.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:514
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:519
 msgid "It comes back tomorrow. Keep going to learn the solution."
 msgstr "Ele volta amanhã. Continue para aprender a solução."
 
 #. Shown in the study log when no puzzle was ever missed.
-#: addon/globalPlugins/chessStudy/study_log.py:290
+#: addon/globalPlugins/chessStudy/study_log.py:326
 msgid "No missed puzzles to review."
 msgstr "Nenhum puzzle errado para revisar."
 
@@ -5598,7 +5598,7 @@ msgstr "Revisões: {clean} limpas de {reviews}."
 
 #. One day's reviews of missed puzzles in the study log, e.g. "reviews: 3, 2
 #. clean, 6 min".
-#: addon/globalPlugins/chessStudy/study_log.py:260
+#: addon/globalPlugins/chessStudy/study_log.py:287
 msgid "reviews: {n}, {clean} clean, {minutes} min"
 msgstr "revisões: {n}, {clean} limpas, {minutes} min"
 
@@ -5624,17 +5624,17 @@ msgstr[1] ""
 "Faltam {count} puzzles para revisar. Pular mesmo assim?"
 
 #. Spoken when a review is finished after a wrong move.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:692
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:697
 msgid "Solved after a mistake: it comes back tomorrow."
 msgstr "Resolvido depois de um erro: volta amanhã."
 
 #. Spoken after a review finished with a hint or Control+Enter.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:695
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:700
 msgid "Solved with help: it comes back tomorrow."
 msgstr "Resolvido com ajuda: volta amanhã."
 
 #. Spoken after the last review of the session.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:700
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:705
 msgid "That was the last review."
 msgstr "Essa foi a última revisão."
 
@@ -5662,13 +5662,13 @@ msgid "Comments: {comments}, marks: {marks}, variations: {variations}."
 msgstr "Comentários: {comments}, marcas: {marks}, variantes: {variations}."
 
 #. Menu item that lists the games in the games folder.
-#: addon/globalPlugins/chessStudy/__init__.py:117
+#: addon/globalPlugins/chessStudy/__init__.py:124
 msgid "My &Games..."
 msgstr "Minhas parti&das..."
 
 #. Title of the My Games list.
-#: addon/globalPlugins/chessStudy/__init__.py:416
-#: addon/globalPlugins/chessStudy/__init__.py:424
+#: addon/globalPlugins/chessStudy/__init__.py:435
+#: addon/globalPlugins/chessStudy/__init__.py:443
 msgid "My Games"
 msgstr "Minhas partidas"
 
@@ -5678,7 +5678,7 @@ msgid "no date"
 msgstr "sem data"
 
 #. Shown by My Games when the games folder has no game; {folder} is its path.
-#: addon/globalPlugins/chessStudy/__init__.py:412
+#: addon/globalPlugins/chessStudy/__init__.py:431
 msgid ""
 "No games in {folder} yet. Games you save on the analysis board or import "
 "from Lichess go there."
@@ -5692,12 +5692,12 @@ msgid "No notes."
 msgstr "Sem anotações."
 
 #. Description of the shortcut that opens My Games.
-#: addon/globalPlugins/chessStudy/__init__.py:760
+#: addon/globalPlugins/chessStudy/__init__.py:786
 msgid "Opens Chess Study My Games"
 msgstr "Abre Minhas partidas do Chess Study"
 
 #. Help text of the My Games menu item.
-#: addon/globalPlugins/chessStudy/__init__.py:119
+#: addon/globalPlugins/chessStudy/__init__.py:126
 msgid ""
 "The games in your games folder, the most recently changed first, to open on "
 "the analysis board"
@@ -5706,7 +5706,7 @@ msgstr ""
 "primeiro, para abrir no tabuleiro de análise"
 
 #. Prompt of the My Games list.
-#: addon/globalPlugins/chessStudy/__init__.py:422
+#: addon/globalPlugins/chessStudy/__init__.py:441
 msgid ""
 "The most recently changed first. Enter opens the game on the analysis board."
 msgstr ""
@@ -5781,7 +5781,7 @@ msgid "{evaluation}."
 msgstr "{evaluation}."
 
 #. Name of the add-on submenu under NVDA's Tools menu.
-#: addon/globalPlugins/chessStudy/__init__.py:135
+#: addon/globalPlugins/chessStudy/__init__.py:142
 msgid "&Chess Study"
 msgstr "&Chess Study"
 
@@ -5803,12 +5803,12 @@ msgstr ""
 " dela."
 
 #. Menu item that opens the add-on settings, and its help text.
-#: addon/globalPlugins/chessStudy/__init__.py:128
+#: addon/globalPlugins/chessStudy/__init__.py:135
 msgid "Open Chess Study settings"
 msgstr "Abrir as configurações do Chess Study"
 
 #. Error when Random Puzzle finds no puzzle database.
-#: addon/globalPlugins/chessStudy/__init__.py:258
+#: addon/globalPlugins/chessStudy/__init__.py:266
 msgid ""
 "The tactics database was not found. Choose a valid database in Chess Study "
 "settings first."
@@ -5824,7 +5824,7 @@ msgstr ""
 "Configure o plano de treino padrão usado ao abrir as táticas do Chess Study."
 
 #. Menu item that replays a PGN file, and its help text.
-#: addon/globalPlugins/chessStudy/__init__.py:80
+#: addon/globalPlugins/chessStudy/__init__.py:87
 msgid "Load and replay a portable game notation (.pgn) file"
 msgstr "Carregar e reproduzir um arquivo PGN"
 
@@ -6077,7 +6077,7 @@ msgstr "Nenhum lado pode mais rocar."
 #. Button of the actions bars: opens the position as text, with its key.
 #: addon/globalPlugins/chessStudy/virtual_chessboard/actions_bar.py:96
 #: addon/globalPlugins/chessStudy/virtual_chessboard/analysis_board.py:248
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:90
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:91
 #: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:96
 msgid "Position as text, D"
 msgstr "Posição em texto, D"
@@ -6239,30 +6239,30 @@ msgstr "Todo o período"
 
 #. Endgames over the period in the study log, e.g. "Endgames: 13 positions, 13
 #. held, 0 stalemates."
-#: addon/globalPlugins/chessStudy/study_log.py:234
+#: addon/globalPlugins/chessStudy/study_log.py:252
 msgid "Endgames: {n} positions, {held} held, {stalemates} stalemates."
 msgstr "Finais: {n} posições, {held} mantidas, {stalemates} afogamentos."
 
 #. Shown in the study log when nothing was ever recorded.
-#: addon/globalPlugins/chessStudy/study_log.py:190
+#: addon/globalPlugins/chessStudy/study_log.py:208
 msgid "Nothing recorded yet."
 msgstr "Nada registrado ainda."
 
 #. Reviews of missed puzzles over the period in the study log, e.g. "Reviews:
 #. 20, 19 clean."
-#: addon/globalPlugins/chessStudy/study_log.py:225
+#: addon/globalPlugins/chessStudy/study_log.py:243
 msgid "Reviews: {n}, {clean} clean."
 msgstr "Revisões: {n}, {clean} limpas."
 
 #. Tactics over the period in the study log, e.g. "Tactics: 40 puzzles, 31
 #. solved."
-#: addon/globalPlugins/chessStudy/study_log.py:216
+#: addon/globalPlugins/chessStudy/study_log.py:234
 msgid "Tactics: {n} puzzles, {solved} solved."
 msgstr "Tática: {n} puzzles, {solved} certos."
 
 #. First line of the study log over the whole history, e.g. "40 days with
 #. study since 2026-09-19, 900 min in all."
-#: addon/globalPlugins/chessStudy/study_log.py:197
+#: addon/globalPlugins/chessStudy/study_log.py:215
 msgid "{active} days with study since {first}, {minutes} min in all."
 msgstr "{active} dias com estudo desde {first}, {minutes} min ao todo."
 
@@ -6293,23 +6293,23 @@ msgid "{pieces}: White {white}, Black {black}."
 msgstr "{pieces}: Brancas {white}, Pretas {black}."
 
 #. Part of the puzzle details while the puzzle is not solved yet.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:826
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:831
 msgid "Themes: said when the puzzle is solved, or with Control+H."
 msgstr "Temas: ditos quando o puzzle for resolvido, ou com Control+H."
 
 #. Spoken after the first hint of a rated puzzle: the rating is settled, the
 #. puzzle goes on.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:912
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:917
 msgid "Counted as a failure."
 msgstr "Contado como erro."
 
 #. Spoken when a puzzle is finished after a hint or Control+Enter.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:676
+#: addon/globalPlugins/chessStudy/virtual_chessboard/puzzle_board.py:681
 msgid "Solved with help: already counted as a failure."
 msgstr "Resolvido com ajuda: já contado como falha."
 
 #. Explains the review queue in the study log.
-#: addon/globalPlugins/chessStudy/study_log.py:299
+#: addon/globalPlugins/chessStudy/study_log.py:335
 msgid ""
 "A missed puzzle comes back the next day; one clean review makes it firm and "
 "it leaves the queue. Up to {count} reviews open each tactics session."
@@ -6319,7 +6319,7 @@ msgstr ""
 
 #. Session description when redoing the missed puzzles, e.g. "Missed puzzles:
 #. 12".
-#: addon/globalPlugins/chessStudy/training_session.py:333
+#: addon/globalPlugins/chessStudy/training_session.py:335
 msgid "Missed puzzles: {count}"
 msgstr "Puzzles errados: {count}"
 
@@ -6383,7 +6383,7 @@ msgstr ""
 
 #. Message shown when a puzzle database without version information was
 #. installed from a file.
-#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:402
+#: addon/globalPlugins/chessStudy/graphical_interface/download_dialog.py:405
 msgid "The puzzle database is installed."
 msgstr "A base de puzzles está instalada."
 
@@ -6460,8 +6460,10 @@ msgstr "F5: voltar ao tabuleiro com as setas"
 msgid "File {file}: empty."
 msgstr "Coluna {file}: vazia."
 
-#. Label of the read-only text of the text mode with everything said during
-#. the game.
+#. Label of the read-only text with the questions and corrections of the board
+#. training round. Label of the read-only text of the text mode with
+#. everything said during the game.
+#: addon/globalPlugins/chessStudy/graphical_interface/board_training_dialog.py:92
 #: addon/globalPlugins/chessStudy/graphical_interface/text_pane.py:68
 msgid "History:"
 msgstr "Histórico:"
@@ -6472,7 +6474,7 @@ msgid "l: the last move"
 msgstr "l: o último lance"
 
 #. Title of the question asked by Escape in the text mode.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:731
+#: addon/globalPlugins/chessStudy/virtual_chessboard/base.py:738
 msgid "Leave the game"
 msgstr "Sair da partida"
 
@@ -6488,7 +6490,7 @@ msgid "Move or command:"
 msgstr "Lance ou comando:"
 
 #. Answer to the command l in the text mode before the first move.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/text_mode.py:163
+#: addon/globalPlugins/chessStudy/virtual_chessboard/text_mode.py:171
 msgid "No move played yet."
 msgstr "Nenhum lance jogado ainda."
 
@@ -6509,7 +6511,7 @@ msgid "s e, s 4: the pieces on a file or a rank"
 msgstr "s e, s 4: as peças de uma coluna ou de uma fileira"
 
 #. Spoken when a move is typed in the text mode after the end of the game.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/text_mode.py:202
+#: addon/globalPlugins/chessStudy/virtual_chessboard/text_mode.py:210
 msgid "The game is over."
 msgstr "A partida acabou."
 
@@ -6614,7 +6616,7 @@ msgstr "e: avaliar a posição; e de novo enquanto ele pensa: por mais tempo"
 
 #. Spoken in the text mode when a move or a tablebase command is typed before
 #. the question of the endgame lesson was answered.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:592
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:597
 msgid "First the question: win, draw or loss?"
 msgstr "Primeiro a pergunta: ganha, empata ou perde?"
 
@@ -6712,7 +6714,7 @@ msgstr ""
 
 #. How the question of an endgame lesson is answered in the text mode. The
 #. numbers are typed as shown.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:501
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:504
 msgid "Type 1 for win, 2 for draw, 3 for loss."
 msgstr "Digite 1 para ganha, 2 para empate, 3 para perde."
 
@@ -6724,7 +6726,7 @@ msgstr "Digite a marca: !, ?, !!, ??, !? ou ?!. Control+0 remove."
 
 #. Spoken after the judge flagged a move in a lesson, in the text mode: the
 #. letter u is typed.
-#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:663
+#: addon/globalPlugins/chessStudy/virtual_chessboard/endgame_board.py:668
 msgid "Type u to take it back."
 msgstr "Digite u para desfazer."
 
@@ -6789,6 +6791,220 @@ msgstr "Modo texto, F5"
 #: addon/globalPlugins/chessStudy/graphical_interface/settings_panel.py:94
 msgid "&Open the boards in text mode"
 msgstr "Abrir &os tabuleiros no modo texto"
+
+#. Label of the list of board training exercises.
+#: addon/globalPlugins/chessStudy/graphical_interface/board_training_dialog.py:55
+msgid "&Exercise"
+msgstr "&Exercício"
+
+#. Label of the list with how long a board training round is: questions or
+#. minutes.
+#: addon/globalPlugins/chessStudy/graphical_interface/board_training_dialog.py:62
+msgid "&Length of the round"
+msgstr "&Tamanho da rodada"
+
+#. Label of the field where the answers of the board training are typed.
+#: addon/globalPlugins/chessStudy/graphical_interface/board_training_dialog.py:86
+msgid "Answer:"
+msgstr "Resposta:"
+
+#. Title of the board training dialog.
+#: addon/globalPlugins/chessStudy/graphical_interface/board_training_dialog.py:44
+msgid "Board Training"
+msgstr "Treino do tabuleiro"
+
+#. Name of a board training exercise: is this square light or dark?
+#: addon/globalPlugins/chessStudy/board_training.py:150
+msgid "Color of the square"
+msgstr "Cor da casa"
+
+#. What can be typed to answer that a square is dark, separated by spaces:
+#. whole words and their first letters. No word may also be among the ones for
+#. light.
+#: addon/globalPlugins/chessStudy/board_training.py:54
+msgid "dark d black b"
+msgstr "escura e preta p"
+
+#. Said at the end of a board training round.
+#: addon/globalPlugins/chessStudy/graphical_interface/board_training_dialog.py:159
+msgid "Enter starts another round, Escape closes."
+msgstr "Enter começa outra rodada, Escape fecha."
+
+#. Said when the exercise opens. The letters are the ones accepted in this
+#. language.
+#: addon/globalPlugins/chessStudy/board_training.py:152
+msgid "Is the square light or dark? Type l or d and press Enter."
+msgstr "A casa é clara ou escura? Digite c ou e, e aperte Enter."
+
+#. Name of a board training exercise: which squares does the knight reach?
+#: addon/globalPlugins/chessStudy/board_training.py:159
+msgid "Knight moves"
+msgstr "Saltos do cavalo"
+
+#. Board training question: which squares a knight on {square} can go to.
+#: addon/globalPlugins/chessStudy/board_training.py:104
+msgid "Knight on {square}: where can it go?"
+msgstr "Cavalo em {square}: para onde pode ir?"
+
+#. What can be typed to answer that a square is light, separated by spaces:
+#. whole words and their first letters. No word may also be among the ones for
+#. dark.
+#: addon/globalPlugins/chessStudy/board_training.py:49
+msgid "light l white w"
+msgstr "clara c branca b"
+
+#. End of a board training round: the squares whose question was missed.
+#: addon/globalPlugins/chessStudy/board_training.py:348
+msgid "Missed: {squares}."
+msgstr "Erradas: {squares}."
+
+#. Board training: the knight's squares left out of the answer.
+#: addon/globalPlugins/chessStudy/board_training.py:124
+msgid "Missing: {squares}."
+msgstr "Faltou: {squares}."
+
+#. Board training: the answer was right. The next question comes after it.
+#: addon/globalPlugins/chessStudy/board_training.py:73
+#: addon/globalPlugins/chessStudy/board_training.py:117
+msgid "Right."
+msgstr "Certo."
+
+#. Board training: squares in the answer the knight does not reach.
+#: addon/globalPlugins/chessStudy/board_training.py:127
+msgid "The knight does not go to: {squares}."
+msgstr "O cavalo não vai para: {squares}."
+
+#. Said when the exercise opens.
+#: addon/globalPlugins/chessStudy/board_training.py:161
+msgid "Type every square the knight can go to, in any order, and press Enter."
+msgstr ""
+"Digite todas as casas para onde o cavalo pode ir, em qualquer ordem, e "
+"aperte Enter."
+
+#. Board training, when the answer about the color of a square was not
+#. understood. The letters are the ones accepted in this language.
+#: addon/globalPlugins/chessStudy/board_training.py:69
+msgid "Type l for light or d for dark."
+msgstr "Digite c para clara ou e para escura."
+
+#. Board training, when the squares typed for the knight could not be read.
+#: addon/globalPlugins/chessStudy/board_training.py:113
+msgid "Type the squares with a space between them, such as f3 h3 e2."
+msgstr "Digite as casas com um espaço entre elas, como f3 h3 e2."
+
+#. Board training: the answer was wrong, {square} is a dark square.
+#: addon/globalPlugins/chessStudy/board_training.py:79
+msgid "Wrong, {square} is dark."
+msgstr "Errado, {square} é escura."
+
+#. Board training: the answer was wrong, {square} is a light square.
+#: addon/globalPlugins/chessStudy/board_training.py:77
+msgid "Wrong, {square} is light."
+msgstr "Errado, {square} é clara."
+
+#. End of a board training round, e.g. "18 of 20 right, 2.4 seconds per
+#. question on average.".
+#: addon/globalPlugins/chessStudy/board_training.py:340
+msgid "{correct} of {total} right, {seconds} seconds per question on average."
+msgstr ""
+"{correct} de {total} certas, {seconds} segundos por pergunta em média."
+
+#. Length of a board training round.
+#: addon/globalPlugins/chessStudy/board_training.py:190
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minuto"
+msgstr[1] "{count} minutos"
+
+#. Length of a board training round.
+#: addon/globalPlugins/chessStudy/board_training.py:183
+msgid "{count} question"
+msgid_plural "{count} questions"
+msgstr[0] "{count} pergunta"
+msgstr[1] "{count} perguntas"
+
+#. Board training: how many of the knight's squares were found, e.g. "2 of 3
+#. right.".
+#: addon/globalPlugins/chessStudy/board_training.py:120
+msgid "{found} of {total} right."
+msgstr "{found} de {total} certas."
+
+#. Menu item that opens the board training.
+#: addon/globalPlugins/chessStudy/__init__.py:73
+msgid "Boar&d Training..."
+msgstr "Treino do ta&buleiro..."
+
+#. One day's board training in the study log, e.g. "board training: 40
+#. questions, 35 right, 3 min".
+#: addon/globalPlugins/chessStudy/study_log.py:305
+msgid "board training: {n} questions, {correct} right, {minutes} min"
+msgstr "treino do tabuleiro: {n} perguntas, {correct} certas, {minutes} min"
+
+#. Board training over the period in the study log, e.g. "Board training: 60
+#. questions, 52 right."
+#: addon/globalPlugins/chessStudy/study_log.py:262
+msgid "Board training: {n} questions, {correct} right."
+msgstr "Treino do tabuleiro: {n} perguntas, {correct} certas."
+
+#. Help text of the board training menu item.
+#: addon/globalPlugins/chessStudy/__init__.py:75
+msgid ""
+"Know the empty board by heart: the color of each square and where the knight"
+" goes"
+msgstr ""
+"Conheça o tabuleiro vazio de cor: a cor de cada casa e para onde o cavalo "
+"vai"
+
+#. Description of the shortcut that opens the board training.
+#: addon/globalPlugins/chessStudy/__init__.py:765
+msgid "Opens Chess Study board training"
+msgstr "Abre o treino do tabuleiro do Chess Study"
+
+#. Said at the end of a board training round that beat the record; {record} is
+#. the old one.
+#: addon/globalPlugins/chessStudy/board_training.py:259
+msgid "New record! The previous one was {record}."
+msgstr "Recorde novo! O anterior era {record}."
+
+#. Said before a board training round of a length never finished before.
+#: addon/globalPlugins/chessStudy/board_training.py:247
+msgid "No record yet for this round."
+msgstr "Ainda não há recorde para esta rodada."
+
+#. Said when the board training window opens, after the instruction and the
+#. record.
+#: addon/globalPlugins/chessStudy/graphical_interface/board_training_dialog.py:122
+msgid "Press Enter to start."
+msgstr "Aperte Enter para começar."
+
+#. Said at the end of the first board training round of its exercise and
+#. length.
+#: addon/globalPlugins/chessStudy/board_training.py:256
+msgid "This is your first record."
+msgstr "Este é o seu primeiro recorde."
+
+#. Said at the end of a board training round that did not beat the record.
+#: addon/globalPlugins/chessStudy/board_training.py:261
+msgid "Your record is still {record}."
+msgstr "Seu recorde continua {record}."
+
+#. Said before a board training round; {record} is e.g. "9 of 10, 2.4 seconds
+#. per question".
+#: addon/globalPlugins/chessStudy/board_training.py:249
+msgid "Your record: {record}."
+msgstr "Seu recorde: {record}."
+
+#. A board training record in a round by questions, put into other sentences,
+#. e.g. "9 of 10, 2.4 seconds per question".
+#: addon/globalPlugins/chessStudy/board_training.py:228
+msgid "{correct} of {total}, {seconds} seconds per question"
+msgstr "{correct} de {total}, {seconds} segundos por pergunta"
+
+#. A board training record in a round by time, put into other sentences, e.g.
+#. "25 right, 2 wrong".
+#: addon/globalPlugins/chessStudy/board_training.py:234
+msgid "{correct} right, {wrong} wrong"
+msgstr "{correct} certas, {wrong} erradas"
 
 #~ msgid "Type a move"
 #~ msgstr "Digitar lance"

@@ -33,6 +33,7 @@ Qué cambió en cada versión: [el registro de cambios de Chess Study](https://g
 * **Táctica...** — prepara una sesión de táctica y entrena (consulta "Entrenamiento de táctica").
 * **Problema al azar** — empieza al instante una sesión de táctica, con la configuración de entrenamiento guardada como predeterminada, sin el diálogo.
 * **Finales...** — los ejercicios de mate y las lecciones de finales (consulta "Finales").
+* **Entrenamiento del tablero...** — conoce el tablero vacío de memoria: el color de cada casilla, adónde va el caballo (consulta "Entrenamiento del tablero").
 * **Mi estudio...** — cuánto y cómo estudiaste, y hasta dónde llegan las lecciones (consulta "Mi estudio").
 * **Reproducir archivo PGN...** — reproduce una partida guardada jugada a jugada (consulta "Reproducir un archivo PGN").
 * **Registrar y analizar partida** — introduce una partida jugada a jugada en el tablero de análisis (consulta "Registrar y analizar una partida").
@@ -44,7 +45,7 @@ Qué cambió en cada versión: [el registro de cambios de Chess Study](https://g
 
 ### Atajos
 
-**NVDA+Alt+X** muestra el menú de Chess Study desde cualquier lugar. Táctica, Problema al azar, Finales, Mi estudio, Mis partidas y Nueva partida también tienen atajos, sin tecla asignada por defecto: asigna una en el diálogo Gestos de Entrada de NVDA (menú Preferencias), categoría Chess Study.
+**NVDA+Alt+X** muestra el menú de Chess Study desde cualquier lugar. Táctica, Problema al azar, Finales, Entrenamiento del tablero, Mi estudio, Mis partidas y Nueva partida también tienen atajos, sin tecla asignada por defecto: asigna una en el diálogo Gestos de Entrada de NVDA (menú Preferencias), categoría Chess Study.
 
 ### La base de problemas
 
@@ -227,9 +228,20 @@ Cada intento queda registrado en tu historial (`tactic.db`): la posición inicia
 
 Los comandos del tablero de partida (consulta "Comandos de teclado en el tablero") también funcionan aquí, salvo Control+D, que aquí no hace nada, y F2 / Shift+F2, que dicen "Sin control de tiempo", a menos que se haya puesto un reloj a un ejercicio.
 
+## Entrenamiento del tablero
+
+**Entrenamiento del tablero...** hace preguntas sobre el tablero vacío, para que lo conozcas de memoria. Elige el ejercicio y la duración de la ronda: 10, 20 o 40 preguntas, o 1, 3 o 5 minutos.
+
+* **Color de la casilla**: dice una casilla, como "f5"; escribe **c** para clara u **o** para oscura. También valen las palabras enteras, y blanca y negra.
+* **Saltos del caballo**: dice dónde está el caballo; escribe todas las casillas a las que puede ir, en cualquier orden, como `f3 h3 e2`. También vale con comas o sin nada entre las casillas. Dice cuáles faltaron y a cuáles no llega el caballo.
+
+La ventana dice qué escribir y tu récord, e **Intro** empieza la ronda; el tiempo cuenta desde ahí. **Intro** envía cada respuesta, y la corrección llega junto con la pregunta siguiente. Intro sin nada escrito repite la pregunta. Una respuesta que no se pudo entender no cuenta. Las casillas se dicen en tu estilo de notación de jugadas. **Tab** va al historial, con todas las preguntas y correcciones de la ronda.
+
+La ronda por tiempo nunca te corta: la pregunta que está en la mesa cuando se acaba el tiempo es la última, y su respuesta cuenta. Al final vienen los aciertos, el tiempo medio por pregunta y las casillas que fallaste; Intro empieza otra ronda y **Escape** cierra. También dice si batiste tu récord. Hay uno para cada ejercicio y cada duración: en la ronda por preguntas valen más aciertos y, si hay empate, el menor tiempo; en la ronda por tiempo, más aciertos y, si hay empate, menos errores. Solo la ronda terminada vale para el récord. Las rondas entran en Mi estudio, también la que quedó a medias, con las preguntas respondidas.
+
 ## Mi estudio
 
-**Mi estudio...** lee el mismo historial y te dice cuánto y cómo estudiaste: por día, la táctica (problemas, resueltos, minutos), los finales (posiciones, mantenidas, minutos) y los repasos de problemas fallados (cuántos, cuántos limpios), con el total del día, para hoy, los últimos 7 o los últimos 30 días; hasta dónde llegan las lecciones de finales, lección por lección: qué posiciones están firmes (mantenidas tres veces seguidas, con la pregunta bien respondida y el resultado conservado sin un resbalón), cuáles están pendientes y dónde estás; y la cola de repaso: cuántos problemas fallados tocan hoy, cuántos esperan su día y cuántos están firmes. **Copiar al portapapeles** pone todo el texto en el portapapeles. Las partidas no se cuentan aquí a propósito: las partidas de verdad se juegan en otra parte.
+**Mi estudio...** lee el mismo historial y te dice cuánto y cómo estudiaste: por día, la táctica (problemas, resueltos, minutos), los finales (posiciones, mantenidas, minutos) y los repasos de problemas fallados (cuántos, cuántos limpios), con el total del día, para hoy, los últimos 7 o los últimos 30 días; hasta dónde llegan las lecciones de finales, lección por lección: qué posiciones están firmes (mantenidas tres veces seguidas, con la pregunta bien respondida y el resultado conservado sin un resbalón), cuáles están pendientes y dónde estás; y la cola de repaso: cuántos problemas fallados tocan hoy, cuántos esperan su día y cuántos están firmes. El entrenamiento del tablero también cuenta: cuántas preguntas y cuántas correctas. **Copiar al portapapeles** pone todo el texto en el portapapeles. Las partidas no se cuentan aquí a propósito: las partidas de verdad se juegan en otra parte.
 
 ## Jugar una partida
 

@@ -20,6 +20,8 @@ PURE_MODULES = (
 	"analysis_words",
 	"board_geometry",
 	"board_picture",
+	"board_training",
+	"board_training_log",
 	"braille_text",
 	"concurrency",
 	"endgame.drills",

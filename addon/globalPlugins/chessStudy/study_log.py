@@ -3,8 +3,8 @@
 
 """How much and how study happened: the daily summary and the lesson map.
 
-Everything comes from the player's history (`tactic.db`): tactic attempts and
-endgame attempts, with timestamps. Games are deliberately left out -- the real
+Everything comes from the player's history (`tactic.db`): tactic attempts,
+endgame attempts and board training rounds, with timestamps. Games are deliberately left out -- the real
 game is on Lichess, not against the engine. Two views: by day (how many
 tactics, how many correct, how many minutes; how many endgame positions, how
 many held, minutes; total) and by lesson (which positions are firm, i.e. held
@@ -41,14 +41,17 @@ class DaySummary:
 	reviews: int = 0
 	reviews_clean: int = 0
 	reviews_ms: int = 0
+	board_questions: int = 0
+	board_correct: int = 0
+	board_ms: int = 0
 
 	@property
 	def total_minutes(self) -> int:
-		return round((self.tactics_ms + self.endgame_ms + self.reviews_ms) / 60000)
+		return round((self.tactics_ms + self.endgame_ms + self.reviews_ms + self.board_ms) / 60000)
 
 	@property
 	def empty(self) -> bool:
-		return self.tactics_attempts == 0 and self.endgame_attempts == 0 and self.reviews == 0
+		return not (self.tactics_attempts or self.endgame_attempts or self.reviews or self.board_questions)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -114,11 +117,23 @@ def daily_summaries(connection, days: int | None, today: datetime.date | None = 
 			(since,),
 		):
 			endgames[row["day"]] = (int(row["n"]), int(row["held"]), int(row["stalemates"]), int(row["ms"]))
+	board: dict[str, tuple[int, int, int]] = {}
+	if _has_table(connection, "board_training_rounds"):
+		for row in connection.execute(
+			"""
+			SELECT date(created_at, 'localtime') AS day, SUM(answered) AS n, SUM(correct) AS correct,
+			       SUM(elapsed_ms) AS ms
+			FROM board_training_rounds WHERE date(created_at, 'localtime') >= ? GROUP BY day
+			""",
+			(since,),
+		):
+			board[row["day"]] = (int(row["n"]), int(row["correct"]), int(row["ms"]))
 	summaries = []
-	for day in sorted(set(tactics) | set(endgames) | set(reviews), reverse=True):
+	for day in sorted(set(tactics) | set(endgames) | set(reviews) | set(board), reverse=True):
 		t = tactics.get(day, (0, 0, 0))
 		e = endgames.get(day, (0, 0, 0, 0))
 		r = reviews.get(day, (0, 0, 0))
+		b = board.get(day, (0, 0, 0))
 		summaries.append(
 			DaySummary(
 				day=datetime.date.fromisoformat(day),
@@ -132,6 +147,9 @@ def daily_summaries(connection, days: int | None, today: datetime.date | None = 
 				reviews=r[0],
 				reviews_clean=r[1],
 				reviews_ms=r[2],
+				board_questions=b[0],
+				board_correct=b[1],
+				board_ms=b[2],
 			),
 		)
 	return summaries
@@ -190,7 +208,7 @@ def render_summary(summaries: list[DaySummary], days: int | None) -> list[str]:
 			return [_("Nothing recorded yet.")]
 		# Translators: Shown in the study log when nothing was recorded in the period.
 		return [_("Nothing recorded in the last {days} days.").format(days=days)]
-	minutes = _minutes(sum(s.tactics_ms + s.endgame_ms + s.reviews_ms for s in summaries))
+	minutes = _minutes(sum(s.tactics_ms + s.endgame_ms + s.reviews_ms + s.board_ms for s in summaries))
 	if days is None:
 		# Translators: First line of the study log over the whole history, e.g. "40 days with study since 2026-09-19, 900 min in all."
 		lines = [
@@ -237,6 +255,15 @@ def render_summary(summaries: list[DaySummary], days: int | None) -> list[str]:
 				stalemates=sum(s.endgame_stalemates for s in summaries),
 			),
 		)
+	board = sum(s.board_questions for s in summaries)
+	if board:
+		# Translators: Board training over the period in the study log, e.g. "Board training: 60 questions, 52 right."
+		lines.append(
+			_("Board training: {n} questions, {correct} right.").format(
+				n=board,
+				correct=sum(s.board_correct for s in summaries),
+			),
+		)
 	return lines
 
 
@@ -270,6 +297,15 @@ def render_days(summaries: list[DaySummary]) -> list[str]:
 					n=s.endgame_attempts,
 					held=s.endgame_held,
 					minutes=_minutes(s.endgame_ms),
+				),
+			)
+		if s.board_questions:
+			# Translators: One day's board training in the study log, e.g. "board training: 40 questions, 35 right, 3 min".
+			parts.append(
+				_("board training: {n} questions, {correct} right, {minutes} min").format(
+					n=s.board_questions,
+					correct=s.board_correct,
+					minutes=_minutes(s.board_ms),
 				),
 			)
 		# Translators: One day in the study log, e.g. "2026-09-19: tactics: ...; endgames: ... Total 43 min."

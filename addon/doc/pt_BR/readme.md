@@ -33,6 +33,7 @@ O que mudou em cada versão: [o changelog do Chess Study](https://github.com/joa
 * **Táticas...** — monte uma sessão de táticas e treine (veja "Treino de táticas").
 * **Puzzle aleatório** — começa na hora uma sessão de táticas, com a configuração de treino salva como padrão, sem o diálogo.
 * **Finais...** — os treinos de mate e as lições de finais (veja "Finais").
+* **Treino do tabuleiro...** — conheça o tabuleiro vazio de cor: a cor de cada casa, para onde o cavalo vai (veja "Treino do tabuleiro").
 * **Meu estudo...** — quanto e como você estudou, e até onde vão as lições (veja "Meu estudo").
 * **Reproduzir arquivo PGN...** — reproduz uma partida salva, lance a lance (veja "Reproduzir um arquivo PGN").
 * **Gravar e analisar partida** — registre uma partida lance a lance no tabuleiro de análise (veja "Gravar e analisar uma partida").
@@ -44,7 +45,7 @@ O que mudou em cada versão: [o changelog do Chess Study](https://github.com/joa
 
 ### Atalhos
 
-**NVDA+Alt+X** mostra o menu do Chess Study de qualquer lugar. Táticas, Puzzle aleatório, Finais, Meu estudo, Minhas partidas e Nova partida também têm atalhos, sem tecla de fábrica: atribua uma no diálogo Definir comandos do NVDA (menu Preferências), na categoria Chess Study.
+**NVDA+Alt+X** mostra o menu do Chess Study de qualquer lugar. Táticas, Puzzle aleatório, Finais, Treino do tabuleiro, Meu estudo, Minhas partidas e Nova partida também têm atalhos, sem tecla de fábrica: atribua uma no diálogo Definir comandos do NVDA (menu Preferências), na categoria Chess Study.
 
 ### A base de puzzles
 
@@ -227,9 +228,20 @@ Cada tentativa fica registrada no seu histórico (`tactic.db`): a posição de p
 
 Os comandos do tabuleiro de partida (veja "Comandos de teclado no tabuleiro") também funcionam aqui, menos o Control+D, que aqui não faz nada, e o F2 / Shift+F2, que dizem "Sem controle de tempo", a não ser que um treino tenha recebido um relógio.
 
+## Treino do tabuleiro
+
+**Treino do tabuleiro...** faz perguntas sobre o tabuleiro vazio, para você conhecê-lo de cor. Escolha o exercício e o tamanho da rodada: 10, 20 ou 40 perguntas, ou 1, 3 ou 5 minutos.
+
+* **Cor da casa**: ele diz uma casa, como "f5"; digite **c** para clara ou **e** para escura. As palavras inteiras também valem, assim como branca e preta.
+* **Saltos do cavalo**: ele diz onde está o cavalo; digite todas as casas para onde ele pode ir, em qualquer ordem, como `f3 h3 e2`. Com vírgulas, ou sem nada entre as casas, também vale. Ele diz quais faltaram e quais o cavalo não alcança.
+
+A janela diz o que digitar e o seu recorde, e o **Enter** começa a rodada; o tempo conta a partir daí. O **Enter** manda cada resposta, e a correção vem junto com a próxima pergunta. Enter sem nada digitado repete a pergunta. Uma resposta que não deu para entender não conta. As casas são ditas no seu estilo de notação de lances. O **Tab** vai para o histórico, com todas as perguntas e correções da rodada.
+
+A rodada por tempo nunca corta você: a pergunta que está na mesa quando o tempo acaba é a última, e a resposta dela conta. No fim vêm os acertos, o tempo médio por pergunta e as casas que você errou; Enter começa outra rodada e **Escape** fecha. Ele também diz se você bateu o seu recorde. Há um para cada exercício e cada tamanho de rodada: na rodada por perguntas, vale mais acertos e, no empate, o menor tempo; na rodada por tempo, mais acertos e, no empate, menos erros. Só a rodada terminada vale para o recorde. As rodadas entram no Meu estudo, inclusive a que ficou pela metade, com as perguntas respondidas.
+
 ## Meu estudo
 
-**Meu estudo...** lê o mesmo histórico e diz quanto e como você estudou, para hoje, os últimos 7 dias, os últimos 30 dias ou todo o período: primeiro o período inteiro em poucas linhas (dias com estudo e minutos; puzzles e quantos resolvidos; revisões dos puzzles errados e quantas limpas; posições de finais, quantas mantidas e quantos afogamentos), depois, por dia, as táticas (puzzles, resolvidos, minutos), os finais (posições, mantidas, minutos) e as revisões (quantas, quantas limpas), com o total do dia; e até onde vão as lições de finais, lição por lição: quais posições estão firmes (mantidas três vezes seguidas, pergunta certa e resultado mantido sem deslize), quais estão pendentes e onde você está; e a fila de revisão: quantos puzzles errados estão para hoje, quantos esperam o seu dia e quantos estão firmes. **Copiar para a área de transferência** põe o texto inteiro na área de transferência. As partidas ficam de fora de propósito: partidas de verdade são jogadas em outro lugar.
+**Meu estudo...** lê o mesmo histórico e diz quanto e como você estudou, para hoje, os últimos 7 dias, os últimos 30 dias ou todo o período: primeiro o período inteiro em poucas linhas (dias com estudo e minutos; puzzles e quantos resolvidos; revisões dos puzzles errados e quantas limpas; posições de finais, quantas mantidas e quantos afogamentos), depois, por dia, as táticas (puzzles, resolvidos, minutos), os finais (posições, mantidas, minutos) e as revisões (quantas, quantas limpas), com o total do dia; e até onde vão as lições de finais, lição por lição: quais posições estão firmes (mantidas três vezes seguidas, pergunta certa e resultado mantido sem deslize), quais estão pendentes e onde você está; e a fila de revisão: quantos puzzles errados estão para hoje, quantos esperam o seu dia e quantos estão firmes. O treino do tabuleiro também conta, no período e por dia: quantas perguntas e quantas certas. **Copiar para a área de transferência** põe o texto inteiro na área de transferência. As partidas ficam de fora de propósito: partidas de verdade são jogadas em outro lugar.
 
 ## Jogar uma partida
 

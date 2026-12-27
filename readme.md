@@ -33,6 +33,7 @@ What changed in each version: [the Chess Study changelog](https://github.com/joa
 * **Tactics...** — set up a tactics session and train (see "Tactics training").
 * **Random Puzzle** — start a tactics session at once, with the training setup saved as default, without the dialog.
 * **Endgames...** — the mate drills and the endgame lessons (see "Endgames").
+* **Board Training...** — know the empty board by heart: the color of each square, where the knight goes (see "Board Training").
 * **My Study...** — how much and how you studied, and how far the lessons go (see "My Study").
 * **Replay PGN File...** — replay a saved game move by move (see "Replaying a PGN file").
 * **Record and Analyse Game** — enter a game move by move on the analysis board (see "Record and Analyse a Game").
@@ -44,7 +45,7 @@ What changed in each version: [the Chess Study changelog](https://github.com/joa
 
 ### Shortcuts
 
-**NVDA+Alt+X** shows the Chess Study menu from anywhere. Tactics, Random Puzzle, Endgames, My Study, My Games and New Game also have shortcuts, with no key by default: assign one in NVDA's Input Gestures dialog, Chess Study category.
+**NVDA+Alt+X** shows the Chess Study menu from anywhere. Tactics, Random Puzzle, Endgames, Board Training, My Study, My Games and New Game also have shortcuts, with no key by default: assign one in NVDA's Input Gestures dialog, Chess Study category.
 
 ### The puzzle database
 
@@ -227,9 +228,20 @@ Every attempt is recorded in your history (`tactic.db`): the starting position a
 
 The commands of the game board (see "Keyboard commands on the board") work here too, except Control+D, which does nothing here, and F2 / Shift+F2, which say "No Time Control" unless a drill was given a clock.
 
+## Board Training
+
+**Board Training...** asks about the empty board, to know it by heart. Choose the exercise and the length of the round: 10, 20 or 40 questions, or 1, 3 or 5 minutes.
+
+* **Color of the square**: it says a square, such as "f5"; type **l** for light or **d** for dark. The words work too, and so do white and black.
+* **Knight moves**: it says where the knight is; type every square it can go to, in any order, such as `f3 h3 e2`. Commas, or nothing between the squares, work too. It says which ones were missing and which ones the knight does not reach.
+
+The window says what to type and your record, and **Enter** starts the round; the time counts from there. **Enter** sends each answer, and the correction comes together with the next question. Enter with nothing typed says the question again. An answer that could not be read does not count. The squares are said in your move notation style. **Tab** goes to the history, with every question and correction of the round.
+
+A round by time never cuts you off: the question on the table when the time runs out is the last one, and its answer counts. At the end come the score, the average time per question and the squares you missed; Enter starts another round and **Escape** closes. It also says whether you beat your record. There is one for each exercise and each length: in a round by questions, the most right answers and, with the same number, the shortest time; in a round by time, the most right answers and, with the same number, the fewest mistakes. Only finished rounds count for it. The rounds go into My Study, including one left halfway, with the questions you answered.
+
 ## My Study
 
-**My Study...** reads the same history and tells you how much and how you studied, for today, the last 7 days, the last 30 days or all time: first the whole period in a few lines (days with study and minutes; puzzles and how many solved; reviews of missed puzzles and how many clean; endgame positions, how many held and how many stalemates), then by day, the tactics (puzzles, solved, minutes) and the endgames (positions, held, minutes) and the reviews (how many, how many clean) with the day's total; and how far the endgame lessons go, lesson by lesson: which positions are firm (held three times in a row, question right and result kept without a slip), which are pending, and where you are; and the review queue: how many missed puzzles are due today, how many wait for their day, and how many are firm. **Copy to clipboard** puts the whole text in the clipboard. Games are not counted here on purpose: real games are played elsewhere.
+**My Study...** reads the same history and tells you how much and how you studied, for today, the last 7 days, the last 30 days or all time: first the whole period in a few lines (days with study and minutes; puzzles and how many solved; reviews of missed puzzles and how many clean; endgame positions, how many held and how many stalemates), then by day, the tactics (puzzles, solved, minutes) and the endgames (positions, held, minutes) and the reviews (how many, how many clean) with the day's total; and how far the endgame lessons go, lesson by lesson: which positions are firm (held three times in a row, question right and result kept without a slip), which are pending, and where you are; and the review queue: how many missed puzzles are due today, how many wait for their day, and how many are firm. Board training also counts, in the period and by day: how many questions and how many right. **Copy to clipboard** puts the whole text in the clipboard. Games are not counted here on purpose: real games are played elsewhere.
 
 ## Playing a game
 

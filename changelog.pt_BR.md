@@ -4,6 +4,8 @@ O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): v
 
 ## Melhorias
 
+- **Treino do tabuleiro**, novo no menu: perguntas sobre o tabuleiro vazio, respondidas digitando. **Cor da casa** diz "f5" e você digita c ou e, de clara ou escura; **Saltos do cavalo** diz onde está o cavalo e você digita todas as casas para onde ele pode ir, e ele diz quais faltaram. A rodada tem 10, 20 ou 40 perguntas, ou 1, 3 ou 5 minutos; no fim vêm os acertos, o tempo médio, as casas que você errou e se você bateu o seu **recorde**, um para cada exercício e tamanho de rodada. Tudo entra no Meu estudo.
+
 - **Modo texto (F5)**: um tabuleiro jogado pela digitação, como no modo para cegos do Lichess, em todos os tabuleiros menos o editor. Um campo recebe lances e comandos (h lista os comandos), o histórico guarda o que foi dito, com cada lance na sua linha e sem os atalhos do tabuleiro, e as peças dos dois lados ficam sempre escritas, um Tab depois do histórico, sem abrir janela. O F5 de novo volta para as casas. **Abrir os tabuleiros no modo texto**, nas configurações, faz todo tabuleiro abrir assim; vem desligada.
 
 - **"Digitar lance..." saiu do tabuleiro lido com as setas**: o modo texto fica no lugar dele, como primeira ação da barra do Tab, então Tab, Enter continua levando a um campo que recebe o lance. Na partida, o Tab abria esse campo; agora abre uma barra de ações, que a reprodução de PGN também ganhou: modo texto, posição em texto, salvar, oferecer empate e voltar ao tabuleiro.

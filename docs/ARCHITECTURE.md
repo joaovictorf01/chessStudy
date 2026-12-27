@@ -16,7 +16,8 @@ graphical_interface/  wx dialogs             engine_eval.py   what engine number
                                              openings/        opening names by position
                                              analysis_words.py what the analysis board says
                                              puzzle_attempt.py, board_geometry.py, pgn.py, played_move.py,
-                                             notation.py, study_log.py, concurrency.py
+                                             notation.py, study_log.py, concurrency.py,
+                                             board_training.py, board_training_log.py
 ```
 
 The left side imports the right side, never the reverse (`test_boundaries.py`). A rule that matters to the user belongs on the right, with a test named after it.
