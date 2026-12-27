@@ -34,5 +34,5 @@ The rest (`virtual_chessboard/`, `graphical_interface/`, `chessboard.py`, `__ini
 ## Changes and releases
 
 - Every user-visible change goes in `changelog.md` under "Unreleased"; the README says how to use it.
-- Semantic versioning: a patch only fixes, a minor adds features. The version is decided at release time.
+- Versions follow the year (2026.1.0): year, feature release, fixes only. The version is decided at release time.
 - NVDA-only behaviour cannot be verified here. Say which parts of `docs/MANUAL_CHECKS.md` need a human after the change.

@@ -1,6 +1,8 @@
 # Unreleased
 
-Versioning follows [Semantic Versioning](https://semver.org/): a patch release (1.1.x) only fixes; a minor release (1.x.0) adds features; a major release changes what existing users rely on. The version is decided when the release is cut, from what this section holds.
+Versions follow the year, as NVDA's do: the first number is the year, the second the feature release within it, the third a release that only fixes. Up to 2.1.0 it was Semantic Versioning. The number is decided when the release is cut, from what this section holds.
+
+# Chess Study 2026.1.0
 
 ## Improvements
 

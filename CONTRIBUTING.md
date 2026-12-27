@@ -76,4 +76,4 @@ Replace `%APPDATA%\nvda\addons\chessStudy` with a directory junction to this rep
 
 ## Releases
 
-Semantic Versioning: a patch release (1.1.x) only fixes, a minor release (1.x.0) adds features. Changes accumulate under `# Unreleased` in both changelogs; the version in `buildVars.py` changes only when a release is cut. Pushing a `v*` tag builds the package and publishes the GitHub release.
+Versions follow the year, as NVDA's do (2026.1.0): the year, the feature release within it, and a last number for releases that only fix. Changes accumulate under `# Unreleased` in both changelogs; the version in `buildVars.py` changes only when a release is cut. Pushing a `v*` tag builds the package and publishes the GitHub release.

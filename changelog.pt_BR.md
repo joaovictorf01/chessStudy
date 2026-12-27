@@ -1,6 +1,8 @@
 # Não lançado
 
-O versionamento segue o [Semantic Versioning](https://semver.org/lang/pt-BR/): versão de correção (1.1.x) só corrige; versão menor (1.x.0) acrescenta recurso; versão maior muda o que quem já usa depende. O número é decidido na hora de lançar, pelo que esta seção contém.
+A versão segue o ano, como a do NVDA: o primeiro número é o ano, o segundo é a versão de recursos dentro dele, e o terceiro, uma versão que só corrige. Até a 2.1.0 era o Semantic Versioning. O número é decidido na hora de lançar, pelo que esta seção contém.
+
+# Chess Study 2026.1.0
 
 ## Melhorias
 
