@@ -346,6 +346,7 @@ class BaseVirtualChessboard(
 	):
 		super().__init__()
 		self.parent = api.getFocusObject()
+		assert self.parent is not None, "the board is built when its window gets the focus"
 		self.processID = self.parent.processID
 		self.dialog = dialog
 		# Known before the rest: what a board says as it opens depends on it.
